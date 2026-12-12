@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will the voltage recover? · Feedback lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f32;--muted:#4d6669;--rule:#d4e0dd;--green:#007765;--light:#e1f4ed;--warm:#ad551b;--warn:#9e3628;--paper:#f4f6f2}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1176px,94%);margin:0 auto;padding:26px 0 40px}
+h1,h2,p,figure,fieldset{margin:0}
+button,input,select{font:inherit;accent-color:var(--green)}
+button,select{background:white;border:1px solid #bbcfc9;border-radius:9px;min-height:40px;padding:6px 13px;font-weight:600;color:var(--ink);cursor:pointer}
+button:hover,select:hover{border-color:var(--green);background:#eff9f6}
+button[aria-pressed=true]{color:white;background:#144f49;border-color:#144f49}
+:focus-visible{outline:3px solid #416adc;outline-offset:3px}
+a{color:#006455;text-underline-offset:4px}
+.mast,.row,.legend,.presets,.brand,.bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mast,.row,.bottom{justify-content:space-between}
+.mast{font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.brand{font-weight:750;letter-spacing:.04em}
+.brand svg{background:#134e47;border-radius:8px;padding:4px}
+.kicker,.note,.mast,.intro,details p,figcaption{color:var(--muted)}
+h1{font-size:clamp(26px,3.42vw,41px);letter-spacing:-.03em;line-height:1.28;margin:23px 0 7px}
+h2{font-size:18px;line-height:1.4}
+.intro{font-size:16px}
+.presets{margin:20px 0 16px;font-size:14px;gap:8px}
+.presets .kicker{margin-right:4px;font-weight:600}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:stretch}
+.panel{background:white;border:1px solid var(--rule);border-radius:16px;padding:21px;min-width:0}
+.legend{font-size:13px;gap:14px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:20px;border-top:3px solid var(--green)}
+.legend span:nth-child(2) i{border-top:2px dashed var(--warm)}
+.legend span:nth-child(3) i{border-top:2px dotted #536673}
+canvas{display:block;width:100%;height:clamp(262px,33vh,365px);cursor:crosshair;margin:10px 0 0;touch-action:pan-y}
+input[type=range]{width:100%;min-height:28px;cursor:pointer;margin:4px 0;display:block}
+figcaption,.note{font-size:13px}
+.cursor{font-size:14px;margin-top:10px}
+.cursor .row{gap:2px}
+output{font-weight:700;color:#005e52}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;padding-top:13px;border-top:1px solid var(--rule)}
+.readings small,.readings b{display:block}
+.readings small{font-size:13px;color:var(--muted)}
+.readings b{font-weight:650;font-size:clamp(19px,2vw,25px);line-height:1.45;white-space:nowrap}
+.feedback{color:var(--green)}.open{color:var(--warm)}
+.panel aside{padding:9px 12px;background:#f4f7f4;border-radius:8px;font-size:13px;margin-top:12px}
+.tune{display:flex;flex-direction:column;gap:16px}
+.tune label{font-weight:600;font-size:15px}
+.tune .row{gap:4px}
+.reset{font-size:14px;min-height:34px;padding:3px 10px}
+select{width:100%;margin:6px 0;font-size:15px}
+.insight{padding:14px 16px;border-radius:10px;background:var(--light);margin-top:auto;color:#12534b}
+.insight b{display:block;font-size:17px}
+.insight p{font-size:14px;margin-top:4px}
+.insight.warn{color:var(--warn);background:#fff1e9}
+details{border-block:1px solid var(--rule);margin:20px 0 14px;padding:13px 0;font-size:15px}
+details p{margin:10px 0 0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650}
+.bottom{font-size:14px}
+#save{font-size:14px}
+@media(max-width:890px){
+  .board{grid-template-columns:1fr}
+  .tune{display:grid;grid-template-columns:1fr 1fr}
+  .tune>div:first-child{grid-column:1/-1}
+  .insight{margin:0}
+  canvas{height:288px}
+}
+@media(max-width:600px){
+  main{width:calc(100% - 28px);padding-top:14px}
+  h1{margin-top:16px}.intro{font-size:14px}
+  .mast{padding-bottom:12px}.presets{margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .presets .kicker{display:none}.presets button{font-size:13px;padding:5px 2px}
+  .panel{border-radius:12px;padding:14px}
+  .legend{font-size:12px;gap:11px}
+  canvas{height:238px}
+  .readings{gap:4px}
+  .readings b{font-size:clamp(15px,4.6vw,19px)}
+  .readings small{font-size:12px}
+  .tune{display:flex;gap:14px}.note{font-size:12px}
+  .row{gap:6px}h2{font-size:17px}
+  .cursor .note{display:none}
+  .brand{gap:6px}.brand svg{width:27px;height:27px}
+}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="../feedback-control.html">
+<link rel="alternate" hreflang="en" href="feedback-control.html">
+<link rel="stylesheet" href="../pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head>
+<body data-site="feedback-control">
+<main>
+<header class="mast">
+  <div class="brand"><img class="seal" width="31" height="31" alt="" src="../favicon.svg">Electronics lab · Control</div>
+  <a href="study.html#自动控制">Study guide</a>
+<a class="site-language" href="../feedback-control.html" hreflang="zh" lang="zh" aria-label="切换到简体中文" title="切换到简体中文"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a></header>
+<h1>Will the voltage recover after a load change?</h1>
+<p class="intro">Both capacitors start at 2.50 V. At 0.40 s, a load begins to draw current. The open loop keeps the same drive voltage. The closed loop adjusts it after each reading.</p>
+<div class="presets" role="group" aria-label="Compare responses">
+  <span class="kicker">Choose an experiment</span>
+  <button data-preset="0" aria-pressed="true">Smooth correction</button>
+  <button data-preset="1" aria-pressed="false">Damped oscillation</button>
+  <button data-preset="2" aria-pressed="false">Sustained oscillation</button>
+</div>
+<div class="board">
+  <section class="panel" aria-labelledby="plotTitle">
+    <div class="row">
+      <h2 id="plotTitle">Capacitor voltage over time</h2>
+      <div class="legend" aria-hidden="true"><span><i></i>Closed loop</span><span><i></i>Open loop</span><span><i></i>Target</span></div>
+    </div>
+    <figure>
+      <canvas id="plot" role="img" aria-label="Capacitor voltage plot" aria-describedby="result">Use the time slider below to read both voltages.</canvas>
+      <figcaption>The solid line shows the closed loop, the dashed line the open loop and the dotted line the target. Check the vertical scale as it changes with the data.</figcaption>
+    </figure>
+    <div class="cursor">
+      <div class="row"><label for="time">Read at　<output id="moment" for="time"></output></label><span class="note">Select a point or use the arrow keys to step through time</span></div>
+      <input id="time" type="range" min="0" max="2000" step="2" value="1000" aria-label="Reading time in milliseconds">
+    </div>
+    <div class="readings">
+      <div><small>Closed-loop voltage</small><b class="feedback" id="closed"></b></div>
+      <div><small>Open-loop voltage</small><b class="open" id="open"></b></div>
+      <div><small>Target − closed loop</small><b id="error"></b></div>
+    </div>
+    <aside id="drive"></aside>
+  </section>
+  <section class="panel tune" aria-labelledby="tuneTitle">
+    <div class="row"><h2 id="tuneTitle">Adjust the controller</h2><button class="reset" id="reset">Reset</button></div>
+    <div>
+      <div class="row"><label for="gain">Proportional gain K</label><output id="gainVal" for="gain"></output></div>
+      <input id="gain" type="range" min="0" max="6" step="0.5" value="2">
+      <p class="note">The gain multiplies the error to set the correction. Set it to 0 and the two curves overlap.</p>
+    </div>
+    <div>
+      <label for="sample">Sampling interval</label>
+      <select id="sample"><option value="20">20 ms · 50 samples/s</option><option value="50">50 ms · 20 samples/s</option><option value="100">100 ms · 10 samples/s</option></select>
+      <p class="note">The drive voltage stays constant between readings.</p>
+    </div>
+    <div>
+      <div class="row"><label for="load">Added load current</label><output id="loadVal" for="load"></output></div>
+      <input id="load" type="range" min="0" max="100" step="10" value="50">
+      <p class="note">Current flows from the capacitor node to ground. At 0 µA there is no disturbance.</p>
+    </div>
+    <div class="insight" id="result" role="status"><b id="state"></b><p id="why"></p></div>
+  </section>
+</div>
+<details>
+  <summary>Why can high gain or slow sampling cause oscillation?</summary>
+  <p>A controller using the last reading may keep pushing in the same direction after the voltage crosses the target. Set K to 3 and the load to 50 µA. Compare adjacent samples at 50 ms and again at 100 ms.</p>
+  <p>An adjustable source drives the output through 10 kΩ. A 10 µF capacitor and an ideal load connect the output to ground. The time constant RC is 100 ms. The open-loop drive stays at 2.50 V. The closed-loop drive is u = 2.50 V + K × (2.50 V − sampled voltage), limited to 0–5 V.</p>
+  <p>For sampling interval h, let a = exp(−h / RC). During each interval, the voltage starts at y and approaches u − I × R. The next sample is a × y + (1 − a) × (u − I × R). Within the drive limits, the error relative to equilibrium changes by a factor of p = a − (1 − a) × K per step.</p>
+  <p id="factor"></p>
+  <p>This teaching model uses JavaScript and Canvas. It assumes nominal components and ideal readings, omits noise, conversion time, temperature and component variation, and clips the drive at its limits. The curves apply only to these assumptions. Do not use them to wire hardware, select a driver or tune a robot.</p>
+</details>
+<footer class="bottom">
+  <span>Ideal RC model · Works offline · <a href="study.html">Learning path</a></span>
+  <button id="save">Export samples as CSV</button>
+</footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const target = 2.5, tauMs = 100, startMs = 400, stopMs = 2000, stepMs = 2;
+const presets = [[2,20,50],[3,50,50],[3,100,50]];
+const V = v => (Math.abs(v) < 0.0005 ? 0 : v).toFixed(3) + ' V';
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+// Time in ms, current in µA, voltage in V. Hold u constant between samples.
+// The load step lies exactly on a sampling boundary for every allowed interval.
+function simulate(k, h, load) {
+  const rows = [];
+  let closed = target, open = target, u = target;
+  const decay = Math.exp(-stepMs / tauMs);
+  const a = Math.exp(-h / tauMs);
+  const p = a - (1 - a) * k;
+  let clipped = false;
+  for (let t = 0; t <= stopMs; t += stepMs) {
+    const current = t < startMs ? 0 : load;
+    if (t % h === 0) {
+      const request = target + k * (target - closed);
+      u = clamp(request, 0, 5);
+      if (u !== request) clipped = true;
+    }
+    rows.push({t, closed, open, current, u});
+    const drop = current * 0.01; // 10 kΩ × 1 µA = 0.01 V
+    closed += (1 - decay) * (u - drop - closed);
+    open += (1 - decay) * (target - drop - open);
+  }
+  return {k, h, load, p, rows, clipped};
+}
+
+const plot = el('plot'), ctx = plot.getContext('2d');
+let data, scale;
+function chart() {
+  const width = plot.clientWidth, height = plot.clientHeight;
+  if (width < 1 || height < 1) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(width * dpr), h = Math.round(height * dpr);
+  if (plot.width !== w || plot.height !== h) {
+    plot.width = w; plot.height = h;
+  }
+  ctx.setTransform(w / width, 0, 0, h / height, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const left = width < 380 ? 37 : 45, right = width - 18, top = 28, bottom = height - 32;
+  const {rows} = data;
+  const low = Math.min(...rows.map(r => Math.min(r.open, r.closed)));
+  const high = Math.max(...rows.map(r => Math.max(r.open, r.closed)));
+  const dy = [0.05,0.1,0.2,0.25,0.5,1,2].find(d => high-low <= 4.5*d);
+  const lo = Math.floor((low - dy * 0.55) / dy);
+  const hi = Math.ceil((high + dy * 0.55) / dy);
+  const x = t => left + (right-left) * t / stopMs;
+  const y = volts => bottom - (bottom-top) * (volts / dy-lo) / (hi-lo);
+  scale = {left,right};
+  ctx.fillStyle = '#f4f8f5';
+  ctx.fillRect(x(startMs),top,right-x(startMs),bottom-top);
+  ctx.font = '12px system-ui, "Microsoft YaHei", sans-serif';
+  function line(x1,y1,x2,y2,c,dash=[],thickness=1) {
+    ctx.strokeStyle = c; ctx.setLineDash(dash); ctx.lineWidth = thickness;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  }
+  function label(text,x,y,align='left',c='#4d6669') {
+    ctx.fillStyle=c; ctx.textAlign=align; ctx.fillText(text,x,y);
+  }
+  for (let i=lo; i<=hi; i++) {
+    line(left,y(i*dy),right,y(i*dy),'#dbe6e1');
+    label((i*dy).toFixed(2),left-7,y(i*dy)+4,'right');
+  }
+  for (let t=0; t<=stopMs; t+=width<490 ? 400 : 200) {
+    line(x(t),top,x(t),bottom,'#e3ece8');
+    label((t/1000).toFixed(1),x(t),bottom+19,'center');
+  }
+  label('V',left-8,16,'right');
+  label("Time / s",right,16,'right');
+  line(x(startMs),top,x(startMs),bottom,'#748588',[4,4]);
+  label(data.load ? "Load on" : "No load",x(startMs),16,'center');
+  line(left,y(target),right,y(target),'#536673',[2,4],1.7);
+  function curve(key,color,dash,thickness) {
+    ctx.setLineDash(dash); ctx.strokeStyle=color; ctx.lineWidth=thickness;
+    ctx.lineJoin='round'; ctx.beginPath();
+    for (const r of rows) ctx.lineTo(x(r.t),y(r[key]));
+    ctx.stroke();
+  }
+  curve('closed','#007765',[],2.8);
+  curve('open','#ad551b',[8,5],2);
+  const r = rows[Number(el('time').value)/stepMs];
+  line(x(r.t),top,x(r.t),bottom,'#344b51',[3,3]);
+  ctx.setLineDash([]);
+  for (const [value,c,radius] of [[r.open,'#ad551b',5],[r.closed,'#007765',4]]) {
+    ctx.fillStyle=c; ctx.strokeStyle='white'; ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(x(r.t),y(value),radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+  }
+}
+
+function readAtCursor() {
+  const r = data.rows[Number(el('time').value)/stepMs];
+  el('moment').textContent = (r.t / 1000).toFixed(3) + ' s';
+  el('time').setAttribute('aria-valuetext',el('moment').textContent);
+  el('closed').textContent = V(r.closed);
+  el('open').textContent = V(r.open);
+  el('error').textContent = V(target - r.closed);
+  el('drive').textContent = "Load " + r.current + " µA · Drive " + V(r.u) +
+    " · Last sample " + (r.t - r.t % data.h) + ' ms';
+  chart();
+}
+function update() {
+  const k = +el('gain').value, h = +el('sample').value, load = +el('load').value;
+  data = simulate(k,h,load);
+  el('gainVal').textContent = k.toFixed(1) + "×";
+  el('loadVal').textContent = load + ' µA';
+  for (const b of document.querySelectorAll('[data-preset]')) {
+    const [a,bh,c] = presets[+b.dataset.preset];
+    b.setAttribute('aria-pressed',String(k===a && h===bh && load===c));
+  }
+  const unstable = Math.abs(data.p) >= 1;
+  let title, note;
+  if (!load) {
+    title = "The curves overlap";
+    note = "The initial value matches the target. " + (unstable ? "This setting is unstable. Add a small load to see the effect." : "Increase the load current to see the correction.");
+  } else if (!k) {
+    title = "Neither loop corrects the error";
+    note = "Both drives remain fixed. The load brings both outputs toward " + V(target-load*0.01) + ".";
+  } else if (unstable) {
+    title = "The voltage keeps swinging";
+    note = "The controller holds its correction too long. Reduce the gain or sample more frequently. " +
+      (data.clipped ? "The drive has reached the 0–5 V limits." : "The plot spans only 2 s. The amplitude may keep growing.");
+  } else {
+    title = data.p < 0 ? "Oscillations decay" : "The voltage settles smoothly";
+    note = "The open loop approaches " + V(target-load*0.01) + " and the closed loop approaches " + V(target-load*0.01/(1+k)) +
+      ". The remaining closed-loop error is " + V(load*0.01/(1+k)) + ".";
+  }
+  el('result').classList.toggle('warn',unstable);
+  el('state').textContent = title;
+  el('why').textContent = note;
+  el('factor').textContent = "Here p = " + data.p.toFixed(3) + "." +
+    (unstable ? "With |p| ≥ 1, small errors persist or grow. Clipping changes what happens next." :
+    "With |p| < 1, the error shrinks. " + (data.p<0 ? "A negative value means each step crosses equilibrium." : "A positive value keeps consecutive samples on the same side of equilibrium."));
+  readAtCursor();
+}
+
+function applyPreset(i) {
+  const [k,h,current] = presets[i];
+  el('gain').value=k; el('sample').value=h;
+  el('load').value=current; el('time').value=1000;
+  update();
+}
+for (const b of document.querySelectorAll('[data-preset]')) {
+  b.addEventListener('click',()=>applyPreset(+b.dataset.preset));
+}
+el('reset').addEventListener('click',()=>applyPreset(0));
+for (const id of ['gain','load','sample']) el(id).addEventListener('input',update);
+el('time').addEventListener('input',readAtCursor);
+function point(e) {
+  if (!scale) return;
+  const t = (e.clientX - plot.getBoundingClientRect().left - scale.left) / (scale.right - scale.left);
+  el('time').value = Math.round(clamp(t,0,1)*stopMs/stepMs)*stepMs;
+  readAtCursor();
+}
+plot.addEventListener('pointerdown',e=>{
+  plot.setPointerCapture(e.pointerId);
+  point(e);
+});
+plot.addEventListener('pointermove',e=>{if(plot.hasPointerCapture(e.pointerId)) point(e)});
+el('save').addEventListener('click',()=>{
+  const {rows,h,k} = data;
+  const lines = ['time_ms,sample_ms,gain,load_uA,target_V,open_V,closed_V,drive_V'];
+  for (const r of rows) {
+    if (r.t % h === 0) lines.push([r.t,h,k,r.current,target,r.open.toFixed(7),
+      r.closed.toFixed(7),r.u.toFixed(7)].join(','));
+  }
+  const url = URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href=url; a.download='rc-model-K'+k+'-'+h+'ms-'+data.load+'uA.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+update();
+new ResizeObserver(chart).observe(plot);
+</script>
+</body>
+</html>

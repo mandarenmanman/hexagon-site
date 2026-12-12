@@ -14,7 +14,58 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{t
 input[type=range]{width:100%;min-height:32px;accent-color:var(--out)}
 details.panel summary{cursor:pointer;font-weight:600}
 @media(max-width:760px){.worlds{grid-template-columns:1fr}.zone{grid-template-columns:1fr}}
-</style></head><body><main>
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="circuit-to-code.html">
+<link rel="alternate" hreflang="en" href="en/circuit-to-code.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head><body data-site="circuit-to-code"><main><div class="site-tools"><a class="site-home" href="index.html"><img class="seal" width="31" height="31" alt="" src="favicon.svg">六边形工程师</a><a class="site-language" href="en/circuit-to-code.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a></div>
 
 <p class="small muted">电子交互实验 / 电路与代码的边界</p>
 <h1>从电路到代码：那条线两边到底是什么</h1>
@@ -45,7 +96,7 @@ details.panel summary{cursor:pointer;font-weight:600}
 </div>
 
 <svg class="struct" viewBox="0 0 680 236" role="img" aria-label="结构框图：PORTB 的一个位同时驱动上管和下管两个开关，它们决定引脚电压；引脚接到芯片外部的电阻与 LED 支路。本页是结构框图，不是接线图。">
-  <rect class="box" x="18" y="16" width="376" height="198" rx="12"/>
+  <rect class="box" x="18" y="16" width="386" height="198" rx="12"/>
   <text class="lbl" x="32" y="34">MCU 内部 · 芯片边界</text>
 
   <rect x="36" y="48" width="150" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>
@@ -61,26 +112,26 @@ details.panel summary{cursor:pointer;font-weight:600}
   <line class="wire" x1="214" y1="120" x2="214" y2="176"/>
   <line class="wire" x1="214" y1="176" x2="240" y2="176"/>
   <circle cx="244" cy="176" r="4.5" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
-  <text class="lbl" x="214" y="200" text-anchor="middle">下管的驱动取反</text>
+  <text class="lbl" x="135" y="200" text-anchor="middle">下管的驱动取反</text>
 
-  <text class="lbl" x="242" y="92" text-anchor="end">+5 V</text>
+  <text class="lbl" x="293" y="84" text-anchor="middle">+5 V</text>
   <line class="wire" x1="248" y1="92" x2="338" y2="92"/>
   <line class="wire" x1="293" y1="92" x2="293" y2="104"/>
   <rect class="sw" id="upper" x="248" y="104" width="90" height="32" rx="6" data-on="false"/>
-  <text class="lbl" x="293" y="120" text-anchor="middle">上管 <tspan id="upperState">断开</tspan></text>
+  <text class="lbl" x="293" y="124" text-anchor="middle">上管 <tspan id="upperState">断开</tspan></text>
 
   <line class="wire" x1="293" y1="136" x2="293" y2="160"/>
   <circle cx="293" cy="148" r="3.5" fill="var(--muted)"/>
   <rect class="sw" id="lower" x="248" y="160" width="90" height="32" rx="6" data-on="false"/>
-  <text class="lbl" x="293" y="176" text-anchor="middle">下管 <tspan id="lowerState">断开</tspan></text>
+  <text class="lbl" x="293" y="180" text-anchor="middle">下管 <tspan id="lowerState">断开</tspan></text>
 
   <line class="wire" x1="293" y1="192" x2="293" y2="200"/>
   <text class="lbl" x="242" y="204" text-anchor="end">GND</text>
   <line class="wire" x1="248" y1="200" x2="338" y2="200"/>
 
   <line class="wire" x1="293" y1="148" x2="414" y2="148"/>
-  <text class="lbl" x="330" y="138">引脚 PB5</text>
-  <text class="lblv" id="pinLabel" x="330" y="166">高阻</text>
+  <text class="lbl" x="376" y="138" text-anchor="middle">引脚 PB5</text>
+  <text class="lblv" id="pinLabel" x="376" y="166" text-anchor="middle">高阻</text>
 
   <g id="ledGlyph" class="ext" data-on="false">
     <rect x="414" y="110" width="236" height="76" rx="10"/>
@@ -132,7 +183,7 @@ details.panel summary{cursor:pointer;font-weight:600}
   </div>
   <div class="world">
     <h3>位层</h3>
-    <div class="kv"><span>PINB 第 2 位</span><span id="pinbBit">1</span></div>
+    <div class="kv"><span>PIND 第 2 位</span><span id="pindBit">1</span></div>
     <div class="kv"><span>读到</span><span id="vinBit" data-bit="1">1</span></div>
   </div>
   <div class="world">
@@ -155,22 +206,22 @@ details.panel summary{cursor:pointer;font-weight:600}
 <table>
 <tr><th>鸿沟</th><th>一边是什么</th><th>另一边是什么</th><th>桥（具体的东西）</th></tr>
 <tr><td>一 · 连续 vs 离散</td><td>任意大小的电压、电流</td><td>只有 0 和 1 两个状态</td><td><b>输入缓冲器 / 比较器</b>。它不测量，只判断落在哪个区间。</td></tr>
-<tr><td>二 · 状态 vs 名字</td><td>一个触发器保持的电平</td><td><code>PORTB</code>、<code>PINB</code> 这样的符号</td><td><b>内存映射</b>。寄存器就是「有地址的触发器」，写地址等于改电平。</td></tr>
+<tr><td>二 · 状态 vs 名字</td><td>一个触发器保持的电平</td><td><code>PORTB</code>、<code>PIND</code> 这样的符号</td><td><b>内存映射</b>。寄存器就是「有地址的触发器」，写地址等于改电平。</td></tr>
 <tr><td>三 · 并行 vs 顺序</td><td>所有器件同时工作</td><td>代码一次只能写一句</td><td><b>时钟</b>。它把同时发生的事切成有先后的一步一步。</td></tr>
 <tr><td>四 · 因果 vs 语法</td><td>接错线会发热、烧毁、沉默</td><td>代码写错会报错或抛异常</td><td><b>测量</b>。代码不报错不等于电路正确，只有仪器能告诉你真相。</td></tr>
 </table>
 <p>前两道桥都是<b>电路</b>，不是软件。第三道桥是那块晶振。第四道桥是你手里的万用表——这也是为什么这个仓库一直要求先留下一份测量记录，再谈推进。</p>
 
 <div class="row" style="margin-top:14px">
-  
-  
+
+
   <a href="index.html#practice">对照 555：不用代码也能定时</a>
 </div>
 </section>
 
 <details class="panel">
 <summary>模型、假设与限制</summary>
-<p><b>本页是结构示意图和状态模型，不是接线图，也不对应任何一块实际开发板。</b>引脚编号用 Arduino UNO 的 D13／D2 说法，对应 ATmega328P 的 PB5／PD2；寄存器名 DDRB、PORTB、PINB 属于该芯片，换芯片要重新查手册。</p>
+<p><b>本页是结构示意图和状态模型，不是接线图，也不对应任何一块实际开发板。</b>引脚编号用 Arduino UNO 的 D13／D2 说法，对应 ATmega328P 的 PB5／PD2。输出示例使用 DDRB 和 PORTB，输入示例读取 PIND 第 2 位。换芯片要重新查手册。</p>
 <p><b>电学模型。</b>供电理想 5.0 V；引脚输出高电平按理想值等于 V<sub>CC</sub>，<b>没有计入驱动器的输出内阻</b>（真实 V<sub>OH</sub> 会随负载下降，需查手册并测量）；LED 正向压降取 1.9 V 的典型值，不随电流变化，不模拟温度。高阻状态视为不构成回路，电流为 0。按钮与上拉按理想开关和理想电阻处理，不含抖动——抖动见 按钮抖动与消抖。</p>
 <p><b>时间模型。</b>时钟按 16 MHz 计；<code>delay(500)</code> 的周期数按纯计数换算，忽略指令开销、中断和启动时间。自动执行只是便于观看的演示节奏，不代表真实执行速度。波形上的虚线是程序规定的目标波形，不是实测结果。</p>
 <p><b>位层。</b>一次只跟踪 2 个位。真实芯片里还涉及时钟分频、外设使能、引脚复用等配置，本页全部略去；<code>digitalWrite</code> 的库实现也不止一条写指令。这里展示的是因果关系，不是完整的初始化顺序。</p>

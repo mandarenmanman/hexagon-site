@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<meta name="description" content="Turn an idea into a working project. Draw on several disciplines, use AI, tools and outside expertise, make your own trade-offs and test the result in practice.">
+<title>Learning roadmap · Hexagon Engineer</title>
+
+<style>
+:root{
+  --paper:#f8f6ee;--ink:#202f2b;--jade:#235b4d;--deep:#163f36;--muted:#5e685f;
+  --red:#a63928;--line:#c8cabe;--faint:#e3e2d8;
+  --font-body:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --font-display:"KaiTi","STKaiti","Kaiti SC","楷体","Songti SC",serif;
+  --font-label:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --font-code:Consolas,"Cascadia Mono","SFMono-Regular",monospace;
+  --font-number:Georgia,"Times New Roman",var(--font-body);
+  color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--font-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("../hemp-paper-fine-texture.png") repeat 50% 0/760px auto;opacity:.115;pointer-events:none}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+h1,h2,h3,h4,.serif{font-family:var(--font-display);line-height:1.35}
+a{color:var(--jade);text-decoration:none;text-underline-offset:.25em}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+button,summary,a{touch-action:manipulation}
+button,summary{cursor:pointer}
+button:disabled{cursor:default}
+code,kbd,pre{font-family:var(--font-code)}
+svg,img{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+::selection{background:#d7e5d8;color:#132c23}
+.muted{color:var(--muted)}
+.seal{width:43px;height:43px;flex:none;object-fit:contain}
+.chapter,.ink-link{font:14px/1.65 var(--font-label)}
+.chapter{color:var(--red);letter-spacing:.13em}
+.skip{position:fixed;left:12px;top:-100px;z-index:90;background:var(--deep);padding:8px 16px;color:white}
+.skip:focus{top:10px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+
+.reader-header{border-bottom:1px solid var(--line);background:#f9f7eff2;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.reader-top,.reader-shell{max-width:1290px;margin:auto;padding:0 25px}
+.reader-top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.reader-logo{display:flex;align-items:center;gap:11px;color:var(--ink);font:700 23px/1.35 var(--font-display);letter-spacing:.04em}
+.reader-logo:hover{text-decoration:none}
+.reader-logo .seal{width:38px;height:39px}
+.reader-progress{height:2px}
+.reader-progress>div{height:100%;width:0;background:var(--red)}
+.reader-shell{padding-bottom:45px}
+.reader-hero{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:40px 0 28px;border-bottom:1px solid #97ab9d}
+.reader-hero h1{font-size:45px;letter-spacing:.07em;line-height:1.25;margin:11px 0 0}
+.reader-meta{font:13px/1.85 var(--font-label);color:var(--muted);margin-bottom:5px}
+.reader-meta a{margin-left:15px;color:var(--jade)}
+.table-tip{display:none}
+.reader-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:clamp(35px,5vw,80px);padding-top:32px;align-items:start}
+.reader-sidebar{position:sticky;top:99px;max-height:calc(100vh - 124px);overflow:auto;padding:0 12px 7px 0}
+.reader-sidebar nav{display:flex;flex-direction:column;gap:3px;margin:14px 0 20px}
+.reader-sidebar nav a{font:14px/1.8 var(--font-label);padding:8px 0;border-bottom:1px solid var(--line);color:var(--jade)}
+.reader-sidebar nav a[aria-current]{color:var(--red);border-color:var(--red)}
+.reader-sidebar .muted{font:13px/1.8 var(--font-label)}
+.reader-sidebar .ink-link{display:inline-block;margin:15px 0 0}
+.reader-mobile-toc{display:none;margin-top:20px;padding:11px 16px;border:1px solid var(--line)}
+.reader-mobile-toc summary{font:17px/1.6 var(--font-label);color:var(--deep)}
+.reader-mobile-toc nav{display:grid;padding:11px 0 4px}
+.reader-mobile-toc a{color:var(--jade);font:15px/1.7 var(--font-label);padding:9px 0;border-bottom:1px solid var(--faint)}
+.reader-mobile-toc a:last-child{border:0}
+.prose{min-width:0;max-width:900px;font-family:var(--font-body);font-size:16px;line-height:2;overflow-wrap:anywhere}
+.prose h2{font-size:28px;line-height:1.45;letter-spacing:.05em;margin:50px 0 22px;padding-top:25px;border-top:1px solid var(--line);color:var(--ink)}
+.prose>h2:first-child{margin-top:0;padding-top:0;border:0;font-size:24px}
+.prose h3{font-size:22px;line-height:1.5;margin:30px 0 16px}
+.prose h4{font-size:19px;margin:24px 0 14px}
+.prose h2,.prose h3,.prose h4{scroll-margin-top:12px}
+.prose p{margin:14px 0}
+.prose a{color:var(--jade);text-decoration:underline}
+.prose strong{font-weight:650;color:var(--ink)}
+.prose blockquote{margin:20px 0;padding:10px 18px;border-left:3px solid var(--red);background:#e2e9d94f}
+.prose blockquote p{margin:8px 0}
+.prose ul,.prose ol{padding-left:24px;margin:16px 0}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li{margin:8px 0;padding-left:3px}
+.prose li>p{margin:8px 0}
+.prose code{background:#7d6b4c12;padding:2px 5px;font-size:.88em;border-radius:2px}
+.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e2e9d94f;border:1px solid var(--line);padding:18px}
+.prose pre code{padding:0;background:none}
+.table-scroll{overflow:auto;margin:20px 0;border:1px solid var(--line)}
+.prose table{border-collapse:collapse;width:100%;min-width:550px;font-size:13px;line-height:1.8}
+.prose th,.prose td{padding:12px 14px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+.prose th{font-weight:600;background:#d6e5d555;color:#414e3e}
+.prose tbody tr:last-child td{border-bottom:0}
+.reader-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:48px;font:13px/1.6 var(--font-label);color:var(--muted)}
+@media(max-width:1000px){
+  .reader-layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .reader-sidebar{display:none}
+  .reader-mobile-toc{display:block}
+  .reader-hero h1{font-size:36px}
+  .reader-shell{padding:0 20px 36px}
+  .reader-top{height:66px;padding:0 20px}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:68px}
+  .reader-top{height:60px;gap:8px}
+  .reader-logo{font-size:19px;gap:8px}
+  .reader-logo .seal{width:31px;height:33px}
+  .reader-hero{padding:25px 0 17px;gap:10px}
+  .reader-hero h1{font-size:31px}
+  .reader-hero .chapter,.reader-top>a:last-child,.reader-meta{font-size:12px}
+  .reader-layout{padding-top:24px}
+  .table-tip{display:block;font:12px/1.75 var(--font-label);color:var(--muted);margin-top:10px}
+  .prose{font-size:15px;line-height:1.9}
+  .prose>h2:first-child,.prose h2{font-size:23px}
+  .prose h3{font-size:20px}
+  .prose blockquote{padding:6px 11px}
+  .prose .table-scroll{overscroll-behavior-x:contain}
+}
+@media print{
+  .reader-header,.reader-sidebar,.reader-mobile-toc,.reader-footer,.skip,body::before{display:none}
+  .reader-layout{display:block}
+  .reader-shell{max-width:none;padding:0}
+  .reader-hero{padding:0}
+  .prose{max-width:none;font-size:11pt}
+  body{background:white!important;color:black}
+  .table-scroll{overflow:visible}
+  .prose table{min-width:0}
+  .prose h2{break-after:avoid}
+  .prose a{color:black}
+}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="../roadmap.html">
+<link rel="alternate" hreflang="en" href="roadmap.html">
+<link rel="stylesheet" href="../pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head>
+<body data-site="roadmap">
+<a href="#route-content" class="skip">Skip to the main text</a>
+<header class="reader-header">
+  <div class="reader-top">
+    <a href="index.html" class="reader-logo"><img class="seal" src="../favicon.svg" width="43" height="43" alt="">Hexagon Engineer</a>
+    <a class="site-language" href="../roadmap.html" hreflang="zh" lang="zh" aria-label="切换到简体中文" title="切换到简体中文"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a><a href="index.html#journey" class="ink-link">Field notes ↗</a>
+  </div>
+  <div class="reader-progress" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+</header>
+<main class="reader-shell">
+  <section class="reader-hero" aria-labelledby="page-title">
+    <div>
+      <p class="chapter">Roadmap · Seven parts</p>
+      <h1 id="page-title">From idea to working project</h1>
+    </div>
+    <p class="reader-meta">Selected chapters · Study guide</p>
+  </section>
+  <details class="reader-mobile-toc">
+    <summary>Contents</summary>
+    <nav aria-label="Mobile table of contents"><a href="#卷一--志向与起点">I · Goals and starting point</a><a href="#卷二--根基">II · Foundations</a><a href="#卷三--六路技艺">III · Six disciplines</a><a href="#卷四--主线行程">IV · Learning sequence</a><a href="#卷五--项目历练">V · Project practice</a><a href="#卷六--装备与准入">VI · Tools and training</a><a href="#卷七--验收与复盘">VII · Assessment and review</a></nav>
+  </details>
+  <p class="table-tip">Scroll sideways to see the rest of a wide table.</p>
+  <div class="reader-layout">
+    <aside class="reader-sidebar">
+      <p class="chapter">Contents</p>
+      <nav aria-label="Table of contents"><a href="#卷一--志向与起点">I · Goals and starting point</a><a href="#卷二--根基">II · Foundations</a><a href="#卷三--六路技艺">III · Six disciplines</a><a href="#卷四--主线行程">IV · Learning sequence</a><a href="#卷五--项目历练">V · Project practice</a><a href="#卷六--装备与准入">VI · Tools and training</a><a href="#卷七--验收与复盘">VII · Assessment and review</a></nav>
+      <p class="muted">Choose a section that interests you and a question you can test.</p>
+      <a href="index.html#practice" class="ink-link">Back to the lab ↗</a>
+    </aside>
+    <article id="route-content" class="prose" aria-label="Full learning roadmap"><h2 id="修行纲领--成长路线">The engineering roadmap</h2>
+<blockquote>
+<p>The long-term aim is to carry creative skills from one field to another. Start with something you want to make, even if you have no design yet. Use AI to explore principles across fields. Draw on existing tools, processes and expertise, make the key trade-offs yourself and test what you build in experiments and in use.<br />
+Build on a software background and five shared foundations — mathematics, physics, chemistry, biology and computer science. Practice across six engineering disciplines, starting with electricity, semiconductors, components and circuits. Add embedded systems, circuit boards and mechanical design when interfaces and fabrication call for them. Learn CNC as needed. Practical mains work belongs in a formal training program.<br />
+Version 2.3 · 12 December 2026. New interdisciplinary guides use electronics and robotics to connect scientific principles to design decisions and tests.</p>
+</blockquote>
+<p><a href="index.html">Field notes</a> · <a href="study.html">Study guides</a> · <a href="index.html#catalog">Lab index</a></p>
+<p><strong>Start with one test you can run now. Follow the prerequisites through to a finished project.</strong> This roadmap sets goals and learning order. Knowledge maps track individual topics, project records hold results, and assessment criteria determine skill levels. The chapter names help navigation. Each task has concrete engineering criteria.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Guiding question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#卷一--志向与起点">I · Goals and starting point</a></td>
+<td>What do you want to build? What experience and resources do you have?</td>
+</tr>
+<tr>
+<td><a href="#卷二--根基">II · Foundations</a></td>
+<td>Which principles are missing? How do circuits connect to code?</td>
+</tr>
+<tr>
+<td><a href="#卷三--六路技艺">III · Six disciplines</a></td>
+<td>How do six disciplines work together? When do you bring in another?</td>
+</tr>
+<tr>
+<td><a href="#卷四--主线行程">IV · Learning sequence</a></td>
+<td>What comes next? When are you ready to move on?</td>
+</tr>
+<tr>
+<td><a href="#卷五--项目历练">V · Project practice</a></td>
+<td>How do you turn an observation into an idea, choose a principle and build something you can test?</td>
+</tr>
+<tr>
+<td><a href="#卷六--装备与准入">VI · Tools and training</a></td>
+<td>What tools, facilities, protection and training do you need?</td>
+</tr>
+<tr>
+<td><a href="#卷七--验收与复盘">VII · Assessment and review</a></td>
+<td>How can you check the result, carry a lesson to a new problem and record progress?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sections retain their original numbers and titles so that older references still work. Follow the order of the seven parts as you read.</p>
+<h2 id="卷一--志向与起点">I · Goals and starting point</h2>
+<h3 id="0-目标与起点">0. Goals and starting point</h3>
+<p>The long-term goal is to understand and make a wide range of things. Six engineering disciplines form the first stage. Explore technical ideas regardless of budget. Before any real experiment or fabrication, check the processes, equipment, measurement capability, facilities and personnel. Assembling a device from commercial parts takes a different level of work from making the materials, components and production equipment. Define that boundary at the start.</p>
+<p>Leading your own project means explaining why it matters, why you chose a particular principle and how you know it works. You can use commercial parts, borrow equipment or hire specialists. You should be able to specify what others must deliver and test the resulting assembly.</p>
+<p>This roadmap gives you foundations to extend. Covering a list of courses cannot guarantee that you can manufacture every object. For a new challenge, identify the principles, processes, equipment and tests, then fill the gaps. Specialized fields such as radio frequency engineering, semiconductor fabrication, precision optics and bioengineering enter as the goals demand.</p>
+<p>Software experience helps with requirements, state machines, version control, automated tests, data analysis and debugging. Build intuition about voltage, current, heat, noise, materials and machining variation through physical experiments.</p>
+<p>For each new idea, connect it to a principle and work through three steps in a small experiment. <strong>Predict the result, measure it and explain the difference.</strong>  Use the electronics knowledge map to plan your study. Even if your first board works, spend time on electricity, semiconductor physics and components.</p>
+<p>Use two to three years as a planning window for getting started across six fields. Revisit it quarterly based on available time, equipment and project records. The fields can progress at different rates. You can begin making products before reaching the same level in all six.</p>
+<h2 id="卷二--根基">II · Foundations</h2>
+<h3 id="15-共同科学基础支撑更广泛的制造目标">1.5 Scientific foundations for a wider range of projects</h3>
+<p>The plan has three layers. <strong>Scientific foundations → six engineering disciplines → specialties chosen for each project.</strong> Mathematics and computer science provide formal and computational tools. Physics, chemistry and biology explain matter, energy and living systems. These subjects organize study. They add no new skill axes, and you can start building while you learn them.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Starting topics</th>
+<th>Engineering connections</th>
+<th>Minimum evidence of understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="foundations.html#mathematics">Math &amp; statistics</a></td>
+<td>Algebra, functions, geometry and trigonometry, followed by calculus, linear algebra, differential equations, probability and statistics</td>
+<td>Circuits, motion, control, data analysis and experimental design</td>
+<td>Define variables, units and assumptions. Predict changes and explain deviations and uncertainty.</td>
+</tr>
+<tr>
+<td><a href="foundations.html#physics">Physics</a></td>
+<td>Mechanics, electromagnetism, heat, fluids, vibration, waves and elementary optics. Add atomic and quantum concepts for semiconductors and optics.</td>
+<td>Build on circuits and mechanics. Add thermal science, fluids, waves and optics.</td>
+<td>Use conservation laws within their range of validity and make a testable prediction.</td>
+</tr>
+<tr>
+<td><a href="foundations.html#chemistry">Chemistry</a></td>
+<td>Atoms, molecules, bonds, amount of substance, solutions, concentration, stoichiometry, acids and bases, redox, equilibrium and kinetics. Then explore organic chemistry.</td>
+<td>Materials, corrosion, electrochemistry, adhesives and biochemistry</td>
+<td>Balance a reaction, calculate quantities with units and explain how materials or environmental conditions affect the process.</td>
+</tr>
+<tr>
+<td><a href="foundations.html#biology">Biology</a></td>
+<td>Cells, metabolism, genetics, molecular mechanisms, physiology, microbes, evolution, ecology and experimental methods</td>
+<td>Bioinformatics, sensing, microscopy and scientific instruments</td>
+<td>Separate observation from inference. Plan comparisons and repeats and state the limits of the conclusion.</td>
+</tr>
+<tr>
+<td><a href="foundations.html#computer-science">Computer science</a></td>
+<td>Digital logic, computer architecture, algorithms, data structures, languages, operating systems, networks and data management</td>
+<td>Draw on software and embedded experience. Focus first on how hardware executes code.</td>
+<td>Trace execution and data flow. Provide an implementation and test record that others can reproduce.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Extend physics beyond cooling and circuit analysis to include these topics in thermal science, electromagnetism and waves.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Concepts and applications</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thermodynamics</td>
+<td>Temperature, pressure, state, internal energy, heat, work, energy conservation, entropy and efficiency for refrigeration, compression and energy conversion</td>
+<td>Draw an energy balance for a process. Separate theoretical limits from real losses. Begin with calculations and models.</td>
+</tr>
+<tr>
+<td>Fluid mechanics</td>
+<td>Density, pressure, flow, viscosity, continuity and resistance in ducts, pipes, pumps, hydraulics and pneumatics</td>
+<td>Change pipe geometry or flow in a model. Explain the pressure drop and assumptions. Avoid high-pressure vessels as a starting exercise.</td>
+</tr>
+<tr>
+<td>Vibration, waves and optics</td>
+<td>Amplitude, frequency, phase, resonance, propagation, reflection, refraction, interference and imaging</td>
+<td>Use a waveform model or an ordinary visible-light image. Predict the effect of changing a parameter and distinguish ray and wave models.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Explore these foundations gradually. Continue with electronics and address math, chemistry and physics as questions arise. Biology can develop as an independent interest.</p>
+<h3 id="16-生物学基础与工程连接">1.6 Biology and its engineering connections</h3>
+<p>Study biology in its own right. Start with a general overview and then explore the modules below. Use public data, diagrams, models, ordinary plant observations and prepared teaching specimens.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Core question</th>
+<th>Example of early work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell biology</td>
+<td>Cell structure, membranes and transport, signaling and the cell cycle</td>
+<td>Label cell structures and functions. Explain one transport process and distinguish diagrams from observations.</td>
+</tr>
+<tr>
+<td>Biochemistry</td>
+<td>Proteins, carbohydrates, lipids, nucleic acids, enzymes and metabolism</td>
+<td>Explain the roles of enzymes and energy conversion. Sketch a simplified flow of matter and energy and state what you left out.</td>
+</tr>
+<tr>
+<td>Genetics and molecular biology</td>
+<td>Inheritance, DNA replication, gene expression, regulation and variation</td>
+<td>Predict an outcome with a simple inheritance model. Illustrate information processing using public, non-sensitive teaching data and cite the source.</td>
+</tr>
+<tr>
+<td>Physiology</td>
+<td>Plant and animal systems, transport, regulation and homeostasis</td>
+<td>Explain one feedback process and identify where the analogy with engineering control breaks down.</td>
+</tr>
+<tr>
+<td>Microbiology</td>
+<td>Structures, metabolism, growth and ecology of bacteria, fungi and other microbes, plus basic properties of viruses</td>
+<td>Use textbooks and public data to compare organisms and their ecological roles. Exclude culture of unknown environmental samples from introductory work.</td>
+</tr>
+<tr>
+<td>Evolution and ecology</td>
+<td>Natural selection, genetic variation, populations, ecosystems and nutrient cycles</td>
+<td>Use data or a model to explain population change. Distinguish individual changes from evolution across generations.</td>
+</tr>
+<tr>
+<td>Experiments and statistics in biology</td>
+<td>Hypotheses, controls, randomization, replication, sample size, error, correlation and causation</td>
+<td>Plan a plant observation or public data analysis. Define the measurements, confounders and limits of the conclusions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Suggested sequence<strong>General biology → basic and introductory organic chemistry → cell biology and biochemistry → genetics and molecular biology → physiology, microbiology or evolutionary ecology.</strong> The overview introduces evolution, ecology and cells from the outset. You can start observing living systems while studying chemistry. Use statistics and experimental design throughout.</p>
+<p>Starting projects that draw on existing skills</p>
+<ul>
+<li><strong>Bioinformatics</strong> — Analyze public teaching data. Save sources, processing steps, plots and reproducible code. Separate statistical results from biological interpretation.</li>
+<li><strong>Observing a plant’s environment</strong> — Use existing sensors to record light, temperature or humidity alongside plant observations. Check the readings, include comparisons and repeat observations. A single correlation cannot establish cause.</li>
+<li><strong>Microscope accessories</strong> — Build a support for lighting and image capture. Use prepared teaching specimens. Check image scale and positioning repeatability. Keep homemade equipment out of diagnostic use.</li>
+</ul>
+<p>Choose one of these entry points at a time. Work involving live microbial cultures, human samples, genetic manipulation or animal experiments requires separate review of the materials, training, facilities and applicable rules. This introductory path omits those procedures.</p>
+<h3 id="12-需要补充的专业知识">1.2 Specialized knowledge to add</h3>
+<p><a href="study.html">The interdisciplinary guides</a> connect 13 topics to existing projects. For electronics, begin with <a href="study.html#工程数学">Engineering mathematics</a> and <a href="study.html#测量与实验设计">Measurement &amp; experiment design</a>. Predict the period of a blinking LED and decide what range is acceptable. After studying capacitor charging and discharging, try the <a href="feedback-control.html">control lab</a> to explore feedback and sampling. For robotics, use <a href="study.html#工程力学">Engineering mechanics</a> to analyze arm positions, then apply <a href="study.html#系统工程">Systems engineering</a> to connect system requirements to components, interfaces and evidence.</p>
+<p>These engineering foundations support the first six disciplines, especially for small electromechanical devices. Sections 1.5–1.7 cover the broader sciences and biology. This is a study plan. Each project supplies calculations, models or measurements to show what you have learned. Go as deep as each project requires.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Specialty</th>
+<th>Core material</th>
+<th>Where and when to learn it</th>
+<th>Minimum demonstration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital logic &amp; computer architecture</td>
+<td>Gates, adders, flip-flops, registers, clocks, instruction decoding, CPU and I/O</td>
+<td>A priority across electronics, embedded systems and software. Start after transistor switching.</td>
+<td>Build an adder and memory in a logic simulator. Trace data and state changes for one instruction.</td>
+</tr>
+<tr>
+<td>Engineering mathematics</td>
+<td>Calculus, linear algebra, differential equations, probability and statistics</td>
+<td>All six disciplines. Add topics as circuits, motion and measurement require them.</td>
+<td>Predict one RC charge or discharge curve with units and explain the effect of parameter changes. Later, analyze error in repeated measurements.</td>
+</tr>
+<tr>
+<td>Engineering mechanics</td>
+<td>Statics, dynamics and mechanics of materials for analyzing forces, motion and deformation</td>
+<td>Structures and manufacturing, before designing load-bearing parts or mechanisms</td>
+<td>Draw a free-body diagram. Estimate bracket deflection or drive torque and check it with a low-risk test.</td>
+</tr>
+<tr>
+<td>Materials &amp; production processes</td>
+<td>Metals and plastics, fits and tolerances, surface treatments, machining and assembly</td>
+<td>Structures and manufacturing, starting with the first part</td>
+<td>Explain your choices of material and process. Specify tolerances for key dimensions. Record as-built dimensions and assembly results.</td>
+</tr>
+<tr>
+<td>Control theory</td>
+<td>Dynamics, feedback, stability and PID control, which adjusts output using present error, accumulated error and rate of change</td>
+<td>Electronics, embedded systems and mechanics, after basic I/O and dynamic response</td>
+<td>Compare responses to a disturbance with and without feedback in a model. Move to low-voltage tests once drive and protection requirements are met.</td>
+</tr>
+<tr>
+<td>Signals &amp; measurement</td>
+<td>Sampling, filtering, frequency analysis, sensors, errors and calibration</td>
+<td>Electronics, embedded systems and software, starting with sensor acquisition</td>
+<td>Check readings against a known input. Compare raw and filtered data and explain the trade-off between noise and delay.</td>
+</tr>
+<tr>
+<td>Heat &amp; heat transfer</td>
+<td>Conduction, convection, thermal resistance and temperature rise</td>
+<td>Electronics, electrical engineering and mechanical design for regulators, motors and enclosures</td>
+<td>Estimate power and temperature rise. State ambient and cooling assumptions. Record temperatures under defined conditions and explain deviations.</td>
+</tr>
+<tr>
+<td>Electromagnetism &amp; compatibility</td>
+<td>Induction, coupling, shielding, grounding and interference paths. Electromagnetic compatibility means operating correctly without causing unacceptable interference.</td>
+<td>Electronics and electrical engineering. Start with inductors and revisit with switched loads and integrated devices.</td>
+<td>Identify the interference source, path and affected node. Use waveforms or communication error logs to verify improvements. Compliance requires separate assessment.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mechanics and CNC cover forces, materials and manufacturing. Electronics and electrical engineering cover measurement, electromagnetic behavior and thermal design. The roadmap coordinates shared topics. Math and control theory support all fields without adding new top-level categories.</p>
+<h3 id="13-当前缺口从电路到代码的桥">1.3 Connecting circuits and code</h3>
+<p>A central question is <strong>how voltages represent numbers, how circuits compute and remember, and how a program orders their actions.</strong> Follow this sequence. </p>
+<p><strong>Transistor switches → gates → arithmetic and memory → instruction decoding and timing → processor → programs and external I/O.</strong></p>
+<p>Gates compute outputs from combinations of inputs. A flip-flop stores one bit. Several bits form a register. Machine instructions are bit patterns too. A decoder turns them into control signals, and a clock coordinates updates. Compilation and related steps turn source code into instructions for a processor. The architecture determines the instruction set, storage and interfaces.</p>
+<p>Suggested reading order. Record which books you obtain, read and put into practice.</p>
+<ol>
+<li><strong>Code, 2nd edition, by Charles Petzold.</strong> Trace the path from switches and relays to logic, memory and the CPU. Chinese edition from China Machine Press, ISBN 9787111785095. See the <a href="https://ebooks.cmpbook.com/detail?id=28233">publisher’s description</a> and <a href="https://codehiddenlanguage.com/">interactive companion</a>.</li>
+<li><strong>The Elements of Computing Systems, 2nd edition, by Noam Nisan and Shimon Schocken.</strong> Build logic modules and a computer in a simulator, then connect them to software. Focus on Chapters 1–6 covering Boolean logic, arithmetic, memory, machine language, architecture and the assembler. See the <a href="https://mitpress.ublish.com/book/elements-of-computing-systems-2">original contents</a> and <a href="https://www.nand2tetris.org/">official Nand to Tetris projects</a>. Take up compilers and other projects as needed. You can start with a development board earlier.</li>
+</ol>
+<p>Logic simulation checks digital states and functions. Use electronics texts, component data and experiments to investigate transistor voltages, currents, drive capability and physical timing. You can start embedded experiments before building a discrete computer or finishing all the theory.</p>
+<p>Self-check. When the CPU adds two numbers, where are the inputs stored? Which circuits add them? What holds the result? When an LED changes, how did the program affect the pin? Draw each path, explain the result and connect it to the registers and interfaces of a specific board.</p>
+<h3 id="14-按项目补基础的顺序">1.4 What to study as projects grow</h3>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Project stage</th>
+<th>Priority topics</th>
+<th>Evidence for moving on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electronics fundamentals</td>
+<td>Circuit analysis, followed by digital logic and computer architecture after transistor switching. Add math as needed.</td>
+<td>Explain a simple circuit and trace a digital module’s input, storage and output.</td>
+</tr>
+<tr>
+<td>Sensors and development boards</td>
+<td>Sampling, filtering, sensors and measurement errors</td>
+<td>Check readings against known inputs and explain errors and delays.</td>
+</tr>
+<tr>
+<td>Enclosures and mechanisms</td>
+<td>Mechanics, materials, fits and tolerances. Add motors, drives and feedback for moving parts.</td>
+<td>Justify key dimensions and forces. Verify interfaces, motion and protection.</td>
+</tr>
+<tr>
+<td>Integrated device</td>
+<td>Thermal design, electromagnetic compatibility, assembly and the foundations needed for specific issues</td>
+<td>Check temperature, interference and assembly under defined operating conditions. Keep evidence of revisions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Introduce heat, electromagnetic effects and safety with the first relevant circuit. Go deeper at integration. Next, prioritize mechanics and control. Choose a few topics at a time and make experiments part of the work.</p>
+<h3 id="17-学习状态深度与资料归档">1.7 Depth, progress and records</h3>
+<p>The foundations now span introductory science and engineering. Each new project sets the depth required. Look for four gaps. <strong>Do you understand the principles, know the process, have the necessary equipment and measurement capability, and know how to verify the result?</strong> An open budget still leaves process and verification requirements to satisfy.</p>
+<p>Use three questions to decide how far to go.</p>
+<ul>
+<li><strong>What principles might explain a new observation?</strong> Explore materials, energy, information and human perception widely enough to name examples and predict the direction of a change. Estimate the order of magnitude before reading an AI calculation. Ask whether measurement error could hide a difference between samples.</li>
+<li><strong>How would I spot a mistake in a source or an AI explanation?</strong> Learn specialized details as you go when a cheap test can resolve them. For assumptions that can make or break a project, understand the conditions, predict an outcome and run the test.</li>
+<li><strong>Who can supply sound evidence if my equipment cannot settle the question?</strong> Observe actual users. Ask a fabricator to assess the drawing. Commission testing when necessary. Explain the question, samples, operating conditions and acceptance criteria yourself.</li>
+</ul>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Meaning</th>
+<th>What to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planned</td>
+<td>In the roadmap, with no study or test record yet</td>
+<td>New topics start here. Existing skill levels stay unchanged.</td>
+</tr>
+<tr>
+<td>In progress</td>
+<td>Reading, practicing or observing</td>
+<td>Record the question, sources and any unexplained behavior.</td>
+</tr>
+<tr>
+<td>Basics verified</td>
+<td>You can explain, predict and check a result under specified conditions.</td>
+<td>Link the calculation, model, data or lab record and state the limits. Professional proficiency requires further evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the questions in <a href="foundations.html">Scientific foundations</a> to fill gaps. Record stand-alone exercises by subject. Keep a design’s assumptions, models and measurements with the <a href="index.html#catalog">project</a>. Each discipline can cite the same evidence and state what it demonstrates. Plans and examples alone do not count toward personal assessment.</p>
+<h2 id="卷三--六路技艺">III · Six disciplines</h2>
+<h3 id="1-六个维度如何配合">1. How the six disciplines work together</h3>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>Role in a project</th>
+<th>When to focus</th>
+<th>Key check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software</td>
+<td>Configuration, displays, logs, data processing and automated tests</td>
+<td>Apply existing skills throughout</td>
+<td>Someone else can follow the instructions and run it. Key behavior has tests.</td>
+</tr>
+<tr>
+<td>Electronics</td>
+<td>Power, I/O, protection and PCB design</td>
+<td>Main focus for the first six months</td>
+<td>Measurements match calculations or deviations have explanations.</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>Use a microcontroller to read inputs and control outputs</td>
+<td>After basic components and interfaces, starting with a development board</td>
+<td>Program behavior, electrical interfaces and timing all work as required.</td>
+</tr>
+<tr>
+<td>Mechanics</td>
+<td>Enclosure, mounting, assembly and servicing</td>
+<td>Once the first board’s dimensions are known</td>
+<td>Critical dimensions pass and interfaces and parts fit without interference.</td>
+</tr>
+<tr>
+<td>CNC</td>
+<td>Turn designs into physical parts</td>
+<td>Once you have a defined machining need and access to training</td>
+<td>Verify toolpaths, workholding and finished dimensions.</td>
+</tr>
+<tr>
+<td>Electrical power</td>
+<td>Understand distribution, protection and industrial control interfaces</td>
+<td>Start theory early. Schedule practical work through a training program.</td>
+<td>Record theory, practice and qualifications separately.</td>
+</tr>
+</tbody>
+</table></div>
+<p>CNC stands for computer numerical control. CAM, or computer-aided manufacturing, turns a part model into toolpaths. Laser cutting and milling use different equipment, materials and safeguards. Each process requires its own training.</p>
+<h4 id="11-三个方向六项能力">1.1 Three groups, six skills</h4>
+<p>Group the six disciplines into three areas to study complete devices. Keep the separate records, skill chart and assessment criteria for each discipline.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Disciplines</th>
+<th>Combined practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software &amp; embedded systems</td>
+<td>Software, embedded systems</td>
+<td>Desktop function → device program → I/O and communication tests</td>
+</tr>
+<tr>
+<td>Structures &amp; manufacturing</td>
+<td>Mechanics, CNC</td>
+<td>Mechanical design → material and process selection → fabrication → measurement → assembly and revision</td>
+</tr>
+<tr>
+<td>Electronics &amp; electrical power</td>
+<td>Electronics, electrical power</td>
+<td>Signals and control → power and load drive → measurements, protection and fault analysis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mechanical design also involves sheet metal and 3D printing. After fabrication come soldering, crimping, fastening and assembly. Electronics and power engineering share electrical principles. Distribution, insulation, grounding and fault protection require specific training. Even low-voltage equipment can store or deliver hazardous energy at high currents.</p>
+<h2 id="卷四--主线行程">IV · Learning sequence</h2>
+<p>This first stage follows electronics into related engineering fields. Choose the next step by checking prerequisites and evidence. If your project uses other principles, begin with its material, process, measurement and safety requirements. See <a href="#自主作品怎样开始">Starting a project of your own</a>.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Prerequisite</th>
+<th>Demonstrable result</th>
+<th>Evidence for moving on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Electricity and circuits</td>
+<td>Recognize low-voltage lab conditions and check instruments and power first</td>
+<td>Resistor network calculations, explanations and measurements or model checks with a stated scope</td>
+<td>Explain voltage, current and energy. Predict divider loading and RC behavior.</td>
+</tr>
+<tr>
+<td>B · Semiconductors and components</td>
+<td>Explain the core ideas in A in your own words</td>
+<td>Lattice and carrier diagrams, device polarity and curves, and current-limiting exercises</td>
+<td>Relate device structure to behavior and check actual ratings and protection.</td>
+</tr>
+<tr>
+<td>C · Circuits and schematic validation</td>
+<td>Verify B and cover the principles behind the target function.</td>
+<td>Calculations, full part numbers, data sheets, simulation and breadboard measurements</td>
+<td>Explain the role of each component, key values and behavior under faults.</td>
+</tr>
+<tr>
+<td>D · PCB design and integration</td>
+<td>Test the target circuit in C.</td>
+<td>Design checks, fabrication previews, the physical board and a first power-up log</td>
+<td>Compare measurements with manufacturing files. Add mechanics when dimensions and interfaces are stable.</td>
+</tr>
+<tr>
+<td>E · Mechanics and CNC</td>
+<td>Determine the actual dimensions. Machining also calls for training and facilities.</td>
+<td>Models, drawings, processes, dimensions and assembly checks</td>
+<td>Extend skills as needed. Assess personal CNC operating skills separately from outsourced fabrication.</td>
+</tr>
+<tr>
+<td>F · Electrical power</td>
+<td>Continue theory and enter formal training for practical work.</td>
+<td>Training, exams, certification and records of authorized tasks</td>
+<td>Apply separate criteria. Electronics and PLC simulations cannot establish practical power qualifications.</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3 id="3-分阶段路线">3. The learning sequence</h3>
+<h4 id="阶段-a电学与电路基础">Stage A · Electricity and circuits</h4>
+<p><strong>Understand where voltage and current come from. Analyze resistor networks, then explore capacitors, inductors and waveforms.</strong></p>
+<p>Electronics map stages 0–3 cover charge and fields → conduction in metals → voltage, current and energy → series and parallel resistors → voltage dividers and loads → charging, discharging and waveforms.</p>
+<ul>
+<li>Check instruments and current limits throughout. Start with calculated resistor networks and verify component values before assembly.</li>
+<li>Explain voltage, current, energy and reference points in your own words.</li>
+<li>Predict and check how a load affects a divider. Use a diagram or simulation to predict how fast an RC network charges and discharges.</li>
+<li>If the ideas still feel disconnected, work through sketches, short problems and measurements before adding more chips.</li>
+</ul>
+<p>To pass, explain what you see, draw the current paths and predict how parameter changes affect them. Observe inductive spikes in simulation first. Wait until you understand diodes and protection before testing a physical freewheel path.</p>
+<h4 id="阶段-b半导体与基础器件">Stage B · Semiconductors and components</h4>
+<p><strong>Connect the behavior of materials inside a device to what you can observe outside it.</strong></p>
+<p>Electronics map stages 4–6 cover valence electrons and silicon lattices → energy bands and carriers → doping and N/P types → drift and diffusion → PN junctions → diodes and LEDs → BJTs and MOSFETs.</p>
+<ul>
+<li>Use 3D atomic models for lattices and doping. Use animation for hole motion and PN junctions. Build intuition before introducing equations.</li>
+<li>Study electrons and holes, majority and minority carriers, overall charge neutrality, depletion regions and external bias. Semiconductor fundamentals are essential here.</li>
+<li>After studying PN junctions, try a current-limited LED. Explain polarity, light emission and current limiting. Choose real parts and check their data sheets.</li>
+<li>After studying transistors, choose a verified part to control a current-limited LED and compare its operation with another type. Leave motors for later.</li>
+</ul>
+<p>To pass, explain behavior from structure and check it against curves or measurements. A complete derivation of semiconductor physics can wait. Naming parts or copying a diagram alone is insufficient. Take the time you need.</p>
+<h4 id="阶段-c功能电路与原理图验证">Stage C · Circuit design and schematic validation</h4>
+<p><strong>Explain the role of each part in the proposed circuit and verify its critical parameters.</strong></p>
+<p>Electronics map stages 7–8 introduce ICs, power, feedback and logic. Then choose one area for deeper work — transistor switching, low-frequency 555 timers, low-current linear regulators or basic signal conditioning.</p>
+<ul>
+<li>For a 555, study RC timing, comparison and state storage first. Then read the block diagram and calculate frequency.</li>
+<li>Use Logisim for digital counting logic. For analog waveforms, choose a SPICE simulator with suitable device models and compare with measurements. SPICE calculates circuit voltages, currents and transient behavior.<a href="https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md"> Logisim capabilities and limits</a></li>
+<li>Study dropout, feedback and heat before linear regulators. A 7805 is only a candidate. A single device in this TI family cannot meet a 5 V, 3 A target. The specified output reaches up to 1.5 A under appropriate conditions, including adequate cooling.<a href="https://www.ti.com/product/LM7800"> TI product information</a></li>
+<li>Heat calculation exercise. With 12 V in, 5 V out and 0.5 A of load current, neglecting quiescent current gives (12 V − 5 V) × 0.5 A = 3.5 W. This calculation alone does not establish safe operating conditions.</li>
+<li>For op-amps, study gain, operating point and feedback. Then explore when the virtual short and negligible input current approximations hold. Check real input and output ranges.</li>
+<li>Specify exact parts, interfaces, component values, test points, normal and limiting conditions and stop criteria. Complete simulation and breadboard checks.</li>
+</ul>
+<p>To pass, explain the target circuit, calculate values, find relevant data and take measurements. Focus on the functions your circuit actually uses. Other op-amp and digital topics can wait.</p>
+<h4 id="阶段-dpcb-与跨域集成">Stage D · PCB design and integration</h4>
+<p><strong>Turn a tested circuit you understand into a physical board that others can reproduce and debug.</strong></p>
+<p>Explain stages 1–6 of the electronics map and provide evidence for the relevant parts of stages 7–8. A simple first board is fine. Assess understanding independently of board production.</p>
+<ul>
+<li>Verify symbols, footprints and every pin mapping. Set the board outline, interfaces, placement and return paths.</li>
+<li>Run ERC (schematic electrical rules) and DRC (board design rules). Preview Gerber artwork and drill files.</li>
+<li>Inspect incoming boards, solder and check them with power disconnected. Follow the written current-limit and measurement plan for first power-up.</li>
+<li>Once you understand signal levels and drive capability, add a development board for inputs, timing, logs and state machines. Design a custom MCU board when you need one.</li>
+<li>Once dimensions and interfaces stabilize, add an enclosure. Test assembly and make a revision. The low-voltage desktop indicator is one option.</li>
+</ul>
+<p>To pass, match the schematic, files, hardware and measurements. Explain deviations and verify fixes. Add one feature at a time. Revisit earlier stages when prerequisites are missing.</p>
+<h4 id="阶段-e机械与-cnc-扩展相关基础与场地具备后">Stage E · Mechanics and CNC with suitable training and facilities</h4>
+<p>Design a bracket, panel or assembly for an existing device. Study sketch constraints, parameters, drawings, materials, fits and machining directions.</p>
+<ul>
+<li>Specify critical dimensions and allowable deviations before making and measuring the part. Choose tolerances for each application. Blanket limits of ±0.2 mm for printed parts or ±0.1 mm for CNC parts can mislead.</li>
+<li>Outsourcing can test a design. It provides no evidence of personal CNC operation.</li>
+<li>Under supervision, prepare CAM, simulate the toolpath, plan workholding and tool setting, and follow the machine’s dry-run procedure before an approved first article.</li>
+<li>G-code specifies machine motion. It must match the controller and machine configuration. Never run AI-generated code directly on a machine.</li>
+</ul>
+<p>To pass, keep models, drawings, process settings, toolpaths and dimensional records. Attribute errors to design, fabrication or measurement. If you lack the training or facilities, keep designing and outsource production until you are ready.</p>
+<h4 id="阶段-f强电电气理论持续实操单独准入">Stage F · Electrical power and separate practical training</h4>
+<p><strong>Understand protection and control principles. Learn physical operations through formal training.</strong></p>
+<ul>
+<li>Study AC RMS values, power, overcurrent and residual-current protection, protective earthing, isolation and stored energy. Begin with de-energized training equipment, simulation or controlled low-voltage circuits.</li>
+<li>After the earlier stages, assess the suitability of 12 V or 24 V motor and relay experiments. Consider starting and stall currents, inductive current paths, heating and motion. A 24 V label alone cannot establish safety.</li>
+<li>Home exercises exclude exposed 220 V lamps, reversing mains motors, thyristor dimmers and live tests on homemade distribution boards.</li>
+<li>Practical mains work belongs in qualified facilities with instructors. Follow site procedures for shutdown, isolation, lockout, verification and supervision. This guide cannot replace a site procedure. A simple test pen alone cannot establish that a circuit is de-energized.</li>
+<li>For low-voltage electrician training in China, consult local authorities for eligibility, providers and examinations. Workers in covered special operations require training, a passing assessment and a valid operating certificate. The assessment covers theory and practice. Check the applicable rules and task category.<a href="https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202512/t20251219_589223.shtml"> Ministry of Emergency Management Order 19, effective 1 June 2026</a></li>
+</ul>
+<p>On this roadmap, Level 1 in electrical power requires theory and practical training, both exams and the relevant operating certificate. Passing theory alone counts as partial progress. A certificate has a defined scope and does not qualify someone for every electrical system.</p>
+<h3 id="4-前-30-天建立基础不以出板为目标">4. First 30 days · Build the foundations</h3>
+<p>Use these four weeks as a suggested pace. Finish stages 1–2 of the electronics map, then start 3–4 as your understanding allows. Extend the schedule when needed. Buying parts or copying wiring will not close a gap in understanding.</p>
+<h4 id="第-1-周电荷电场电压与电流">Week 1 · Charge, fields, voltage and current</h4>
+<ul>
+<li>[ ] List available time, tools and budget. Read the power supply and multimeter manuals.</li>
+<li>[ ] Use the illustrations in textbook sections 2.2–2.6 to relate current and voltage to the microscopic structure of conductors.</li>
+<li>[ ] Draw a closed loop. Explain the current direction and the energy supplied by the source.</li>
+<li>[ ] Use models and short exercises for concepts you cannot explain yet. Leave ICs for later.</li>
+</ul>
+<h4 id="第-2-周电阻网络与测量">Week 2 · Resistor networks and measurements</h4>
+<ul>
+<li>[ ] Distinguish series and parallel connections. Practice Ohm’s law, power calculations and current balance at nodes.</li>
+<li>[ ] Sketch a voltage divider and predict its output before and after adding a load.</li>
+<li>[ ] Check parts, power supply, current limit and meter connections before low-voltage measurements.</li>
+<li>[ ] Record calculations, readings, units, tolerances and explanations for differences.</li>
+</ul>
+<h4 id="第-3-周复现基础开始储能与波形">Week 3 · Repeat the basics and explore energy storage</h4>
+<ul>
+<li>[ ] Rebuild the resistor experiment from the schematic alone and explain each test point.</li>
+<li>[ ] Once the basics hold, examine capacitor structure and RC charging and discharging. Observe the curves first, then explain their shapes.</li>
+<li>[ ] Explore magnetic fields and energy storage in inductors. Keep unprotected voltage spikes in simulation.</li>
+</ul>
+<h4 id="第-4-周基础复盘与半导体入口">Week 4 · Review and begin semiconductors</h4>
+<ul>
+<li>[ ] Explain the connection between charge, electric field, current and circuit analysis.</li>
+<li>[ ] Once ready, begin stage 4 with silicon valence electrons, covalent bonds and lattices.</li>
+<li>[ ] Add one idea at a time. Continue electrons, holes, doping and PN junctions in later weeks.</li>
+<li>[ ] Save diagrams, exercises and lab notes. Move to PCB design when the prerequisites are in place.</li>
+</ul>
+<p>Physical LED experiments come after PN junctions and diodes. If you have already lit an LED, return to the explanation. Development boards, 555 timers, PCB fabrication and printing follow their prerequisites.</p>
+<p>Self-test. How does adding a load change the connections in a voltage divider? Draw the equivalent circuit, make a prediction and measure it.</p>
+<h2 id="卷五--项目历练">V · Project practice</h2>
+<h3 id="5-跨域项目与兴趣支线">5. Interdisciplinary projects and side interests</h3>
+<p>A low-voltage desktop indicator makes a good first integrated project. Later, try a data logger, a small rover or a device with a moving mechanism. Revisit currents, protection and mechanical hazards whenever you add a motor or an energy storage component.</p>
+<p>Recheck the parameters and prerequisites of these earlier proposals before building.</p>
+<ul>
+<li>8-bit TTL computer. Verify the clock and one counter before adding registers and a bus. Save this for after the first month.</li>
+<li>Minimal MCU system. Begin after the development board is reliable. Verify power, reset, clock and programming interface.</li>
+</ul>
+<p>Leave high-energy inverters, homemade machine tools and mains-powered home control for a separate assessment after several small projects and training in the relevant protections.</p>
+<h3 id="自主作品怎样开始">Starting a project of your own</h3>
+<p>If an exercise specifies a principle, make a prediction and run the test. For your own invention, first turn an observation into a testable question.</p>
+<ol>
+<li><strong>Describe the situation.</strong>  Who has a problem, and under what conditions? What should change? Describe a result the user could observe. Leave parts and implementation open for now.</li>
+<li><strong>Compare principles.</strong>  List different ways to produce the same effect. Ask AI for approaches and counterexamples in other industries. Identify the constraint that could change your choice.</li>
+<li><strong>Test the biggest uncertainty first.</strong>  Write down a condition under which the candidates should behave differently. Use a sample, measurement or observation to tell them apart. Choose, revise or stop based on the result.</li>
+<li><strong>Divide the work.</strong>  Decide which judgments to make yourself, what AI can help check, which parts to buy and which operations need a specialist. Agree on purpose, interfaces or critical dimensions and the acceptance test for each outside deliverable.</li>
+</ol>
+<p>Suppose a parcel arrives upright. The recipient wants to know whether it tipped over in transit. A sensor could log its orientation. A ball that drops into a second compartment on tipping could leave a visible record. If a yes-or-no answer is enough, first check whether vibration alone could move the ball. Compare an upright vibration trial with a tip-and-restore trial. If the recipient also needs the time of the event, revisit the logging option. This thought exercise leaves the design and operating limits for testing.</p>
+<h3 id="每次历练的固定闭环">A repeatable project cycle</h3>
+<p><code>Requirements → principle → calculation → simulation or experiment → build → measure → explain deviations → review</code></p>
+<p>Before starting, define the goal, inputs, outputs, constraints, missing prerequisites, success criteria and stop conditions. Keep the final version, test method, observations and limitations. A small experiment can finish at proof of concept. A PCB project needs the full engineering workflow.</p>
+<h2 id="卷六--装备与准入">VI · Tools and training</h2>
+<h3 id="2-装备按项目缺口采购">2. Equipment · Buy for the current project</h3>
+<h4 id="21-第一阶段盘点表">2.1 First-stage inventory</h4>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use and selection criteria</th>
+<th>When to obtain it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multimeter</td>
+<td>Measure DC voltage, resistance and continuity. Check input protection, fuses, probes and the manual.</td>
+<td>Before the first physical experiment</td>
+</tr>
+<tr>
+<td>Commercial isolated DC bench supply</td>
+<td>5 V output, adjustable current limit and clear voltage and current displays. Check the low-current setting range for small circuits.</td>
+<td>Before the first physical experiment</td>
+</tr>
+<tr>
+<td>Breadboard, jumper wires, LEDs, resistors and buttons</td>
+<td>Check for breaks in the supply rails. Use parts with documented specifications.</td>
+<td>First stage</td>
+</tr>
+<tr>
+<td>MCU development board</td>
+<td>An MCU is a microcontroller. Choose a well-documented board with a programming interface and clear logic voltage specifications.</td>
+<td>After basic components and interfaces</td>
+</tr>
+<tr>
+<td>Temperature-controlled soldering station, stand, tweezers and solder wick</td>
+<td>Arrange ventilation, a heat-resistant mat and eye protection. Match the tip to the joints.</td>
+<td>Before soldering</td>
+</tr>
+<tr>
+<td>Oscilloscope and suitable probes</td>
+<td>View voltage over time. Choose bandwidth, channel count and probes for the signals and measurement method.</td>
+<td>When debugging a 555, button waveforms or analog signals</td>
+</tr>
+<tr>
+<td>Logic analyzer</td>
+<td>Capture digital changes and inspect serial and bus timing. Confirm input voltage limits.</td>
+<td>When troubleshooting protocols</td>
+</tr>
+<tr>
+<td>Calipers</td>
+<td>Check board outlines, hole spacing, interfaces and enclosure dimensions.</td>
+<td>When mechanical design begins</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep using tools that meet your needs. A signal generator, hot-air station and 3D printer can wait. Check accuracy, input protection and actual specifications alongside display digits, range and advertised bandwidth.</p>
+<h4 id="22-机械与加工设备">2.2 Mechanical and fabrication equipment</h4>
+<ul>
+<li>Draw a specific part before deciding whether to borrow a machine, outsource printing or buy a printer. Include consumables, failed parts, maintenance and workspace in the budget.</li>
+<li>Before CNC work, confirm training, documentation, guards, emergency stop, chip removal and workholding. Let the instructor choose a first material suited to the machine. Aluminum and PCB milling need separate consideration.</li>
+<li>For lasers, review classification, enclosure and interlocks, fume extraction and fire precautions separately. Disregard older shopping lists that combined unrelated machine types.</li>
+<li>Leave mains equipment and its protective arrangements to a qualified training facility. An isolation transformer, residual-current device and insulating gloves do not make a home mains lab safe.</li>
+</ul>
+<h4 id="23-预算与软件">2.3 Budget and software</h4>
+<p>Budget for a specific need. Record purpose, existing alternatives, exact model, specifications, quotation date, accessories, consumables and total cost for each purchase.</p>
+<p>Start with EasyEDA for schematics and PCBs. Use the development environment for your chosen board. At the mechanical stage, select a computer-aided design (CAD) tool to define geometry and dimensions.</p>
+<p>Autodesk Fusion for personal use targets eligible non-commercial users. The listed annual revenue limit is below US$1,000, with restrictions on CAM and drawings. Disregard the earlier US$100,000 figure and check the available simulation features. Educational access has separate criteria. Review current terms when registering or buying.<a href="https://www.autodesk.com/ca-en/products/fusion-360/personal"> Autodesk personal use</a> and <a href="https://help.autodesk.com/view/fusion360/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FFusion-360-Free-License-Changes.html">Feature limits</a></p>
+<h3 id="6-安全边界">6. Safety boundaries</h3>
+<ul>
+<li>Start with a commercial isolated, current-limited 5 V or 12 V DC supply. Even at low voltage, check for short-circuit heating, stored energy and moving parts.</li>
+<li>An isolated 220 V supply can still kill. Touching both output conductors can cause electric shock. A residual-current device (RCD) covers only certain faults. A collection of protective devices cannot guarantee safety.<a href="https://www.hse.gov.uk/pubns/indg354.pdf"> HSE electrical testing guidance</a> and <a href="https://www.hse.gov.uk/electricity/electricequip.htm">Limits of RCD protection</a></li>
+<li>Preserve protective earth connections. Never lift an oscilloscope’s protective earth to measure a floating node. Establish the ground connections among the probe clip, USB and supply first.</li>
+<li>Disconnect power before soldering or changing connections. Before measuring resistance or continuity, disconnect power and confirm that stored energy has dissipated. Write down the current limit, test points and stop conditions before first power-up.</li>
+<li>Avoid building lithium battery chargers or packs as a beginner. A protection board alone cannot address cell matching, charge control, temperature and fault protection.</li>
+<li>Follow the machine-specific CNC procedure. Complete training and workholding checks first. Wait until motion stops before approaching the tool or cleaning. Keep gloves, clothing and hair away from moving parts.</li>
+<li>Use laser equipment only with suitable enclosures, interlocks, materials, ventilation and fire controls. Never cut PVC or unidentified materials. Ordinary safety glasses cannot provide the required laser protection.</li>
+<li>Exclude high voltage, high current, large capacitors, inverters and mains experiments from the home beginner path. No single voltage or energy threshold guarantees safety.</li>
+</ul>
+<h3 id="7-ai-的角色">7. The role of AI</h3>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>How AI can help</th>
+<th>What you must verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Developing ideas</td>
+<td>Describe the desired effect in the language of other fields. Find possible principles, failures and counterexamples.</td>
+<td>Explain trade-offs and identify assumptions that could change the decision. Check primary sources or run a test that distinguishes alternatives.</td>
+</tr>
+<tr>
+<td>Working with specialists</td>
+<td>Collect process options, interface notes and questions for specialists.</td>
+<td>Check constraints with users and fabricators. Agree on deliverables and acceptance criteria. Verify performance in the complete assembly.</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Plain explanations, interactive models, derivations and exercises</td>
+<td>Make your own predictions and explain measurements.</td>
+</tr>
+<tr>
+<td>Electronics and embedded systems</td>
+<td>Find data sheets, calculate, write code and plan debugging.</td>
+<td>Verify full part numbers, pins, operating limits, timing and measurements.</td>
+</tr>
+<tr>
+<td>Mechanics</td>
+<td>Write modeling scripts, propose dimensions and aid assembly checks.</td>
+<td>Verify dimension sources, materials, process conditions and actual fit.</td>
+</tr>
+<tr>
+<td>CNC</td>
+<td>Explain toolpaths and help review code.</td>
+<td>Check machine compatibility, simulation, workholding and on-site approval.</td>
+</tr>
+<tr>
+<td>Electrical work</td>
+<td>Explain principles and find official sources.</td>
+<td>Verify current procedures, qualifications, site conditions and practical work.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Treat AI output as a draft. Ask for assumptions behind equations, page references or links, expected measurements and remaining uncertainties. Successfully operating a tool does not verify the design.</p>
+<h2 id="卷七--验收与复盘">VII · Assessment and review</h2>
+<h3 id="8-入门验收与项目完成度">8. Entry-level assessment and project progress</h3>
+<p>The table summarizes the entry-level assessment criteria. Refer to the detailed standard when assessing work.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>Level 1 result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software</td>
+<td>A small utility with instructions, tests for key behavior and error handling</td>
+</tr>
+<tr>
+<td>Electronics</td>
+<td>A simple two-layer PCB with requirements, calculations, checks, fabrication, soldering and measurements</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>A development or custom board with input, timed output and serial debugging. Interfaces and behavior have been tested.</td>
+</tr>
+<tr>
+<td>Mechanics</td>
+<td>A modeled, fabricated and measured part that meets predefined dimensional and assembly requirements</td>
+</tr>
+<tr>
+<td>CNC</td>
+<td>After training, an approved first part machined under supervision with dimensions verified</td>
+</tr>
+<tr>
+<td>Electrical power</td>
+<td>Required training, both theory and practical exams and the relevant operating certificate</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reaching Level 1 in all six disciplines completes the foundation goal. A level describes demonstrated tasks within a stated scope. It confers no professional title. Prior software experience also requires evidence before assigning a level.</p>
+<div class="table-scroll" tabindex="0" aria-label="Table with horizontal scrolling"><table>
+<thead>
+<tr>
+<th>Project stage</th>
+<th>Definition</th>
+<th>Evidence of completion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0 · Proof of concept</td>
+<td>An experiment that answers one defined question</td>
+<td>A prediction, result, deviation and conclusion. This can be a complete learning task.</td>
+</tr>
+<tr>
+<td>V1 · Functional prototype</td>
+<td>An integrated physical prototype meeting the current need</td>
+<td>Functions and interfaces pass predefined tests. Include a PCB or enclosure as required.</td>
+</tr>
+<tr>
+<td>V2 · Engineering prototype</td>
+<td>Known issues addressed and thermal, noise and reliability requirements verified</td>
+<td>Repeated tests under stated conditions and a revision record</td>
+</tr>
+<tr>
+<td>V3 · Production readiness</td>
+<td>Controlled documents support repeatable manufacturing and testing</td>
+<td>Complete parts list, fabrication files, assembly and inspection specifications and applicable compliance review</td>
+</tr>
+</tbody>
+</table></div>
+<p>V3 alone does not establish certification or permission to sell. At V0, claim only what the proof of concept demonstrates.</p>
+<h4 id="跨项目迁移验证">Testing transfer between projects</h4>
+<p>After finishing a project, choose a new problem you care about. Leave the method open and choose a different underlying principle. You may use references, AI, commercial parts and outside fabrication. A V0 test is enough if it leaves three kinds of evidence.</p>
+<ol>
+<li><strong>What carried over?</strong>  Link the previous project. Identify one decision method you can reuse and one assumption you must test again.</li>
+<li><strong>How did you choose a method?</strong>  Record the alternatives, trade-offs and your decision. Identify leads from AI, outside parts, processes or advice and how you checked each critical contribution.</li>
+<li><strong>What result supports your decision?</strong>  Compare a prior prediction or success criterion with measurements or real user feedback. Record the conditions. If a result disproves an assumption, state what you ruled out and what to try next.</li>
+</ol>
+<p>Report the stage the project reached and the transferable skill you demonstrated separately. Ruling out a design can show sound judgment. If you claim a working function, include the test. See the transfer criteria in the entry-level standard.</p>
+<h3 id="9-知识固化与复盘">9. Keeping what you learn</h3>
+<ul>
+<li>In the failure log, prioritize recurring faults, lengthy investigations and early safety warnings. Never create a hazardous fault to fill a template.</li>
+<li>Mark topics as planned, in progress or studied and link calculations, experiments or projects. Coverage describes exposure. It cannot establish proficiency.</li>
+<li>Build quick references for parameters and equations you use repeatedly, including conditions and sources. Print only what you need. <strong>Keep each reference in the  <code>notes/</code>  folder for its discipline</strong>.</li>
+<li><a href="study.html#record">Project review template</a> — Record key difficulties, what changed in your understanding and the next improvement. A short version is fine for a small experiment.</li>
+</ul>
+<p>Each week, ask what worked, where you got stuck and what to measure next. Check project evidence and equipment gaps monthly. Revisit priorities and timing quarterly. Judge the work by what the experiments establish.</p>
+</article>
+  </div>
+  <footer class="reader-footer">
+    <a href="#page-title">Back to top ↑</a>
+    <a href="index.html#practice">Back to the lab ↗</a>
+  </footer>
+</main>
+<script>
+const progress=document.querySelector('.reader-progress');
+const mobile=document.querySelector('.reader-mobile-toc');
+const links=[...document.querySelectorAll('.reader-sidebar nav a')];
+const chapters=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current=-1;
+function update() {
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const position=max>0?Math.max(0,Math.min(100,Math.round(scrollY/max*100))):100;
+  progress.setAttribute('aria-valuenow',position);
+  progress.firstElementChild.style.width=position+'%';
+  let active=-1;
+  chapters.forEach((heading,i)=>{if(heading.getBoundingClientRect().top<=120) active=i});
+  if(max-scrollY<2) active=chapters.length-1;
+  if(active===current) return;
+  links.forEach((a,i)=>{
+    if(i===active) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+  current=active;
+}
+mobile.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  mobile.open=false;
+});
+addEventListener('scroll',update,{passive:true});
+new ResizeObserver(update).observe(document.body);
+update();
+</script>
+</body>
+</html>

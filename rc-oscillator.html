@@ -2,7 +2,58 @@
 <style>
 :root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--text:#1b2c39;--muted:#596a78;--line:#d5dfe7;--soft:#edf2f6;--cap:#b16712;--out:#287eac;--active:#168573}@media(prefers-color-scheme:dark){:root{--bg:#121d26;--card:#1a2a36;--text:#eef4f8;--muted:#b3c2cc;--line:#3c5160;--soft:#253845;--cap:#ffc071;--out:#77cbf4;--active:#74d6be}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:28px 22px 45px}h1{font-size:clamp(26px,4vw,37px);line-height:1.3;margin:10px 0}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}a{color:var(--out)}.muted{color:var(--muted)}.small{font-size:13px}.panel{padding:20px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--text);color:var(--card)}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--out);outline-offset:3px}.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}label{display:block}input{width:100%;min-height:32px;accent-color:var(--out)}select{width:100%}.state{background:var(--soft);border-left:4px solid var(--cap);padding:12px 15px;margin:17px 0}.flow{display:grid;grid-template-columns:1fr 45px 1fr 45px 1fr;align-items:center;gap:10px;margin:18px 0}.block{padding:18px 14px;background:var(--soft);border-radius:12px;min-height:118px;text-align:center}.block strong{display:block;margin-bottom:8px}.block .value{font-size:25px;font-variant-numeric:tabular-nums}.arrow{text-align:center;font-size:25px;color:var(--muted)}.feedback{text-align:center;color:var(--active);margin:10px 0 20px}.gauge{padding:12px 12px 30px}.track{height:14px;border-radius:8px;background:var(--line);position:relative;margin-top:38px}.fill{height:100%;border-radius:8px;background:var(--cap);width:0}.tick{position:absolute;top:-8px;bottom:-8px;width:1px;background:var(--text)}.tick span{position:absolute;top:23px;transform:translateX(-50%);white-space:nowrap;font-size:12px}.end{position:absolute;top:-28px;font-size:13px;color:var(--muted)}.left{left:0}.right{right:0}.current{position:absolute;top:-31px;transform:translateX(-50%);font-size:13px;font-variant-numeric:tabular-nums;background:var(--card);padding:0 5px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}.metrics strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.metrics span{font-size:13px;color:var(--muted)}canvas{display:block;width:100%;height:300px}.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:14px}.legend span:before{content:"";display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:7px;background:var(--cap)}.legend .output:before{background:var(--out)}.transport{justify-content:space-between}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}details{margin-top:18px}summary{min-height:40px;cursor:pointer}footer{margin-top:20px;font-size:13px;color:var(--muted)}code{overflow-wrap:anywhere}.number{font-variant-numeric:tabular-nums}@media(max-width:650px){main{padding:20px 12px}.panel{padding:14px}.controls,.comparison{grid-template-columns:1fr}.controls{gap:12px}.flow{grid-template-columns:1fr}.block{min-height:0;padding:12px}.arrow{transform:rotate(90deg);line-height:1}.metrics{gap:8px}.metrics strong{font-size:21px}.row button{flex:1 1 125px}}
-</style></head><body><main>
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="rc-oscillator.html">
+<link rel="alternate" hreflang="en" href="en/rc-oscillator.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head><body data-site="rc-oscillator"><main><div class="site-tools"><a class="site-home" href="index.html"><img class="seal" width="31" height="31" alt="" src="favicon.svg">六边形工程师</a><a class="site-language" href="en/rc-oscillator.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a></div>
 <p class="small muted">电子交互实验 / OSCILLATORS</p><h1>振荡器：直流怎样变成周期信号？</h1>
 <p class="muted">接上恒定的 5 V 电源，不输入正弦波。让“充电 → 到上限 → 放电 → 到下限”不断重复，就能产生周期信号。这里用 RC 充放电与双阈值控制演示。</p>
 <section class="panel"><div class="controls"><div><label for="r">电阻 R：<output id="rValue">47 kΩ</output></label><input id="r" type="range" min="10" max="100" step="1" value="47"></div><div><label for="c">电容 C</label><select id="c"><option value="0.00001">10 µF</option><option value="0.000047">47 µF</option><option value="0.0001">100 µF</option></select></div><div><label for="speed">演示时间速度</label><select id="speed"><option value="0.25">0.25 倍 · 慢放</option><option value="1" selected>1 倍 · 实时</option><option value="5">5 倍 · 加速</option></select></div></div>

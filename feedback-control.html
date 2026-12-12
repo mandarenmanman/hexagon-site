@@ -84,13 +84,64 @@ summary{cursor:pointer;font-weight:650}
   .brand{gap:6px}.brand svg{width:27px;height:27px}
 }
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="feedback-control.html">
+<link rel="alternate" hreflang="en" href="en/feedback-control.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
 </head>
-<body>
+<body data-site="feedback-control">
 <main>
 <header class="mast">
-  <div class="brand"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13H6L9 4L14 20L17 10L19 13H23" fill="none" stroke="#acfae0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>电子实验室 · 自动控制</div>
+  <div class="brand"><img class="seal" width="31" height="31" alt="" src="favicon.svg">电子实验室 · 自动控制</div>
   <a href="study.html#自动控制">阅读导学</a>
-</header>
+<a class="site-language" href="en/feedback-control.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a></header>
 <h1>负载改变后，电压会回来吗？</h1>
 <p class="intro">两组电容都从 2.50 V 开始。到 0.40 s 时，负载开始取电。开环保持原来的驱动，闭环根据读数纠偏。</p>
 <div class="presets" role="group" aria-label="对照实验">

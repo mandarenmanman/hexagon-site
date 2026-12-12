@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oscillators · How can DC produce a periodic signal?</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--text:#1b2c39;--muted:#596a78;--line:#d5dfe7;--soft:#edf2f6;--cap:#b16712;--out:#287eac;--active:#168573}@media(prefers-color-scheme:dark){:root{--bg:#121d26;--card:#1a2a36;--text:#eef4f8;--muted:#b3c2cc;--line:#3c5160;--soft:#253845;--cap:#ffc071;--out:#77cbf4;--active:#74d6be}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:28px 22px 45px}h1{font-size:clamp(26px,4vw,37px);line-height:1.3;margin:10px 0}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}a{color:var(--out)}.muted{color:var(--muted)}.small{font-size:13px}.panel{padding:20px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--text);color:var(--card)}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--out);outline-offset:3px}.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}label{display:block}input{width:100%;min-height:32px;accent-color:var(--out)}select{width:100%}.state{background:var(--soft);border-left:4px solid var(--cap);padding:12px 15px;margin:17px 0}.flow{display:grid;grid-template-columns:1fr 45px 1fr 45px 1fr;align-items:center;gap:10px;margin:18px 0}.block{padding:18px 14px;background:var(--soft);border-radius:12px;min-height:118px;text-align:center}.block strong{display:block;margin-bottom:8px}.block .value{font-size:25px;font-variant-numeric:tabular-nums}.arrow{text-align:center;font-size:25px;color:var(--muted)}.feedback{text-align:center;color:var(--active);margin:10px 0 20px}.gauge{padding:12px 12px 30px}.track{height:14px;border-radius:8px;background:var(--line);position:relative;margin-top:38px}.fill{height:100%;border-radius:8px;background:var(--cap);width:0}.tick{position:absolute;top:-8px;bottom:-8px;width:1px;background:var(--text)}.tick span{position:absolute;top:23px;transform:translateX(-50%);white-space:nowrap;font-size:12px}.end{position:absolute;top:-28px;font-size:13px;color:var(--muted)}.left{left:0}.right{right:0}.current{position:absolute;top:-31px;transform:translateX(-50%);font-size:13px;font-variant-numeric:tabular-nums;background:var(--card);padding:0 5px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}.metrics strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.metrics span{font-size:13px;color:var(--muted)}canvas{display:block;width:100%;height:300px}.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:14px}.legend span:before{content:"";display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:7px;background:var(--cap)}.legend .output:before{background:var(--out)}.transport{justify-content:space-between}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}details{margin-top:18px}summary{min-height:40px;cursor:pointer}footer{margin-top:20px;font-size:13px;color:var(--muted)}code{overflow-wrap:anywhere}.number{font-variant-numeric:tabular-nums}@media(max-width:650px){main{padding:20px 12px}.panel{padding:14px}.controls,.comparison{grid-template-columns:1fr}.controls{gap:12px}.flow{grid-template-columns:1fr}.block{min-height:0;padding:12px}.arrow{transform:rotate(90deg);line-height:1}.metrics{gap:8px}.metrics strong{font-size:21px}.row button{flex:1 1 125px}}
+</style><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="../rc-oscillator.html">
+<link rel="alternate" hreflang="en" href="rc-oscillator.html">
+<link rel="stylesheet" href="../pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head><body data-site="rc-oscillator"><main><div class="site-tools"><a class="site-home" href="index.html"><img class="seal" width="31" height="31" alt="" src="../favicon.svg">Hexagon Engineer</a><a class="site-language" href="../rc-oscillator.html" hreflang="zh" lang="zh" aria-label="切换到简体中文" title="切换到简体中文"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a></div>
+<p class="small muted">Electronics lab / OSCILLATORS</p><h1>How can DC produce a periodic signal?</h1>
+<p class="muted">Start with a steady 5 V supply. Charge to the upper threshold, discharge to the lower threshold and repeat. An RC network and two switching thresholds generate a periodic signal without a sine-wave input.</p>
+<section class="panel"><div class="controls"><div><label for="r">Resistance R<output id="rValue">47 kΩ</output></label><input id="r" type="range" min="10" max="100" step="1" value="47"></div><div><label for="c">Capacitance C</label><select id="c"><option value="0.00001">10 µF</option><option value="0.000047">47 µF</option><option value="0.0001">100 µF</option></select></div><div><label for="speed">Playback speed</label><select id="speed"><option value="0.25">0.25× · Slow</option><option value="1" selected>1× · Real time</option><option value="5">5× · Fast</option></select></div></div>
+<p class="small muted">Changing R or C restarts the capacitor at 0 V. Playback speed affects only what you see. The circuit frequency stays the same.</p>
+<p id="status" class="state" role="status" aria-live="polite"></p>
+<div class="flow" aria-label="Oscillator function diagram for studying behavior only"><div class="block"><strong>DC supply</strong><div class="value" id="supplyValue">5.00 V</div><span class="small muted">Supplies energy</span></div><div class="arrow" aria-hidden="true">→</div><div class="block"><strong>Threshold control</strong><div id="controllerState">Charging</div><span class="small muted">High below the lower limit, low above the upper</span></div><div class="arrow" aria-hidden="true">→</div><div class="block"><strong>Output Vout</strong><div class="value" id="outValue">5.00 V</div><span class="small muted">Alternating levels form a square wave</span></div></div>
+<p class="feedback">Output drives the RC network → capacitor voltage feeds back to the controller → output switches again</p>
+<h2>Capacitor voltage Vc rises and falls exponentially</h2><div class="gauge"><div class="track"><div class="fill" id="fill"></div><span class="end left">0 V</span><span class="end right">5 V</span><span class="tick" style="left:33.333%"><span>Low 1.67 V</span></span><span class="tick" style="left:66.667%"><span>High 3.33 V</span></span><span id="marker" class="current">0.00 V</span></div></div>
+<p id="current" class="small number" aria-live="off"></p>
+<div class="metrics"><div><span>Steady period T</span><strong id="period"></strong></div><div><span>Steady frequency f</span><strong id="freq"></strong></div><div><span>High duty cycle</span><strong>50%</strong></div></div><p class="small muted">The duty cycle is the fraction of a period spent high. With power off, these values show theoretical predictions for the current settings.</p>
+<div class="row transport"><div class="row"><button id="power" aria-pressed="true">Power off &amp; reset</button><button id="play" aria-pressed="true">Pause</button><button id="step">Next transition</button><button id="reset">Watch startup again</button></div><span id="clock" class="small number"></span></div></section>
+<section class="panel"><h2>The capacitor changes gradually. The output switches at each threshold.</h2><div class="legend"><span>Capacitor Vc · Exponential</span><span class="output">Output Vout · Square wave</span></div><canvas id="scope" role="img" aria-label="Capacitor voltage cycles between two thresholds while the output switches between 0 V and 5 V. The first charge starts at 0 V."></canvas><p class="small muted">Dashed lines mark the thresholds and the vertical cursor marks the current time. The plot shows startup first, then scrolls with time.</p></section>
+<section class="panel"><h2>What can it do?</h2><p>Blink an LED, generate a beat, clock a counter or supply a test signal. For precise timing, consider a crystal oscillator. Temperature and component tolerances affect the frequency of a basic RC circuit.</p><div class="comparison"><div><strong>RC filter</strong><p>A filter changes the amplitude and phase of a varying input. A passive RC network alone cannot sustain oscillation from a DC source.</p>Compare the RC filter</div><div><strong>RC oscillator</strong><p>The supply provides energy. The controller changes the direction of current at each threshold, and feedback repeats the cycle. This is a relaxation oscillator. It stores energy and switches when a threshold is reached.</p><a href="index.html#practice">Compare the 555 LED circuit</a></div></div><p><strong>Try it. </strong>Pause and select “Next transition” repeatedly. Does the capacitor voltage stay continuous? Change the capacitance from 10 µF to 100 µF and compare periods.</p></section>
+<details class="panel"><summary>Model, equations and limits</summary><p>This functional diagram assumes an ideal inverting controller with two thresholds. As Vc rises to 2/3 VCC, the output falls from 5 V to 0 V. When Vc falls to 1/3 VCC, the output returns to 5 V. Between thresholds it holds its previous state. This is hysteresis. The output charges and discharges the grounded capacitor through the same resistor R. The thresholds are teaching values. Check the specifications of any real chip.</p><p>At startup, Vc is 0 V and the output immediately goes to 5 V. Capacitor voltage changes continuously while the ideal output can switch instantly. Positive current flows from the output through R to the top of the capacitor. During discharge, current flows in reverse through R into the low output and returns through controller ground to the bottom of the capacitor.</p><p><code>τ = RC<br>Time to first upper threshold = RC ln(3)<br>Steady charge time = discharge time = RC ln(2)<br>T = 2 RC ln(2), f = 1/T<br>Charging · Vc(t) = 5 V − [5 V − Vc(0)] exp(−t/RC)<br>Discharging · Vc(t) = Vc(0) exp(−t/RC)<br>I = (Vout − Vc)/R</code></p><p>Using one R for both paths gives an ideal steady-state duty cycle of 50%. A standard astable 555 uses different resistance paths, so it needs a different frequency equation. The capacitor follows exponential curves. Other oscillators can use different mechanisms.</p><p>The model assumes an ideal 5 V supply and omits propagation delay, output drop and current limits, leakage, tolerances and loading. “Power off &amp; reset” clears the simulated capacitor. A real capacitor can retain charge. Pause freezes the display only. No part selection, SPICE simulation, ERC, DRC or bench testing has been performed. Use this page to study behavior only.</p><p>References · <a href="https://www.ti.com/document-viewer/lit/html/SNOA998">TI relaxation oscillator circuit</a> · <a href="https://www.ti.com/document-viewer/lit/html/scea046">TI Schmitt triggers and dual thresholds</a>.</p></details>
+<footer>2026-09-19 · v1.0 · Works offline · <a href="index.html#catalog">Lab index</a></footer><noscript>Enable JavaScript to run the animation.</noscript>
+</main><script src="rc-oscillator.js"></script></body></html>

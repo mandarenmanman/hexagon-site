@@ -214,7 +214,7 @@
     $('aVin2').textContent = stateA.vin.toFixed(2) + ' V';
     $('aVout').textContent = vOut.toFixed(2) + ' V';
     $('aGain').textContent = slope.toFixed(1) + ' 倍';
-    $('aZone').textContent = inRegion ? '在转换区内：增益大于 1，输出对输入非常敏感'
+    $('aZone').textContent = inRegion ? '在转换区内，增益绝对值大于 1，输出对输入很敏感'
       : (stateA.vin < region[0] ? '在左侧平台：输入怎么变，输出都接近 5 V'
         : '在右侧平台：输入怎么变，输出都接近 0 V');
     $('aZone').setAttribute('data-zone', inRegion ? 'steep' : 'flat');
@@ -292,8 +292,8 @@
 
     var need = stagesToCrisp(stateB.center, stateB.amp);
     var verdict;
-    if (stateB.amp < 0.005 && Math.abs(stateB.center - VM) < 0.05) {
-      verdict = '输入正好停在转换点上，又几乎没有抖动。输出也跟着停在中间——它不会自己变干脆，因为没有增益可言。这就是「悬空」那种状态的本质：不是读成 0 或 1，而是永远不做决定。';
+    if (stateB.amp < 0.005 && stateB.center === VM) {
+      verdict = '输入固定在转换点，模型的输出也保持在中点。这里斜率的绝对值最大，但没有输入变化可放大。这种理想状态和真实引脚悬空的情况不同。';
     } else if (need === null) {
       verdict = '这几级还不够。输入贴得太近转换点，抖动又太小，信号每级只被放大有限倍数，还没走到两个平台上。';
     } else if (need === 0) {

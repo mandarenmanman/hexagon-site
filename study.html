@@ -81,7 +81,7 @@ summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
 @media(max-width:890px){
   header{position:static}
   .top,.layout{width:100%;padding-inline:16px}
-  .top{height:60px}.brand{font-size:15px;gap:8px}.brand svg{width:29px}
+  .top{height:60px}.brand{font-size:15px;gap:8px}.brand img{width:29px;height:29px}
   .tools a:not(.experiment){display:none}.experiment{font-size:13px;padding:6px 10px}
   .layout{display:block;padding-top:10px}
   aside{max-height:none;position:static;padding:0}
@@ -121,12 +121,63 @@ summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
   h1,h2,h3{break-after:avoid}
 }
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="study.html">
+<link rel="alternate" hreflang="en" href="en/study.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
 </head>
-<body>
+<body data-site="study">
 <header>
   <div class="top">
-    <a class="brand" href="#start"><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#145a50" d="M18 0L34 9V27L18 36L2 27V9Z"/><path fill="none" stroke="#ecfff4" stroke-width="1.8" d="M9 11L18 14L27 11V23L18 26L9 23Z M18 14V26"/></svg>六边形工程师 · 导学</a>
-    <div class="tools">
+    <a class="brand" href="#start"><img src="favicon.svg" width="35" height="35" alt="">六边形工程师 · 导学</a>
+    <div class="tools"><a class="site-language" href="en/study.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a>
       <a href="roadmap.html">总路线</a><a href="knee.html">右膝模型</a>
       <a class="experiment" href="feedback-control.html"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M0 9H6L9 2L13 16L16 9H22" stroke="currentColor" stroke-width="2" fill="none"/></svg>反馈实验 ↗</a>
     </div>
@@ -264,7 +315,7 @@ summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
 <p><a href="#start">跨领域学习路线</a> · <a href="foundations.html#mathematics">数学与统计</a> · <a href="index.html#practice">原项目的计算条件</a></p>
 <p>先在纸上写出猜测。保持两只电阻不动，把电容从 10 µF 换成 20 µF，亮灯和灭灯时间中，哪一段会变长？频率会变成多少？</p>
 <h2>第一轮先读图</h2>
-<p>打开 <a href="index.html#practice">555 闪灯实验</a>，设置 RA 为 10 kΩ、RB 为 68 kΩ、C1 为 10 µF。点击「接通电源」，看电容电压第一次从哪里起步。再点「04 · 下门限翻转」，确认公式栏从「首次」变为「稳态」。先读数，再把 C1 改到 20 µF，分别记下亮灯时间、灭灯时间和频率。电路图组件首次加载可能需要联网，以下数据足够离线演算。</p>
+<p>打开 <a href="index.html#practice">555 闪灯实验</a>。首页演示稳态波形，RA 固定为 10 kΩ，RB 固定为 68 kΩ。先选 10 µF，再选 20 µF，分别记下亮灯时间、灭灯时间和周期。用频率 f = 1/T 计算每秒闪烁次数。首次充电见下图。</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 328" width="576" height="328" role="img" aria-label="理想电容从 0 V 充到 3.33 V，此后在 1.67 V 和 3.33 V 之间反复充放电">
   <title>理想电容从 0 V 充到 3.33 V，此后在 1.67 V 和 3.33 V 之间反复充放电</title>
   <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
@@ -337,8 +388,8 @@ summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
 </tr>
 </tbody>
 </table></div>
-<p>网页的显示精度较低。10 µF 时会看到 541 ms、471 ms 和 0.99 Hz。20 µF 时会看到 1.08 s、943 ms 和 0.49 Hz。表格保留更多小数，核对时先统一单位和精度。</p>
-<p>恢复 10 µF，试试<strong>只把 RA 加倍到 20 kΩ</strong>。先遮住答案，判断哪一段不变。</p>
+<p>首页把时间显示到 0.001 s。10 µF 时亮 0.541 s、灭 0.471 s，周期 1.012 s。20 µF 时亮 1.081 s、灭 0.943 s，周期 2.024 s。表格保留更多小数，核对时先统一单位和精度。</p>
+<p>回到 10 µF，在纸上试算<strong>只把 RA 加倍到 20 kΩ</strong>。先遮住答案，判断哪一段不变。</p>
 <details>
 <summary>核对推理</summary>
 <p>放电不经过 RA，仍约 0.471 s。充电约 0.610 s，合计约 1.081 s，增幅只有 10/146 ≈ 6.85%。把任意一只电阻加倍都能让周期加倍的猜想，被这一次对照推翻了。</p>
@@ -452,7 +503,7 @@ summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
 </ol>
 <p>再想一个反例。假如计时工具的时间基准始终快 2%，每组读数都会按同一比例偏大，多测几次也消不掉。用另一套已知准确度的时间参考做对照，才能识别这种系统偏差。</p>
 <h2>自己设计一个能分辨原因的小实验</h2>
-<p>先在<a href="index.html#practice">闪灯模型</a>中做，不需要接线。猜想甲认为 C1 改变会同比改变亮、灭时间。猜想乙认为只有亮灯时间改变。固定 RA = 10 kΩ 和 RB = 68 kΩ，分别设 A 为 10 µF、B 为 20 µF。接通后点「04 · 下门限翻转」，确认显示「稳态」，统一换算成秒。</p>
+<p>先在<a href="index.html#practice">闪灯模型</a>中做，不需要接线。猜想甲认为 C1 改变会同比改变亮、灭时间。猜想乙认为只有亮灯时间改变。固定 RA = 10 kΩ 和 RB = 68 kΩ，分别设 A 为 10 µF、B 为 20 µF。直接比较首页显示的稳态时间，统一使用秒。</p>
 <div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
 <thead>
 <tr>
@@ -1325,7 +1376,7 @@ summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
 </tr>
 </tbody>
 </table></div>
-<p>在模型中先做 A，再做 B、C，最后恢复 A。接通后使用「04 · 下门限翻转」切到稳态。以网页精度记录后再对照预测，跳过首次充电。<strong>开始前先写下什么结果会推翻自己的方案</strong>。若 C 相对 A 的周期变化超过 1%，或亮灯增量达不到 0.10 s，就要回查推导、单位与模型设定。</p>
+<p>先在首页核对 A 组的稳态读数，跳过首次充电。首页电阻固定，B、C 两组可分别在纸上代入公式复算，按相同精度对照预测。<strong>开始前先写下什么结果会推翻自己的方案</strong>。若 C 相对 A 的周期变化超过 1%，或亮灯增量达不到 0.10 s，就要回查推导、单位与模型设定。</p>
 <details>
 <summary>核对答案 · 哪个方案值得继续？</summary>
 <p>B 的周期加倍。C 在标称模型中改变亮灯时间约 <code>ln(2) × 18 kΩ × 10 µF = 0.1248 s</code>，周期不变，值得继续观察。两组元件若各自有误差，标称相等不保证实物相等。仅考虑 A、C 各自的电阻 ±1% 且共用同一只电容，电阻项之比最坏可达 <code>1.01/0.99 ≈ 1.0202</code>，已高出约 2.02%。实际判定还要重新核对器件和测量误差。</p>

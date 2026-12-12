@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From circuits to software · Learning map</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, "Microsoft YaHei", sans-serif; background: light-dark(#f7f8fa,#121820); color: light-dark(#17212b,#e9eef4); }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1100px; margin: auto; padding: 26px 20px 48px; }
+    h1 { font-size: clamp(1.5rem,3vw,2.25rem); margin: 0 0 6px; }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    p { line-height: 1.6; }
+    .intro { color: light-dark(#435363,#b6c2cf); margin: 0 0 22px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    button { font: inherit; cursor: pointer; border: 1px solid light-dark(#bdc9d4,#455360); background: light-dark(#fff,#1c2732); color: inherit; border-radius: 10px; padding: 9px 14px; }
+    button:hover, button:focus-visible { border-color: light-dark(#1769aa,#78b8ed); outline: 2px solid transparent; }
+    button[aria-pressed="true"] { background: light-dark(#175b91,#7dc0ee); border-color: transparent; color: light-dark(#fff,#10202b); }
+    .flow { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; margin: 0 0 20px; list-style: none; padding: 0; }
+    .flow li { min-width: 0; position: relative; }
+    .flow li:not(:last-child)::after { content: "→"; position: absolute; right: -12px; top: 39%; z-index: 2; color: light-dark(#617384,#aab9c8); font-weight: 700; }
+    .flow button { width: 100%; min-height: 103px; text-align: left; padding: 12px; }
+    .flow button[aria-current="step"] { border: 2px solid light-dark(#1769aa,#7dc0ee); box-shadow: 0 0 0 3px light-dark(#deecf7,#24445a); }
+    .num { display: block; color: light-dark(#556575,#adbdcb); font-size: .8rem; margin-bottom: 5px; }
+    .name { display: block; font-weight: 700; margin-bottom: 5px; }
+    .small { display: block; font-size: .82rem; color: light-dark(#435363,#b8c5d1); line-height: 1.35; }
+    .flow button[aria-pressed="true"] .num, .flow button[aria-pressed="true"] .small { color: inherit; }
+    .detail { border: 1px solid light-dark(#ced7df,#3c4b58); background: light-dark(#fff,#1b2530); border-radius: 14px; padding: 20px; min-height: 214px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .detail-grid div { border-left: 3px solid light-dark(#77aede,#658fac); padding-left: 12px; }
+    .label { color: light-dark(#435363,#b8c5d1); font-size: .82rem; margin-bottom: 5px; }
+    .detail p { margin: 0; }
+    .status { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid light-dark(#dde4ea,#3c4b58); }
+    .foot { color: light-dark(#435363,#b8c5d1); font-size: .9rem; margin-top: 18px; }
+    @media (max-width: 760px) { .flow { grid-template-columns: repeat(2,minmax(0,1fr)); } .flow li::after { display: none; } .detail-grid { grid-template-columns: 1fr; } }
+  </style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="../circuit-to-software-map.html">
+<link rel="alternate" hreflang="en" href="circuit-to-software-map.html">
+<link rel="stylesheet" href="../pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head>
+<body data-site="circuit-to-software-map">
+<main><div class="site-tools"><a class="site-home" href="index.html"><img class="seal" width="31" height="31" alt="" src="../favicon.svg">Hexagon Engineer</a><a class="site-language" href="../circuit-to-software-map.html" hreflang="zh" lang="zh" aria-label="切换到简体中文" title="切换到简体中文"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a></div>
+  <h1>From circuits to software · Learning map</h1>
+  <p class="intro">Choose a direction and select a step. Follow the signal, see what the next layer receives and learn how to verify it. This map outlines a learning path. The circuit itself has yet to be simulated.</p>
+  <div class="controls" role="group" aria-label="Signal direction">
+    <button id="buttonPath" type="button" aria-pressed="true">Button → PC</button>
+    <button id="ledPath" type="button" aria-pressed="false">PC → LED</button>
+  </div>
+  <ol class="flow" id="flow" aria-label="Six steps"></ol>
+  <section class="detail" aria-live="polite" aria-atomic="true">
+    <h2 id="detailTitle"></h2>
+    <div class="detail-grid">
+      <div><div class="label">Input</div><p id="detailInput"></p></div>
+      <div><div class="label">What happens here</div><p id="detailAction"></p></div>
+      <div><div class="label">Output and checks</div><p id="detailVerify"></p></div>
+    </div>
+    <p class="status" id="detailStatus"></p>
+  </section>
+  <p class="foot">Start with the electric field at a MOSFET gate and how it switches. Move on to CMOS gates, feedback memory, adders, controllers, machine instructions and programs. A microcontroller (MCU) combines a processor, memory and peripherals on one chip. You can start experimenting with a development board before building a CPU.</p>
+</main>
+<script>
+(() => {
+  const paths = {
+    button: [
+      { name: "Button circuit", short: "Pull-up voltage", input: "A finger presses or releases the button.", action: "The button and a pull-up or pull-down resistor set the pin voltage. The contacts may bounce.", verify: "Measure the voltage in both states with a multimeter and check that the input never floats." },
+      { name: "GPIO input", short: "Voltage → 0/1", input: "Voltage at the chip pin.", action: "The input buffer uses the chip’s logic thresholds to produce a digital 0 or 1.", verify: "Compare the GPIO reading with the measured pin voltage. Check the thresholds in the chip’s data sheet." },
+      { name: "Firmware", short: "Debouncing", input: "A series of GPIO readings.", action: "The program waits for a stable input over a set interval and registers one button event.", verify: "Look for exactly one event per press. Try repeated presses, long presses and a reset." },
+      { name: "Serial port", short: "Event → bytes", input: "A button event from the firmware.", action: "The UART converts bytes into timed signals and sends them through the board interface.", verify: "Check signal levels, common ground, baud rate and frame format. Log the bytes sent." },
+      { name: "PC interface", short: "Cable → stream", input: "Electrical signals from the device.", action: "Interface circuitry passes the signals to the PC. The USB-to-serial bridge and the MCU’s UART are separate components.", verify: "Check that the correct port receives the bytes in the device log." },
+      { name: "PC software", short: "Bytes → display", input: "Bytes received in the agreed protocol.", action: "The program decodes the message, displays “Button pressed” and handles disconnects or invalid messages.", verify: "Match each displayed or logged event to a physical button action." }
+    ],
+    led: [
+      { name: "PC software", short: "Action → command", input: "The user switches the light on or off.", action: "The PC assembles the command bytes in the agreed format.", verify: "Check the log against the expected command bytes." },
+      { name: "PC interface", short: "Stream → cable", input: "Command bytes ready to send.", action: "The PC interface and the board’s converter deliver the bytes to the device receiver.", verify: "Check the port, cable, logic levels and ground connection against the board requirements." },
+      { name: "Serial port", short: "Receive bytes", input: "Serial timing on the receive pin.", action: "The UART reconstructs the bytes using the configured baud rate and frame format.", verify: "Compare transmitted and received data. Test a framing error or timeout." },
+      { name: "Firmware", short: "Parse & write", input: "A complete on or off command.", action: "The program validates the command and updates the GPIO output.", verify: "Log the result. Check that an invalid command cannot turn the LED on by accident." },
+      { name: "GPIO output", short: "0/1 → voltage", input: "The value of the GPIO output register.", action: "The output driver sets the pin voltage to the corresponding logic level.", verify: "Measure the LED control pin and check its default state during reset." },
+      { name: "LED circuit", short: "Current → light", input: "A circuit path through the pin and supply.", action: "The LED lights when current flows through it and its series resistor. It goes dark when current stops.", verify: "Match the light to the command. Calculate and check LED current and pin drive capability." }
+    ]
+  };
+  let mode = 'button';
+  let selected = 0;
+  const flow = document.getElementById('flow');
+  const modeButtons = { button: document.getElementById('buttonPath'), led: document.getElementById('ledPath') };
+  function render() {
+    modeButtons.button.setAttribute('aria-pressed', String(mode === 'button'));
+    modeButtons.led.setAttribute('aria-pressed', String(mode === 'led'));
+    flow.replaceChildren();
+    paths[mode].forEach((step, index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-current', index === selected ? 'step' : 'false');
+      button.setAttribute('aria-pressed', String(index === selected));
+      button.innerHTML = "<span class=\"num\">Step " + (index + 1) + "<\/span><span class=\"name\"><\/span><span class=\"small\"><\/span>";
+      button.querySelector('.name').textContent = step.name;
+      button.querySelector('.small').textContent = step.short;
+      button.addEventListener('click', () => { selected = index; render(); });
+      item.append(button);
+      flow.append(item);
+    });
+    const step = paths[mode][selected];
+    document.getElementById('detailTitle').textContent = "Step " + (selected + 1) + " · " + step.name;
+    document.getElementById('detailInput').textContent = step.input;
+    document.getElementById('detailAction').textContent = step.action;
+    document.getElementById('detailVerify').textContent = step.verify;
+    document.getElementById('detailStatus').textContent = "This map lists planned checks. No live development-board measurements are connected.";
+  }
+  modeButtons.button.addEventListener('click', () => { mode = 'button'; selected = 0; render(); });
+  modeButtons.led.addEventListener('click', () => { mode = 'led'; selected = 0; render(); });
+  render();
+})();
+</script>
+<p style="text-align:center"><a style="color:inherit" href="index.html#logic">Back to field notes ↗</a></p></body>
+</html>

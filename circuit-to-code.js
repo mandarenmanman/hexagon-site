@@ -272,7 +272,7 @@
     $('vinValue').textContent = (vPin === null) ? '悬空 · 不确定' : vPin.toFixed(2) + ' V';
     $('vinBit').textContent = (bit === null) ? '不确定' : String(bit);
     $('vinBit').setAttribute('data-bit', (bit === null) ? 'x' : String(bit));
-    $('pinbBit').textContent = (bit === null) ? '不确定' : String(bit);
+    $('pindBit').textContent = (bit === null) ? '不确定' : String(bit);
 
     var branch = (bit === 0) ? 'digitalRead(2) == LOW 成立 → 点亮 LED'
                : (bit === 1) ? 'digitalRead(2) == LOW 不成立 → LED 保持熄灭'

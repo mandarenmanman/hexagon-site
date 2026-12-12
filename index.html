@@ -36,7 +36,7 @@ svg,img{display:block}
 :focus-visible{outline:2px solid var(--red);outline-offset:4px}
 ::selection{background:#d7e5d8;color:#132c23}
 .muted{color:var(--muted)}
-.seal{width:41px;height:42px;transform:rotate(-3deg);color:var(--red)}
+.seal{width:43px;height:43px;flex:none;object-fit:contain}
 .chapter,.ink-link{font:14px/1.65 var(--font-label)}
 .chapter{color:var(--red);letter-spacing:.13em}
 .skip{position:fixed;left:12px;top:-100px;z-index:90;background:var(--deep);padding:8px 16px;color:white}
@@ -513,8 +513,59 @@ body:has(#finder[open]){overflow:hidden}
 }
 
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
 </head>
-<body id="top">
+<body data-site="index" id="top">
 <a class="skip" href="#main">跳到研习内容</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -530,19 +581,13 @@ body:has(#finder[open]){overflow:hidden}
 <header class="mast">
   <div class="shell topbar">
     <a class="brand" href="#top" aria-label="六边形工程师首页">
-      <svg class="seal" viewBox="0 0 44 45" aria-hidden="true">
-        <path d="M4 1 40 2Q43 2 43 6L42 39Q42 43 39 43L5 44Q1 44 1 40L2 5Q2 1 4 1Z" fill="currentColor"/>
-        <path d="M5 5H39V40H5Z" fill="none" stroke="#f9eee1" stroke-width="1.1"/>
-        <g stroke="#fff6e7" stroke-width="2" stroke-linejoin="round" stroke-linecap="square" fill="none">
-          <path d="M20 9h3v5M10 15h24v4M10 15v4M17 21v6l-6 5v3M27 21v6l6 5v3"/>
-        </g>
-      </svg>
+      <img class="seal" src="favicon.svg" width="43" height="43" alt="">
       <span><b>六边形工程师</b><small>HEXAGON ENGINEER</small></span>
     </a>
     <nav id="chapters" class="menu" aria-label="页面章节">
       <a href="#practice">今日实验</a><a href="#evidence">作品集</a><a href="#knowledge">学科索引</a><a href="#arts">工程领域</a><a href="#journey">成长路线</a>
     </nav>
-    <div class="toptools">
+    <div class="toptools"><a class="site-language" href="en/index.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a>
       <button type="button" class="search-toggle" aria-label="检索作品、学科与专题" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><span>检索</span></button>
       <button type="button" class="menu-toggle" aria-label="页面目录" aria-controls="chapters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
@@ -1295,6 +1340,45 @@ function localSearch() {
   });
 }
 localSearch();
+</script>
+<script>
+(() => {
+  const key = 'hexagon-site:lab';
+  const button = document.querySelector('.site-language');
+  const one = selector => document.querySelector(selector);
+  const pressed = node => node.getAttribute('aria-pressed') === 'true';
+  const bits = [one('#bit-a'), one('#bit-b')];
+  const sliders = [one('#playhead'), one('#bend')];
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    if (saved && saved.lang === document.documentElement.lang && Date.now() - saved.time < 60000) {
+      if (saved.cap === '20') one('[data-cap="20"]').click();
+      if (saved.math) one('.calc-toggle').click();
+      sliders.forEach((node, i) => {
+        node.value = saved.values[i];
+        node.dispatchEvent(new Event('input'));
+      });
+      bits.forEach((node, i) => { if (pressed(node) !== saved.bits[i]) node.click(); });
+      if (!location.hash.startsWith('#domain-')) {
+        const axis = document.querySelectorAll('.domain-btn')[saved.axis];
+        if (axis && !pressed(axis)) axis.click();
+      }
+    }
+  } catch (_) {}
+  button.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try {
+      sessionStorage.setItem(key, JSON.stringify({
+        time: Date.now(), lang: document.documentElement.lang === 'en' ? 'zh-CN' : 'en',
+        cap: one('[data-cap][aria-pressed="true"]').dataset.cap,
+        math: !one('#derivation').hidden,
+        axis: one('.domain-btn[aria-pressed="true"]').dataset.axis,
+        values: sliders.map(node => node.value), bits: bits.map(pressed)
+      }));
+    } catch (_) {}
+  });
+})();
 </script>
 </body>
 </html>

@@ -50,15 +50,66 @@ dd{font:600 clamp(24px,2.6vw,31px)/1.35 Consolas,monospace;color:var(--teal)}
 }
 @media(max-width:370px){nav strong{display:none}nav .links{width:100%}section{padding:14px}}
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="knee.html">
+<link rel="alternate" hreflang="en" href="en/knee.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
 </head>
-<body>
+<body data-site="knee">
 <nav aria-label="项目导航">
-  <strong>人形机器人</strong>
+  <strong><img class="seal" width="31" height="31" alt="" src="favicon.svg">人形机器人</strong>
   <div class="links"><a href="study.html#机械原理与机构学">查看几何推导</a><a href="index.html#robot">回到手记 ↗</a></div>
-</nav>
+<a class="site-language" href="en/knee.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a></nav>
 <main>
 <figure>
-  
+
   <svg id="drawing" viewBox="0 0 900 1070" role="img" aria-labelledby="diagramTitle diagramNote">
     <title id="diagramTitle">右腿侧视图，髋和膝固定，踝沿四分之一圆弧移动</title>
     <desc id="diagramNote">向右为前，向上为高。可拖动橙色踝点或使用屈膝角滑块。图中长度单位为毫米。</desc>
@@ -82,7 +133,7 @@ dd{font:600 clamp(24px,2.6vw,31px)/1.35 Consolas,monospace;color:var(--teal)}
       <text x="127" y="224">+z 上</text>
       <text x="240" y="337">+y 前</text>
     </g>
-    
+
     <path d="M176 529H550V903" fill="none" stroke="#a0b7b4" stroke-width="3" stroke-dasharray="11 10"/>
     <path d="M550 903A374 374 0 0 1 176 529" fill="none" stroke="#b55117" stroke-width="4" stroke-dasharray="8 9"/>
     <path id="travel" fill="none" stroke="#b55117" stroke-width="5"/>

@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From circuits to code · What connects the two?</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--text:#1b2c39;--muted:#596a78;--line:#d5dfe7;--soft:#edf2f6;--bit:#b16712;--out:#287eac;--active:#168573;--warn:#a33}@media(prefers-color-scheme:dark){:root{--bg:#121d26;--card:#1a2a36;--text:#eef4f8;--muted:#b3c2cc;--line:#3c5160;--soft:#253845;--bit:#ffc071;--out:#77cbf4;--active:#74d6be;--warn:#ff9d9d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:28px 22px 45px}h1{font-size:clamp(25px,3.8vw,36px);line-height:1.3;margin:10px 0}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px;font-weight:600}p{margin:8px 0}a{color:var(--out)}.muted{color:var(--muted)}.small{font-size:13px}.panel{padding:20px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--text);color:var(--card)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid var(--out);outline-offset:3px}
+.worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.world{padding:14px;background:var(--soft);border-radius:12px}.world h3{color:var(--muted);font-size:13px;font-weight:500;text-transform:none}.kv{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}.kv:last-child{border-bottom:0}.kv span:first-child{color:var(--muted);font-size:13px}.kv span:last-child{font-variant-numeric:tabular-nums;font-weight:600}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:middle}.dot[data-on=true]{background:var(--active)}
+ol.code{list-style:none;counter-reset:ln;margin:0;padding:0;font:14px/1.9 ui-monospace,Consolas,"Courier New",monospace}ol.code li{counter-increment:ln;padding:3px 10px;border-radius:6px;border-left:3px solid transparent}ol.code li::before{content:counter(ln);display:inline-block;width:22px;color:var(--muted)}ol.code li[data-active=true]{background:var(--soft);border-left-color:var(--bit);font-weight:600}
+.state{background:var(--soft);border-left:4px solid var(--bit);padding:11px 14px;margin:14px 0;font-size:14px}
+.struct{width:100%;height:auto;margin-top:6px}.sw{stroke:var(--muted);stroke-width:1.6;fill:none;transition:stroke .2s}.sw[data-on=true]{stroke:var(--active);stroke-width:2}.wire{stroke:var(--muted);stroke-width:1.6;fill:none}.box{fill:none;stroke:var(--line);stroke-width:1.4;stroke-dasharray:5 4}.lbl{font:12px system-ui,"Microsoft YaHei",sans-serif;fill:var(--muted)}.lblv{font:13px ui-monospace,Consolas,monospace;fill:var(--text);font-weight:600}.ext rect{fill:none;stroke:var(--line);stroke-width:1.4;transition:stroke .2s}.ext[data-on=true] rect{stroke:var(--active);stroke-width:2}.ext[data-on=true] text{fill:var(--active)}
+canvas{width:100%;height:150px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:13px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--soft);font-size:12px;color:var(--muted)}
+.zone{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.zone div{padding:9px;border-radius:9px;background:var(--soft);font-size:13px;text-align:center}.zone .z-unsure{outline:2px dashed var(--bit)}
+#vinBit[data-bit="x"]{color:var(--bit)}#vinBit[data-bit="1"]{color:var(--active)}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--out)}
+details.panel summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.worlds{grid-template-columns:1fr}.zone{grid-template-columns:1fr}}
+</style><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="../circuit-to-code.html">
+<link rel="alternate" hreflang="en" href="circuit-to-code.html">
+<link rel="stylesheet" href="../pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head><body data-site="circuit-to-code"><main><div class="site-tools"><a class="site-home" href="index.html"><img class="seal" width="31" height="31" alt="" src="../favicon.svg">Hexagon Engineer</a><a class="site-language" href="../circuit-to-code.html" hreflang="zh" lang="zh" aria-label="切换到简体中文" title="切换到简体中文"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a></div>
+
+<p class="small muted">Electronics lab / Circuits and code</p>
+<h1>From circuits to code</h1>
+<p class="muted">A direct comparison between <b>a continuous voltage</b> and <b>the symbols in a program</b> leaves out three things. An input buffer, a flip-flop and a clock connect the two. Explore each below.</p>
+
+<section class="panel">
+<h2>One state in four views</h2>
+<p class="small muted">Choose “Next line” to step through the program. Look for the first change at each step, then follow its effects through the other views.</p>
+
+<div class="worlds">
+  <div class="world">
+    <h3>Code · What you write</h3>
+    <div class="kv"><span>Executing</span><span id="codeCurrent">pinMode(13, OUTPUT);</span></div>
+    <div class="kv"><span>Program counter</span><span id="pcLabel">Line 1</span></div>
+  </div>
+  <div class="world">
+    <h3>Bits · Chip registers</h3>
+    <div class="kv" id="bitDdrRow"><span>DDRB bit 5</span><span id="bitDdr">0</span></div>
+    <div class="kv" id="bitPortRow"><span>PORTB bit 5</span><span id="bitPort">0</span></div>
+    <div class="kv"><span>Elapsed</span><span id="timeLabel">0.0 s</span></div>
+  </div>
+  <div class="world">
+    <h3>Physical signals</h3>
+    <div class="kv"><span>Pin to ground</span><span id="physVolt">Hi-Z</span></div>
+    <div class="kv"><span>LED current</span><span id="physCurrent">0.00 mA</span></div>
+    <div class="kv"><span>LED</span><span><i class="dot" id="physLedDot" data-on="false"></i><span id="physLed">Off</span></span></div>
+  </div>
+</div>
+
+<svg class="struct" viewBox="0 0 680 236" role="img" aria-label="A PORTB bit controls the high-side and low-side switches. The switches set the pin voltage, which drives an external resistor and LED. This is a functional diagram.">
+  <rect class="box" x="18" y="16" width="386" height="198" rx="12"/>
+  <text class="lbl" x="32" y="34">Inside the MCU</text>
+
+  <rect x="36" y="48" width="150" height="52" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+  <text class="lbl" x="111" y="68" text-anchor="middle">Flip-flop</text>
+  <text class="lbl" x="111" y="86" text-anchor="middle">Holds PORTB bit 5</text>
+
+  <line class="wire" x1="186" y1="74" x2="199" y2="74"/>
+  <circle cx="214" cy="74" r="15" fill="none" stroke="var(--bit)" stroke-width="1.6"/>
+  <text class="lblv" id="ffBit" x="214" y="74" text-anchor="middle" dominant-baseline="central">0</text>
+
+  <line class="wire" x1="214" y1="89" x2="214" y2="120"/>
+  <line class="wire" x1="214" y1="120" x2="244" y2="120"/>
+  <line class="wire" x1="214" y1="120" x2="214" y2="176"/>
+  <line class="wire" x1="214" y1="176" x2="240" y2="176"/>
+  <circle cx="244" cy="176" r="4.5" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
+  <text class="lbl" x="135" y="200" text-anchor="middle">Inverted low drive</text>
+
+  <text class="lbl" x="293" y="84" text-anchor="middle">+5 V</text>
+  <line class="wire" x1="248" y1="92" x2="338" y2="92"/>
+  <line class="wire" x1="293" y1="92" x2="293" y2="104"/>
+  <rect class="sw" id="upper" x="248" y="104" width="90" height="32" rx="6" data-on="false"/>
+  <text class="lbl" x="293" y="124" text-anchor="middle">Upper <tspan id="upperState">Off</tspan></text>
+
+  <line class="wire" x1="293" y1="136" x2="293" y2="160"/>
+  <circle cx="293" cy="148" r="3.5" fill="var(--muted)"/>
+  <rect class="sw" id="lower" x="248" y="160" width="90" height="32" rx="6" data-on="false"/>
+  <text class="lbl" x="293" y="180" text-anchor="middle">Lower <tspan id="lowerState">Off</tspan></text>
+
+  <line class="wire" x1="293" y1="192" x2="293" y2="200"/>
+  <text class="lbl" x="242" y="204" text-anchor="end">GND</text>
+  <line class="wire" x1="248" y1="200" x2="338" y2="200"/>
+
+  <line class="wire" x1="293" y1="148" x2="414" y2="148"/>
+  <text class="lbl" x="376" y="138" text-anchor="middle">Pin PB5</text>
+  <text class="lblv" id="pinLabel" x="376" y="166" text-anchor="middle">Hi-Z</text>
+
+  <g id="ledGlyph" class="ext" data-on="false">
+    <rect x="414" y="110" width="236" height="76" rx="10"/>
+    <text class="lbl" x="532" y="134" text-anchor="middle">External circuit · Overview</text>
+    <text class="lbl" x="532" y="154" text-anchor="middle">1 kΩ + LED</text>
+    <text class="lbl" x="532" y="172" text-anchor="middle">Return to GND</text>
+  </g>
+</svg>
+<p class="small muted">This <b>block diagram</b> represents the high-side and low-side devices as two switches. It omits the wiring, gate drive, slew-rate control and protection in a real driver.</p>
+
+<p class="state" id="hint">Write 1 to DDRB bit 5. PB5 leaves its high-impedance state and the output driver takes over.</p>
+
+<ol class="code" id="codeList"></ol>
+
+<div class="row">
+  <button id="btnStep">Next line</button>
+  <button id="btnAuto" aria-pressed="false">Run</button>
+  <button id="btnReset">Reset</button>
+  <span class="small muted">You can also press → to step through the program</span>
+</div>
+</section>
+
+<section class="panel">
+<h2>How a number in code becomes a time interval</h2>
+<canvas id="scope" role="img" aria-label="A square wave with 0.5 s on and 0.5 s off. The cursor tracks program execution."></canvas>
+<p class="small">With a 16 MHz clock, <code>delay(500)</code>  corresponds to  <b id="cyclesLabel">8,000,000</b>  clock cycles. The clock turns the argument in the code into elapsed time. Without a time base, <code>delay</code>  has no defined duration.</p>
+<p class="small muted">Current estimate <span id="boundsLabel"></span>. This estimate assumes an ideal high output and ignores driver resistance. Measure the actual current.</p>
+</section>
+
+<section class="panel">
+<h2>How a voltage selects a branch in code</h2>
+<p>An output turns a bit into a voltage. An input turns a voltage into a bit. The <b>input buffer</b> compares the pin voltage with logic thresholds to decide whether it reads high or low.</p>
+
+<div class="row">
+  <button id="btnPress" aria-pressed="false">Press button</button>
+  <button id="pullupToggle">Internal pull-up <span id="pullupState">On</span></button>
+  <button id="btnManual" aria-pressed="false">Use voltage slider</button>
+</div>
+<div id="vinRangeWrap" hidden style="margin-top:12px">
+  <label class="small" for="vinRange">Pin voltage <output id="vinRangeValue">2.2 V</output></label>
+  <input id="vinRange" type="range" min="0" max="5" step="0.1" value="2.2">
+</div>
+
+<div class="worlds">
+  <div class="world">
+    <h3>Physical signal</h3>
+    <div class="kv"><span>Pin voltage</span><span id="vinValue">5.00 V</span></div>
+    <div class="kv"><span>Buffer decision</span><span id="vinZone">High</span></div>
+  </div>
+  <div class="world">
+    <h3>Register</h3>
+    <div class="kv"><span>PIND bit 2</span><span id="pindBit">1</span></div>
+    <div class="kv"><span>reads</span><span id="vinBit" data-bit="1">1</span></div>
+  </div>
+  <div class="world">
+    <h3>Code</h3>
+    <div class="kv"><span>Branch taken</span><span id="branch" style="text-align:right;font-weight:500">—</span></div>
+  </div>
+</div>
+
+<div class="zone">
+  <div>0–1.5 V<div class="small muted">Guaranteed low</div></div>
+  <div class="z-unsure">1.5–3.0 V<div class="small muted">Indeterminate inside this range</div></div>
+  <div>3.0–5 V<div class="small muted">Guaranteed high</div></div>
+</div>
+<p class="small muted">A floating input has no defined voltage. A pull-up or pull-down resistor gives a released button a <em>reliable</em> logic level. The thresholds here use the ATmega328P V<sub>IL</sub>/V<sub>IH</sub>  limits of 0.3·V<sub>CC</sub> and 0.6·V<sub>CC</sub>. Check the applicable data sheet for the exact operating conditions. Only selected details have been checked here.</p>
+<p><b>Look inside the buffer.</b> The transfer curve is continuous, with a region where the magnitude of the gain exceeds 1. Explore the curve, see how cascaded stages sharpen a signal and learn what happens in the uncertain region in <a href="voltage-to-bit.html">How voltage becomes a bit</a>.</p>
+</section>
+
+<section class="panel">
+<h2>Four connections between code and hardware</h2>
+<table>
+<tr><th>Question</th><th>Hardware</th><th>Software</th><th>What connects them</th></tr>
+<tr><td>1 · Continuous and discrete</td><td>Continuously varying voltage or current</td><td>Two states, 0 and 1</td><td><b>Input buffer or comparator</b>. It classifies the voltage by range.</td></tr>
+<tr><td>2 · State and name</td><td>A level held by a flip-flop</td><td><code>PORTB</code> and <code>PIND</code>  as symbols in code</td><td><b>Memory mapping</b>. An address gives code access to a register. Writing an output register changes its stored state.</td></tr>
+<tr><td>3 · Parallel and sequential</td><td>Components operate at the same time</td><td>Instructions run in sequence in this model</td><td><b>Clock</b>. Its edges establish the sequence of steps.</td></tr>
+<tr><td>4 · Physical effects and syntax</td><td>A wiring fault can cause heat, damage or no response</td><td>A coding error can trigger a diagnostic or an exception</td><td><b>Measurement</b>. A program can run without errors even when the circuit is faulty. Check the actual signals.</td></tr>
+</table>
+<p>The first two connections rely on <b>circuits</b>. The third relies on the clock. For the fourth, take out a meter and record what you measure before moving on.</p>
+
+<div class="row" style="margin-top:14px">
+
+
+  <a href="index.html#practice">Compare a 555 timer without code</a>
+</div>
+</section>
+
+<details class="panel">
+<summary>Model, assumptions and limits</summary>
+<p><b>This is a functional diagram and a state model. It gives no wiring instructions for a specific board.</b> Arduino Uno D13 and D2 correspond to PB5 and PD2 on the ATmega328P. The output example uses DDRB and PORTB. The input reads bit 2 of PIND. Check the data sheet when changing chips.</p>
+<p><b>Electrical model.</b> The ideal supply is 5.0 V. The model sets the high pin voltage equal to V<sub>CC</sub>, <b>ignoring driver resistance</b>. Real V<sub>OH</sub>  falls under load. Check it against the data sheet and measure it. The LED has a fixed forward drop of 1.9 V, independent of current and temperature. The model assumes no current path in the high-impedance state. The button and pull-up are ideal and omit contact bounce.</p>
+<p><b>Time model.</b> The clock runs at 16 MHz. The cycle count for <code>delay(500)</code>  ignores instruction overhead, interrupts and startup. Automatic playback runs at a pace suited to observation. The dashed waveform is the target specified by the program.</p>
+<p><b>Register model.</b> The example follows two control bits at a time. It omits clock dividers, peripheral enables and pin multiplexing. The library implementation of <code>digitalWrite</code>  involves more than a single write instruction. This view shows cause and effect and omits the full initialization sequence.</p>
+<p><b>Logic thresholds.</b> The uncertain band lies between 0.3·V<sub>CC</sub>  and 0.6·V<sub>CC</sub>  in this example. Refer to the ATmega328P input specifications for the exact conditions. Values can vary with chip type, supply, temperature and production lot.</p>
+<p>No SPICE simulation, ERC, DRC or bench measurements have been performed. No specific board or programming tool has been selected.</p>
+<p>References · <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf">ATmega328P data sheet</a> (I/O ports and electrical characteristics).</p>
+</details>
+
+<footer class="small muted">2026-09-19 · v1.0 · Works offline · <a href="index.html#catalog">Lab index</a></footer><noscript>Enable JavaScript to run the animation.</noscript>
+</main><script src="circuit-to-code.js"></script></body></html>

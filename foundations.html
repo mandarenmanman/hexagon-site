@@ -37,7 +37,7 @@ svg,img{display:block}
 :focus-visible{outline:2px solid var(--red);outline-offset:4px}
 ::selection{background:#d7e5d8;color:#132c23}
 .muted{color:var(--muted)}
-.seal{width:41px;height:42px;transform:rotate(-3deg);color:var(--red)}
+.seal{width:43px;height:43px;flex:none;object-fit:contain}
 .chapter,.ink-link{font:14px/1.65 var(--font-label)}
 .chapter{color:var(--red);letter-spacing:.13em}
 .skip{position:fixed;left:12px;top:-100px;z-index:90;background:var(--deep);padding:8px 16px;color:white}
@@ -136,19 +136,64 @@ svg,img{display:block}
   .prose a{color:black}
 }
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="foundations.html">
+<link rel="alternate" hreflang="en" href="en/foundations.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
 </head>
-<body>
+<body data-site="foundations">
 <a href="#route-content" class="skip">跳到路线正文</a>
 <header class="reader-header">
   <div class="reader-top">
-    <a href="index.html" class="reader-logo"><svg class="seal" viewBox="0 0 44 45" aria-hidden="true">
-        <path d="M4 1 40 2Q43 2 43 6L42 39Q42 43 39 43L5 44Q1 44 1 40L2 5Q2 1 4 1Z" fill="currentColor"/>
-        <path d="M5 5H39V40H5Z" fill="none" stroke="#f9eee1" stroke-width="1.1"/>
-        <g stroke="#fff6e7" stroke-width="2" stroke-linejoin="round" stroke-linecap="square" fill="none">
-          <path d="M20 9h3v5M10 15h24v4M10 15v4M17 21v6l-6 5v3M27 21v6l6 5v3"/>
-        </g>
-      </svg>六边形工程师</a>
-    <a href="index.html#knowledge" class="ink-link">返回手记 ↗</a>
+    <a href="index.html" class="reader-logo"><img class="seal" src="favicon.svg" width="43" height="43" alt="">六边形工程师</a>
+    <a class="site-language" href="en/foundations.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a><a href="index.html#knowledge" class="ink-link">返回手记 ↗</a>
   </div>
   <div class="reader-progress" role="progressbar" aria-label="阅读位置" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div></div></div>
 </header>
@@ -227,9 +272,7 @@ svg,img{display:block}
 </tr>
 </tbody>
 </table></div>
-<p>在 <code>projects/anthropomorphic-arm/</code> 内运行下面的命令。用同姿态下负载与空载的肩部力矩相减，消去机械臂自重。</p>
-<pre><code class="language-sh">python -c &quot;from static_load import moments; print([round(moments(0.5,0,a)[0]-moments(0,0,a)[0],2) for a in (0,90)])&quot;
-</code></pre>
+<p>把两种姿态的水平力臂分别代入 <code>Δτ = 0.50 kg × 9.81 m/s² × d</code>，计算杯子带来的力矩增量。</p>
 <p>两项应依次为 3.43 和 1.56，单位均为 N·m。保留草图、尺寸假设与差值。上述两姿态中水平伸直的增量更大，未考虑尺寸偏差、加速或冲击，不能据此确定电机额定值。</p>
 <h2 id="chemistry">化学</h2>
 <h3>参考溶液标着 2%，分母是什么？</h3>

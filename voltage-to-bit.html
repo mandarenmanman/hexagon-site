@@ -12,7 +12,58 @@ canvas{width:100%;display:block;border-radius:10px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:13px}
 details.panel summary{cursor:pointer;font-weight:600}
 @media(max-width:700px){.reads{grid-template-columns:1fr 1fr}}
-</style></head><body><main>
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="voltage-to-bit.html">
+<link rel="alternate" hreflang="en" href="en/voltage-to-bit.html">
+<link rel="stylesheet" href="pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head><body data-site="voltage-to-bit"><main><div class="site-tools"><a class="site-home" href="index.html"><img class="seal" width="31" height="31" alt="" src="favicon.svg">六边形工程师</a><a class="site-language" href="en/voltage-to-bit.html" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a></div>
 
 <p class="small muted">电子交互实验 / 从电压到位</p>
 <h1>电压怎样变成一个位：反相器的增益</h1>
@@ -38,9 +89,9 @@ details.panel summary{cursor:pointer;font-weight:600}
 
 <canvas id="curve" role="img" aria-label="反相器传递曲线：输入从 0 到 5 伏，输出从约 5 伏下降到约 0 伏，中间一段非常陡，该段的增益绝对值大于 1。"></canvas>
 <p class="state" id="aZone" role="status" aria-live="polite">—</p>
-<p class="small">转换区约 <b id="regionLabel">—</b>，峰值增益约 <b id="peakGainLabel">—</b>。曲线参数取 <span id="vsLabel">—</span>。</p>
+<p class="small">转换区约 <b id="regionLabel">—</b>，峰值增益的绝对值约 <b id="peakGainLabel">—</b>。曲线参数取 <span id="vsLabel">—</span>。</p>
 <p class="small muted">「输出对应的位」按<b>输出</b>落在哪一侧判断：高于转换区上界记 1，低于下界记 0，落在转换区内就记「不确定」——这和第二张图用的是同一条规则。注意位是由输出决定的，所以输入低的时候输出反而是 1。</p>
-<p><b>观察动作：</b>把滑块停在 2.45 V，记下输出；再拖到 2.55 V，只差 0.10 V，输出却从一端跳到另一端。这就是增益——输入的小差别被放大成大差别。</p>
+<p><b>观察动作：</b>把滑块从 2.45 V 调到 2.55 V。输入只增加 0.10 V，模型输出却从约 2.99 V 降到 2.01 V。注意变化方向和幅度。</p>
 </section>
 
 <section class="panel">
@@ -78,14 +129,14 @@ details.panel summary{cursor:pointer;font-weight:600}
 <p><b>为什么看「停在转换区内的时间」而不是看跨度：</b>一个正在切换的信号，跨度本来就会铺满 0～5 V，看跨度分不出「干脆」和「来回摆」。真正决定可靠性的，是它有多长时间赖在转换区里没做决定。</p>
 <p><b>观察动作一：</b>抖动保持 0.30 V，依次点第 1、2、3 级。停在转换区内的时间从 17.6 % 降到 1.2 %，再降到 0.1 %——每过一级就少一个数量级，这就是「再生」。</p>
 <p><b>观察动作二：</b>把抖动调到 0.05 V。第 1 级输出仍有 94.8 % 的时间待在转换区里，第 2 级剩 7.5 %，要到第 3 级才降到 0.8 %。模糊的东西不会自己变干脆，得靠一级一级放大。</p>
-<p><b>观察动作三：</b>把中心电压拖到 1.5 V 或 4.0 V，抖动随便调——转换区内的时间立刻变成 0 %。输入本身离转换区够远时，一级反相器都不需要。</p>
+<p><b>观察动作三：</b>保持抖动幅度为 0.30 V，把中心电压拖到 1.50 V 或 3.50 V。此时输入始终在转换区外，模型中停在转换区内的时间为 0%。</p>
 </section>
 
 <section class="panel payoff">
 <h2>所以「不确定区」到底危险在哪里</h2>
 <p>前面说过 1.5～3.0 V 是不确定区。现在可以把它说得更准：<b>危险不是「读不出来」，而是「决定权交给了噪声」。</b></p>
 <p>看第二张图。当输入中心落在转换点附近、抖动又很小的时候，信号会长时间停在转换区内。这时芯片读到的永远是确定的 0 或 1——它不会报错，也不会告诉你「我不确定」——但那个值由那一瞬间的噪声决定，没有意义。这比「读不出来」更糟：你收到的是一个看起来完全正常的错误结果。</p>
-<p>反过来，只要输入离转换点足够远（要么接近 0 V，要么接近 5 V），噪声就没有投票权。这就是数字电路可靠的全部秘密，也是<b>上拉／下拉电阻真正的用处</b>——它的作用不是「给一个默认值」，而是把电位推到远离转换区的地方，让噪声失去决定权。同理，这也是为什么 3.3 V 的器件直接接 5 V 信号会出问题：不是电压「太高」，而是转换点跟着供电变了，原本干脆的信号落进了转换区。</p>
+<p>让输入电压与转换区保持足够距离，能减小噪声对读数的影响。这也解释了<b>上拉和下拉电阻的作用</b>。开关断开时，电阻给输入一个确定的电位。还要单独核对引脚耐压。3.3 V 器件的输入引脚若不耐 5 V，直接接入 5 V 信号可能损坏器件。先查该引脚的数据手册，确认允许的输入范围和逻辑门限。</p>
 <p>下一步可以回到 <a href="circuit-to-code.html">从电路到代码</a>，看这个位怎样变成寄存器、再变成引脚电压。</p>
 </section>
 

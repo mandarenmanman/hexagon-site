@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interdisciplinary study guides · Hexagon Engineer</title>
+
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f34;--muted:#586c70;--rule:#dce5e1;--paper:#f5f7f3;--teal:#006958;--light:#e6f4ec;--gold:#94531c;color-scheme:light}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.87 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--teal);text-decoration-color:#9abdb3;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#074239;text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #4275b5;outline-offset:3px}
+header{border-bottom:1px solid #cfdcd5;background:#fcfdfa;position:sticky;top:0;z-index:3}
+.top,.layout{width:min(1270px,96%);margin:auto}
+.top,.brand,.tools,.meta,.turn,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{height:68px;padding-inline:14px}
+.brand{font-size:17px;letter-spacing:.025em;line-height:1.3;font-weight:700;text-decoration:none;color:var(--ink)}
+.tools{gap:22px;font-size:14px}
+.tools a{text-decoration:none}
+.tools a:hover{text-decoration:underline}
+.experiment{display:inline-flex;align-items:center;gap:7px;color:white;background:#145a50;padding:7px 14px;border-radius:9px;font-weight:600;white-space:nowrap}
+.tools .experiment:hover{background:#103e38;color:white;text-decoration:none}
+button,input{font:inherit;color:var(--ink);background:white;border:1px solid #becfc8;border-radius:8px}
+button{cursor:pointer;min-height:39px;font-size:14px;font-weight:650;padding:5px 12px}
+.layout{display:grid;grid-template-columns:253px minmax(0,1fr);gap:28px;padding:24px 14px 42px}
+aside{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 102px);overflow:auto;padding:6px 8px 12px 3px;scrollbar-width:thin}
+input{font-size:14px;padding:8px 12px;width:100%;margin:2px 0 10px}
+input::placeholder{color:#687c78}
+nav a{display:flex;align-items:center;gap:12px;padding:7px 10px;color:#34494d;text-decoration:none;border-radius:8px;font-size:14px;line-height:1.52;min-height:37px;margin-bottom:2px}
+nav a span{font:13px ui-monospace,Consolas,monospace;color:#71807c}
+nav a:hover{background:#eaf0ea}
+nav a[aria-current]{background:#d9ede4;font-weight:700;color:#095549}
+nav a[aria-current] span{color:#126558}
+nav .home{font-weight:700;margin:4px 0 9px}
+nav .home:last-child{margin:10px 0 0;border:1px solid #ccd9d3}
+aside p{font-size:14px;color:var(--muted)}
+main{min-width:0}
+article{background:#fff;border:1px solid var(--rule);padding:32px clamp(22px,4vw,56px) 36px;border-radius:16px;scroll-margin-top:82px;overflow-wrap:anywhere}
+article:focus{outline:none}
+article+article:not([hidden]){margin-top:20px}
+.enhanced article+article:not([hidden]){margin-top:0}
+.meta{font-size:13px;color:var(--teal);font-weight:650;letter-spacing:.02em}
+.meta a{font-weight:400;color:var(--muted);white-space:nowrap}
+h1,h2,h3{line-height:1.45;letter-spacing:-.018em}
+h1{font-size:clamp(25px,2.5vw,35px);margin:10px 0 6px;text-wrap:balance}
+h2{margin:34px 0 14px;font-size:22px;display:flex;align-items:flex-start;gap:10px}
+h2:before{content:"";width:4px;height:21px;flex:none;border-radius:3px;background:#38947e;margin-top:5px}
+article p{margin:16px 0}
+figure{margin:22px 0}
+figure svg{display:block;max-width:100%;height:auto;margin:auto}
+h1+p{margin:6px 0 22px;font-size:14px;color:var(--muted);padding-bottom:17px;border-bottom:1px solid var(--rule)}
+#start h1+p+p{border:1px solid #cee5d7;background:#f1f8f3;padding:16px 20px;border-radius:10px;margin:15px 0}
+article strong{color:#123f38}
+article li{margin:8px 0}
+ol,ul{padding-left:1.6em}
+li::marker{font-weight:bold;color:var(--teal)}
+.scroll{overflow-x:auto;max-width:100%;margin:16px 0;border:1px solid var(--rule);border-radius:10px;scrollbar-width:thin}
+table{width:100%;border-spacing:0;font-size:14px;line-height:1.7;min-width:475px;font-variant-numeric:tabular-nums}
+table a{font-weight:650}
+th,td{padding:10px 13px;vertical-align:top;overflow-wrap:normal}
+th{text-align:left;background:#edf3ef;color:#425752}
+td{border-top:1px solid #e6ede8}
+tr:hover td{background:#f8fbf8}
+#start table{min-width:590px}
+#start td:nth-child(1){width:31%}
+#start td:nth-child(2){width:26%}
+code{color:#1c5550;background:#eef4f0;border-radius:4px;padding:1px 4px;font:0.92em/1.7 Consolas,monospace}
+pre{font-size:14px;margin:0;background:#f8faf8;padding:15px 18px;min-width:max-content;line-height:1.6}
+pre code{background:none;color:#204748;padding:0;font-size:inherit}
+details{border:1px solid #e8ddc5;background:#fdfaf2;border-radius:9px;margin:22px 0;padding:0 18px}
+details p{font-size:15px;margin-top:4px}
+summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
+.turn{margin-top:18px}
+.turn a{max-width:49%;font-size:15px;text-decoration:none;color:var(--teal);padding:13px 17px;background:white;border:1px solid var(--rule);border-radius:10px;line-height:1.6}
+.turn a:last-child{text-align:right;margin-left:auto}
+.turn a:hover{border-color:var(--teal)}
+.switch{display:none}
+[hidden]{display:none!important}
+@media(max-width:890px){
+  header{position:static}
+  .top,.layout{width:100%;padding-inline:16px}
+  .top{height:60px}.brand{font-size:15px;gap:8px}.brand img{width:29px;height:29px}
+  .tools a:not(.experiment){display:none}.experiment{font-size:13px;padding:6px 10px}
+  .layout{display:block;padding-top:10px}
+  aside{max-height:none;position:static;padding:0}
+  .enhanced .switch{display:flex;margin-bottom:10px;font-size:14px;color:var(--muted)}
+  .switch button{white-space:nowrap}
+  .enhanced aside:not(.expanded) .drawer{display:none}
+  .drawer{padding:4px 6px 14px}nav a{min-height:42px}
+  article{scroll-margin-top:10px}
+}
+@media(max-width:600px){
+  .layout{padding:9px 10px 30px}
+  .top{padding-inline:12px}
+  .brand{letter-spacing:0}.experiment svg{display:none}
+  article{font-size:15px;line-height:1.85;border-radius:12px;padding:18px 15px 22px}
+  h1{font-size:25px}h2{font-size:19px;margin-top:25px}
+  h2:before{height:18px}
+  .meta{font-size:12px}
+  #start h1+p+p,details{padding-inline:12px}
+  #start table,#start tbody,#start tr,#start td{display:block;min-width:0;width:100%!important}
+  #start thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #start tr{padding:12px 14px;display:flex;flex-direction:column}
+  #start tr+tr{border-top:1px solid var(--rule)}
+  #start td{border:0;padding:0;line-height:1.6}
+  #start td:nth-child(2){order:-1;font-size:16px;padding-bottom:3px}
+  #start td:nth-child(3){font-size:13px;color:var(--muted);padding-top:3px}
+  .turn a{font-size:14px;padding:10px}
+  .switch{padding-inline:6px}
+}
+@media print{
+  header,aside,.turn,.meta{display:none}
+  body{background:white;font-size:11pt}
+  .layout{display:block;padding:0;width:100%}
+  article{padding:0;border:0}
+  .scroll{overflow:visible;break-inside:avoid}
+  table,#start table{min-width:0;font-size:9pt}th,td{padding:5px}
+  pre{font-size:9pt;white-space:pre-wrap;min-width:0}
+  h1,h2,h3{break-after:avoid}
+}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="../study.html">
+<link rel="alternate" hreflang="en" href="study.html">
+<link rel="stylesheet" href="../pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head>
+<body data-site="study">
+<header>
+  <div class="top">
+    <a class="brand" href="#start"><img src="../favicon.svg" width="35" height="35" alt="">Hexagon Engineer · Guides</a>
+    <div class="tools"><a class="site-language" href="../study.html" hreflang="zh" lang="zh" aria-label="切换到简体中文" title="切换到简体中文"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a>
+      <a href="roadmap.html">Roadmap</a><a href="knee.html">Knee model</a>
+      <a class="experiment" href="feedback-control.html"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M0 9H6L9 2L13 16L16 9H22" stroke="currentColor" stroke-width="2" fill="none"/></svg>Feedback lab ↗</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="switch"><button id="menu" aria-controls="drawer" aria-expanded="false">Topics</button><span id="current"></span></div>
+    <div id="drawer" class="drawer">
+      <input hidden id="find" type="search" placeholder="Search topics or questions" aria-label="Search by topic or opening question">
+      <nav aria-label="Topics"><a href="#start" class="home">Learning path</a>
+<a href="#工程数学" data-question="What happens to the blink when capacitance doubles?"><span>01</span>Engineering mathematics</a>
+<a href="#测量与实验设计" data-question="Is 1.15 s acceptable?"><span>02</span>Measurement &amp; experiment design</a>
+<a href="#工程力学" data-question="How much extra torque does a 0.50 kg load require at the shoulder?"><span>03</span>Engineering mechanics</a>
+<a href="#自动控制" data-question="Does stronger correction always help?"><span>04</span>Automatic control</a>
+<a href="#系统工程" data-question="If the right knee moves, can the robot squat?"><span>05</span>Systems engineering</a>
+<a href="#信号处理" data-question="What can smoothing hide?"><span>06</span>Signal processing</a>
+<a href="#人工智能与机器学习" data-question="Why does a classifier fail with a different sensor?"><span>07</span>AI &amp; machine learning</a>
+<a href="#机械原理与机构学" data-question="How far must the knee bend to move the ankle halfway back?"><span>08</span>Mechanisms &amp; kinematics</a>
+<a href="#材料科学" data-question="Does less deflection mean greater strength?"><span>09</span>Materials science</a>
+<a href="#热力学与流体力学" data-question="Will a smaller vent improve cooling?"><span>10</span>Thermodynamics &amp; fluid mechanics</a>
+<a href="#制造与可靠性工程" data-question="Does a good first fit guarantee reliable use?"><span>11</span>Manufacturing &amp; reliability</a>
+<a href="#工业设计与人机工程" data-question="How can a new user set an angle accurately?"><span>12</span>Industrial design &amp; ergonomics</a>
+<a href="#创新与科学研究方法" data-question="Can an LED stay on longer at the same blink rate?"><span>13</span>Innovation &amp; research methods</a>
+<a href="#record" class="home">Lab notes template</a></nav>
+      <p id="empty" hidden>No matching topics. Try another keyword.</p>
+    </div>
+  </aside>
+  <main>
+    <article id="start" tabindex="-1">
+<div class="meta"><span>13 topics · Two paths</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Interdisciplinary study guides</h1>
+<p><a href="index.html#knowledge">Subjects and disciplines</a> · <a href="index.html#catalog">Project index</a> · <a href="#record">Lab notes</a></p>
+<p><strong>New here? Start with the blinking LED.</strong> Predict what happens when you double the capacitance. Try the <a href="index.html#practice">555 LED lab</a>, then use <a href="#工程数学">Engineering mathematics</a> to explain the result. To try an offline experiment, open the <a href="feedback-control.html">feedback lab</a>. Keep the gain at 3 and the load at 50 µA. Compare sampling intervals of 50 ms and 100 ms.</p>
+<p>Each guide opens with a question, followed by a worked example or observation, a self-check and further reading. Choose a question that matters to you. Finish with a conclusion another person can check. Revisit the five <a href="foundations.html">Scientific foundations</a> as needed.</p>
+<h2>Five good starting points</h2>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Pick a question</th>
+<th>Start with</th>
+<th>What to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What happens to the blink when capacitance doubles?</td>
+<td><a href="#工程数学">Engineering mathematics</a></td>
+<td>Predictions and model readings for time on and time off</td>
+</tr>
+<tr>
+<td>Is 1.15 s acceptable?</td>
+<td><a href="#测量与实验设计">Measurement &amp; experiment design</a></td>
+<td>Statistics for five sets of data, checked against component tolerances and user requirements</td>
+</tr>
+<tr>
+<td>How much extra torque does a 0.50 kg load require at the shoulder?</td>
+<td><a href="#工程力学">Engineering mechanics</a></td>
+<td>A free-body diagram and torque for three poses</td>
+</tr>
+<tr>
+<td>Does stronger correction always help?</td>
+<td><a href="#自动控制">Automatic control</a></td>
+<td>Two plots or tables with only the sampling interval changed</td>
+</tr>
+<tr>
+<td>If the right knee moves, can the robot squat?</td>
+<td><a href="#系统工程">Systems engineering</a></td>
+<td>One requirement, one interface, a passing example and a counterexample</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Explore when the need arises</h2>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Pick a question</th>
+<th>Start with</th>
+<th>What to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What can smoothing hide?</td>
+<td><a href="#信号处理">Signal processing</a></td>
+<td>Threshold crossing times before and after a three-point average</td>
+</tr>
+<tr>
+<td>Why does a classifier fail with a different sensor?</td>
+<td><a href="#人工智能与机器学习">AI &amp; machine learning</a></td>
+<td>Training and test groups and two sets of classification errors</td>
+</tr>
+<tr>
+<td>How far must the knee bend to move the ankle halfway back?</td>
+<td><a href="#机械原理与机构学">Mechanisms &amp; kinematics</a></td>
+<td>One reachable point and one unreachable point</td>
+</tr>
+<tr>
+<td>Does less deflection mean greater strength?</td>
+<td><a href="#材料科学">Materials science</a></td>
+<td>Separate conclusions about deformation and yielding</td>
+</tr>
+<tr>
+<td>Will a smaller vent improve cooling?</td>
+<td><a href="#热力学与流体力学">Thermodynamics &amp; fluid mechanics</a></td>
+<td>A heat balance and a counterexample involving airflow</td>
+</tr>
+<tr>
+<td>Does a good first fit guarantee reliable use?</td>
+<td><a href="#制造与可靠性工程">Manufacturing &amp; reliability</a></td>
+<td>Worst-case clearance and reasons to end a test</td>
+</tr>
+<tr>
+<td>How can a new user set an angle accurately?</td>
+<td><a href="#工业设计与人机工程">Industrial design &amp; ergonomics</a></td>
+<td>Two layout sketches and a usability record</td>
+</tr>
+<tr>
+<td>Can an LED stay on longer at the same blink rate?</td>
+<td><a href="#创新与科学研究方法">Innovation &amp; research methods</a></td>
+<td>Three candidate solutions, a counterexample and the next test</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Two practice paths</h2>
+<ul>
+<li>Follow the <strong>electronics path</strong>. Use the <a href="index.html#practice">LED project</a> for engineering math and measurement. Try changing the fraction of each cycle that the LED stays on. Move to the feedback lab, control and signal processing. Add machine learning when a decision depends on data.</li>
+<li>Follow the <strong>robotics path</strong>. Begin with the <a href="knee.html">interactive right knee</a> to explore mechanisms. Use the <a href="index.html#arm">cup-lifting arm</a> to study torque and materials. Return to the full robot to plan interface tests. Bring in machining, cooling and usability when you encounter them.</li>
+</ul>
+<p>These are teaching calculations and simulations. Find references and external courses at the end of each guide.</p>
+</article>
+<article id="工程数学" tabindex="-1">
+<div class="meta"><span>01 / 13 · Engineering mathematics</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Double the capacitance. What happens to the blink?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="foundations.html#mathematics">Math &amp; statistics</a> · <a href="index.html#practice">Assumptions for the LED</a></p>
+<p>Write down a prediction first. Hold both resistors fixed and change the capacitance from 10 µF to 20 µF. Which interval will grow, on or off? What will the frequency be?</p>
+<h2>1 · Read the plot</h2>
+<p>Open the  <a href="index.html#practice">555 LED lab</a>. The steady-state plot uses RA = 10 kΩ and RB = 68 kΩ. Choose 10 µF, then 20 µF. Record the on time, off time and period at each setting. Calculate the blink rate with f = 1/T. The plot below shows the initial charge.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 328" width="576" height="328" role="img" aria-label="The ideal capacitor first charges from 0 V to 3.33 V, then cycles between 1.67 V and 3.33 V.">
+  <title>The ideal capacitor first charges from 0 V to 3.33 V, then cycles between 1.67 V and 3.33 V.</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <g text-anchor="end">
+    <text x="80" y="74">3.33 V</text><text x="80" y="164">1.67 V</text><text x="80" y="255">0 V</text>
+    </g>
+    <g stroke="#8da5a1" stroke-dasharray="5 5" fill="none">
+    <path d="M94 68H547M94 158H547"/>
+    <path d="M256.81 68V248"/>
+    <path d="M346.37 158V248"/>
+    <path d="M449.09 68V248"/>
+    <path d="M538.65 158V248"/>
+    </g>
+    <path d="M94 24V248H554l-10 -6m10 6l-10 6" fill="none" stroke="#5b7673" stroke-width="2"/>
+    <g stroke-width="4" fill="none"><path d="M94.00 248.00 L99.09 238.89 L104.18 230.08 L109.26 221.58 L114.35 213.36 L119.44 205.41 L124.53 197.74 L129.62 190.32 L134.70 183.16 L139.79 176.23 L144.88 169.54 L149.97 163.08 L155.06 156.83 L160.14 150.80 L165.23 144.96 L170.32 139.33 L175.41 133.88 L180.50 128.62 L185.58 123.54 L190.67 118.63 L195.76 113.88 L200.85 109.30 L205.93 104.87 L211.02 100.58 L216.11 96.45 L221.20 92.45 L226.29 88.59 L231.37 84.85 L236.46 81.25 L241.55 77.76 L246.64 74.40 L251.73 71.14 L256.81 68.00" stroke="#007567"/>
+    <path d="M256.81 68.00 L259.61 71.86 L262.41 75.63 L265.21 79.32 L268.01 82.94 L270.81 86.48 L273.61 89.94 L276.40 93.32 L279.20 96.64 L282.00 99.88 L284.80 103.06 L287.60 106.16 L290.40 109.20 L293.20 112.18 L295.99 115.09 L298.79 117.93 L301.59 120.72 L304.39 123.45 L307.19 126.12 L309.99 128.73 L312.79 131.28 L315.58 133.79 L318.38 136.23 L321.18 138.63 L323.98 140.97 L326.78 143.26 L329.58 145.51 L332.38 147.71 L335.17 149.85 L337.97 151.96 L340.77 154.02 L343.57 156.03 L346.37 158.00" stroke="#ab5118"/>
+    <path d="M346.37 158.00 L349.58 154.14 L352.79 150.37 L356.00 146.68 L359.21 143.06 L362.42 139.52 L365.63 136.06 L368.84 132.68 L372.05 129.36 L375.26 126.12 L378.47 122.94 L381.68 119.84 L384.89 116.80 L388.10 113.82 L391.31 110.91 L394.52 108.07 L397.73 105.28 L400.94 102.55 L404.15 99.88 L407.36 97.27 L410.57 94.72 L413.78 92.21 L416.99 89.77 L420.20 87.37 L423.41 85.03 L426.62 82.74 L429.83 80.49 L433.04 78.29 L436.25 76.15 L439.46 74.04 L442.67 71.98 L445.88 69.97 L449.09 68.00" stroke="#007567"/>
+    <path d="M449.09 68.00 L451.89 71.86 L454.69 75.63 L457.49 79.32 L460.29 82.94 L463.09 86.48 L465.88 89.94 L468.68 93.32 L471.48 96.64 L474.28 99.88 L477.08 103.06 L479.88 106.16 L482.68 109.20 L485.47 112.18 L488.27 115.09 L491.07 117.93 L493.87 120.72 L496.67 123.45 L499.47 126.12 L502.27 128.73 L505.07 131.28 L507.86 133.79 L510.66 136.23 L513.46 138.63 L516.26 140.97 L519.06 143.26 L521.86 145.51 L524.66 147.71 L527.45 149.85 L530.25 151.96 L533.05 154.02 L535.85 156.03 L538.65 158.00" stroke="#ab5118"/>
+    </g>
+    <g fill="#173c3a"><circle cx="94" cy="248" r="5"/><circle cx="256.81" cy="68" r="5"/>
+    <circle cx="346.37" cy="158" r="5"/>
+    <circle cx="449.09" cy="68" r="5"/>
+    <circle cx="538.65" cy="158" r="5"/>
+    </g>
+    <g text-anchor="middle" font-weight="600">
+    <text x="175.4" y="33" fill="#006c60">Startup</text>
+    <text x="301.6" y="209" fill="#914415">Discharge</text>
+    <text x="397.7" y="33" fill="#006c60">Charge</text>
+    <text x="493.9" y="209" fill="#914415">Discharge</text>
+
+    <text x="155" y="280" font-size="17">Time →</text>
+    <path d="M346.37 268v10H538.65v-10" stroke="#356763" fill="none" stroke-width="2"/>
+    <text x="442.51" y="309" fill="#005f55">Steady period 1.012 s</text>
+    </g>
+  </g>
+</svg></figure>
+<p>These curves use nominal values. Steady state is the repeating behavior after startup. Measure the period from one edge to the next edge in the same direction.</p>
+<h2>2 · Derive the timing factor</h2>
+<ol>
+<li>First, use consistent <strong>units</strong>. R denotes resistance and C denotes capacitance. Their product  <code>τ = RC</code>  is the time constant. It sets the timescale of the voltage change. <code>1 kΩ × 1 µF = 1 ms</code>. During charging,  <code>τ = (10 + 68) kΩ × 10 µF = 780 ms</code>. During discharge,  <code>τ = 68 kΩ × 10 µF = 680 ms</code>.</li>
+<li>Next, find the <strong>rate of voltage change</strong>. Assume ideal components and a constant supply. Then  <code>dV/dt = (Vfinal − V)/τ</code>. The left side gives the change in volts per second (V/s). Change slows as the voltage approaches its final value. The solution is  <code>V(t) = Vfinal + (Vinitial − Vfinal) × exp(−t/τ)</code>, where <code>exp(x)</code>  means e raised to the power x.</li>
+<li>Finally, use voltage to <strong>solve for time</strong>. Use a 5 V supply and ideal thresholds of 1/3 and 2/3. During steady charging, the gap to 5 V falls from 2/3 to 1/3 of the supply. During discharge, the gap to 0 V also halves. Both intervals satisfy  <code>exp(−t/τ) = 1/2</code>, giving  <code>t = τ × ln(2)</code>. Here ln is the natural logarithm. On the first charge from 0 V the gap shrinks to one third of its original size, giving an initial on time of about  <code>780 ms × ln(3) = 857 ms</code>.</li>
+</ol>
+<p>Adding the steady-state intervals gives  <code>T = ln(2) × (RA + 2 RB) × C1</code>. The frequency is  <code>f = 1/T</code>, where one cycle per second is 1 Hz. Use unrounded values until the last step.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>C1</th>
+<th style="text-align: right;">On</th>
+<th style="text-align: right;">Off</th>
+<th style="text-align: right;">Period T</th>
+<th style="text-align: right;">Frequency f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 µF</td>
+<td style="text-align: right;">0.541 s</td>
+<td style="text-align: right;">0.471 s</td>
+<td style="text-align: right;">1.012 s</td>
+<td style="text-align: right;">0.988 Hz</td>
+</tr>
+<tr>
+<td>20 µF</td>
+<td style="text-align: right;">1.081 s</td>
+<td style="text-align: right;">0.943 s</td>
+<td style="text-align: right;">2.024 s</td>
+<td style="text-align: right;">0.494 Hz</td>
+</tr>
+</tbody>
+</table></div>
+<p>The homepage rounds times to 0.001 s. At 10 µF the LED is on for 0.541 s and off for 0.471 s, giving a 1.012 s period. At 20 µF it is on for 1.081 s and off for 0.943 s, giving 2.024 s. Match units and precision when comparing with the table.</p>
+<p>Return to 10 µF. On paper, try <strong>doubling only RA to 20 kΩ</strong>. Cover the answer and predict which interval will stay the same.</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>The discharge path bypasses RA, so the off time stays near 0.471 s. Charging takes about 0.610 s, for a total of 1.081 s. The increase is only 10/146 ≈ 6.85%. This single comparison disproves the claim that doubling either resistor doubles the period.</p>
+</details>
+<h2>3 · Turn a single value into a range</h2>
+<p>RA and RB each have a tolerance of ±1%, and C1 has ±20%. All three variables are positive and the period increases with each. Use all lower limits or all upper limits to find the extremes. The table uses the unrounded nominal period.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Calculation</th>
+<th style="text-align: right;">Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All at minimum</td>
+<td><code>Tnominal × 0.99 × 0.80</code></td>
+<td style="text-align: right;">≈ 0.80150 s</td>
+</tr>
+<tr>
+<td>All at maximum</td>
+<td><code>Tnominal × 1.01 × 1.20</code></td>
+<td style="text-align: right;">≈ 1.22654 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>This <strong>range follows from component tolerances alone</strong>. It gives no probabilities and excludes IC threshold variations, temperature, leakage and reading errors. In the next exercise, use <a href="#测量与实验设计">five simulated readings</a> to interpret a result of 1.15 s.</p>
+<h2>Further reading and practice</h2>
+<ul>
+<li>Read  <a href="https://www.ti.com/lit/ds/symlink/tlc555.pdf">the TI TLC555 data sheet</a>. Find “Astable Operation” and  <code>0.693</code> to identify the components in each current path. The factor 0.693 approximates ln(2).</li>
+<li>For a course in Chinese, try <a href="https://www.icourse163.org/course/SEU-1449769183">Southeast University’s Advanced Mathematics I</a>. Begin with the derivative as a rate of change, then move to first-order ordinary differential equations.</li>
+<li>Next, open  <a href="https://ocw.mit.edu/courses/2-003-modeling-dynamics-and-control-i-spring-2005/pages/labs/lab_5/">MIT 2.003 Lab 5</a>. Start with the first-order RC step response. A step is an abrupt input change that holds its new value. For solution methods, read the  <a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/">MIT 18.03 notes on first-order equations</a>.</li>
+<li>Try some <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">linear algebra</a>. Use the <a href="knee.html">right knee</a> to practice a 2D rotation. Take the column vector from the knee to the ankle  <code>(0, −374) mm</code>  and multiply it on the left by  <code>[[cos θ, sin θ], [−sin θ, cos θ]]</code>. Then add the knee coordinates  <code>(0, 445) mm</code>. The project takes y forward and z upward. At 45° the result should be  <code>(−264.46, 180.54) mm</code>. Check the signs at 0° and 90°.</li>
+</ul>
+<p>Save both values of C1, both predictions and the model readings. Explain in one sentence why the first pulse lasts longer. Allow for rounding in the last digit. Readings generated from the same equations check only that the implementation agrees with the calculation.</p>
+</article>
+<article id="测量与实验设计" tabindex="-1">
+<div class="meta"><span>02 / 13 · Measurement and experiment design</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Does 1.15 seconds pass?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="index.html#domain-electronics">Electronics</a> · <a href="#工程数学">Calculate nominal values and tolerances first</a></p>
+<p>The same <a href="index.html#practice">555 flasher</a> has a nominal ideal period of about 1.012 s. Suppose your reading is 1.15 s. Answer two questions independently.</p>
+<ul>
+<li>Can the component tolerances explain this reading?</li>
+<li>If the user wants each cycle to last 1.00 s ±5%, does the reading meet that requirement?</li>
+</ul>
+<p>The second condition is an <strong>exercise assumption</strong>. The project requirements have not changed. The following data are fictional teaching examples with no instrument attached.</p>
+<h2>Define the reading</h2>
+<p>Measure the interval between successive starts of the steady-state on phase. Skip startup and use the same kind of edge throughout. From the first rising edge to the eleventh there are ten full cycles. Record the total time and divide by ten. Keep the raw readings to avoid rounding too early.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Independent trial (assumed)</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time for 10 cycles / s</td>
+<td style="text-align: right;">11.40</td>
+<td style="text-align: right;">11.50</td>
+<td style="text-align: right;">11.60</td>
+<td style="text-align: right;">11.40</td>
+<td style="text-align: right;">11.60</td>
+</tr>
+<tr>
+<td>Mean period / s</td>
+<td style="text-align: right;">1.140</td>
+<td style="text-align: right;">1.150</td>
+<td style="text-align: right;">1.160</td>
+<td style="text-align: right;">1.140</td>
+<td style="text-align: right;">1.160</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240" role="img" aria-label="A hypothetical 1.15 s reading fits the component tolerance range but falls outside the 0.95–1.05 s requirement.">
+  <title>A hypothetical 1.15 s reading fits the component tolerance range but falls outside the 0.95–1.05 s requirement.</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <text x="31" y="32" font-weight="650">Component limits</text>
+    <rect x="31.5" y="51" width="425" height="28" rx="6" fill="#abd8d0"/>
+    <g font-size="18">
+    <text x="31.5" y="104">0.8015 s</text>
+    <text x="456.5" y="104" text-anchor="middle">1.2265 s</text>
+    </g>
+    <text x="28" y="158" font-weight="650">Target range</text>
+    <rect x="180" y="138" width="100" height="28" rx="6" fill="#087264"/>
+    <text x="180" y="192" text-anchor="middle">0.95 s</text>
+    <text x="280" y="192" text-anchor="middle">1.05 s</text>
+    <path d="M380 42V185" stroke="#b24e17" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <g fill="#9e4312" font-weight="650">
+    <circle cx="380" cy="65" r="6"/><circle cx="380" cy="152" r="6"/>
+    <text x="380" y="32" text-anchor="middle">Mean 1.15 s</text>
+    <text x="400" y="158">0.10 s over</text>
+    </g>
+    <path d="M30 213H523l-9 -5m9 5l-9 5" stroke="#657d78" fill="none" stroke-width="2"/>
+    <text x="518" y="199" text-anchor="end" font-size="16">Period</text>
+  </g>
+</svg></figure>
+<p>Both intervals use the same timescale. Timing ten cycles together reduces the effect of a single start or stop error on the mean but can hide one unusually long cycle. If <strong>every cycle</strong> must pass, keep a timestamp for each edge too.</p>
+<h2>Where does the difference come from?</h2>
+<ol>
+<li>Calculate the <strong>mean</strong>. The mean period for the five groups is  <code>T̄ = (1.14 + 1.15 + 1.16 + 1.14 + 1.16) s / 5 = 1.150 s</code>.</li>
+<li>Use <strong>the sample standard deviation</strong> to describe how the group means vary about the overall mean. <code>s = √[Σ(Tᵢ − T̄)² / (5 − 1)] = √(0.0004 s² / 4) = 0.010 s</code>. These statistics describe five group averages. They cannot establish single-cycle jitter.</li>
+<li>Estimate the <strong>uncertainty due to repeatability</strong>. For five independent observations under unchanged conditions, this contribution to the standard uncertainty of the mean is  <code>s/√5 ≈ 0.00447 s</code>. It reflects variation across repeated samples and excludes time-base bias, edge detection errors and drift. Copying the same display five times violates the independence assumption.</li>
+<li>Compare separately with the <strong>component limits and exercise requirement</strong>. A value of 1.150 s falls within the RC-only interval of about 0.8015–1.2265 s. It cannot on its own establish a faulty component. It exceeds the exercise limit by  <code>1.150 s − 1.050 s = 0.100 s</code>, so this data set fails the exercise. Real acceptance decisions also require an agreed treatment of instrument error and borderline values.</li>
+</ol>
+<p>Consider a counterexample. A time base that runs 2% fast biases every reading high by the same proportion. Averaging cannot remove the bias. Compare with a second time reference of known accuracy to detect it.</p>
+<h2>Design a test to separate two explanations</h2>
+<p>Start with the <a href="index.html#practice">LED model</a>. No wiring is needed. Hypothesis A predicts that both on and off times scale with C1. Hypothesis B predicts that only on time changes. Fix RA at 10 kΩ and RB at 68 kΩ. Compare settings A (10 µF) and B (20 µF) using the steady-state times on the homepage in seconds.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">Predicted on / s</th>
+<th style="text-align: right;">Predicted off / s</th>
+<th>Model on / s</th>
+<th>Model off / s</th>
+<th>Which hypothesis does this challenge?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0.541</td>
+<td style="text-align: right;">0.471</td>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>Baseline</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">1.081</td>
+<td style="text-align: right;">0.943</td>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>To fill in</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compare the <strong>off time</strong> first. It separates the hypotheses. Repeating a deterministic model at the same settings yields no new independent evidence. For hardware, pair A and B within each time block and randomize the order to reduce confounding from drift. Use the project checklist for component changes, power and instruments.</p>
+<details>
+<summary>Self-check · Two easy mistakes</summary>
+<p>The first through tenth rising edges span nine cycles, so divide the time by nine. If a reading is 1.049 s with a possible error of ±0.005 s, the upper bound is 1.054 s. Under a rule that requires the entire interval to fit, flag it for review.</p>
+</details>
+<h2>Where to look next</h2>
+<ul>
+<li>For a Chinese course, try <a href="https://www.icourse163.org/course/0803BUAA038-1206706817">Beihang University’s Error Theory and Data Processing</a>. Begin with static measurement errors. Explain why bias may remain after averaging.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/mpc/mpc.htm">Chapter 2 of the NIST measurement handbook</a> covers repeatability and bias. Then read about <a href="https://physics.nist.gov/cuu/Uncertainty/typea.html">Type A uncertainty of the mean</a>. Type A evaluation uses statistics from repeated observations.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm">The NIST guide to randomized block designs</a> explains why comparisons should pair similar conditions. To turn results into acceptance criteria, continue to <a href="#系统工程">Systems engineering</a>.</li>
+</ul>
+<p>Record the date, source, conditions, raw data, two separate conclusions and the next source of error to investigate. Copy the <a href="#record">Lab notes</a>.</p>
+</article>
+<article id="工程力学" tabindex="-1">
+<div class="meta"><span>03 / 13 · Engineering mechanics</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>How much extra torque must the shoulder supply?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="foundations.html#physics">Start with the physics</a> · <a href="index.html#arm">Static load on a robotic arm</a></p>
+<p>Watch the <a href="../cup.gif">cup pickup</a>. Imagine adding a 0.50 kg object to an empty hand without changing the pose. Why does the shoulder work harder when the arm reaches farther, even though the weight stays the same?</p>
+<h2>Isolate the object of interest</h2>
+<p>A free-body diagram isolates an object and shows external forces and torques. Subtracting two static cases in the same pose cancels the arm’s own weight. This figure shows only the <strong>additional forces and moments</strong>. The shoulder axis stays fixed. Ignore acceleration and friction.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 510" width="560" height="510" role="img" aria-label="The horizontal distance from the shoulder to the line of gravity is 0.700 m with the arm extended and 0.318 m with the elbow at 90°.">
+  <title>The horizontal distance from the shoulder to the line of gravity is 0.700 m with the arm extended and 0.318 m with the elbow at 90°.</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <defs>
+    <g id="shoulder">
+    <path d="M0 0V-60l-6 11m6 -11l6 11" fill="none" stroke="#007065" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-14 -28a31 31 0 1 0 42 42l-10 6m10 -6l2 11" stroke="#007065" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <circle r="8" fill="white" stroke="#153f42" stroke-width="4"/>
+    <text x="10" y="-45" font-size="18" fill="#006352">Extra reaction</text>
+    <text x="-63" y="5">Shoulder</text>
+    </g>
+    <g id="gravity">
+    <path d="M0 0V58l-7 -12m7 12l7 -12" fill="none" stroke="#af511d" stroke-linejoin="round" stroke-width="3"/>
+    <circle r="9" fill="#af511d"/>
+    <text x="13" y="42" fill="#964214">mg</text>
+    </g>
+    </defs>
+    <text x="527" y="38" text-anchor="end" font-weight="650">Extended</text>
+    <g stroke="#536c68" stroke-width="1.5" fill="none">
+    <path d="M90 96V169M482 96V169M90 428V480M268 214V480" stroke-dasharray="4 5"/>
+    <path d="M90 158H482M90 469H268"/>
+    </g>
+    <g stroke="#274b4e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 96H482M90 428H268V214"/>
+    </g>
+    <g fill="white" stroke="#274b4e" stroke-width="3">
+    <circle cx="268" cy="96" r="8"/><circle cx="400" cy="96" r="7"/>
+    <circle cx="268" cy="428" r="8"/><circle cx="268" cy="296" r="7"/>
+    </g>
+    <use href="#shoulder" x="90" y="96"/><use href="#gravity" x="482" y="96"/>
+    <use href="#shoulder" x="90" y="428"/><use href="#gravity" x="268" y="214"/>
+    <text x="259" y="76">Elbow</text><text x="391" y="76">Wrist</text>
+    <text x="286" y="435">Elbow</text><text x="286" y="303">Wrist</text>
+    <text x="525" y="230" text-anchor="end" font-weight="650">Elbow at 90°</text>
+    <text x="286" y="146" text-anchor="middle">Arm 0.700 m</text>
+    <text x="179" y="496" text-anchor="middle">Arm 0.318 m</text>
+    <text x="345" y="349" fill="#08695f">Same weight</text>
+    <text x="345" y="381" fill="#08695f">Closer to shoulder</text>
+  </g>
+</svg></figure>
+<p>Torque measures the turning effect of a force in newton meters (N·m). Circle the shoulder axis and draw a vertical line through the load. The moment arm d is the perpendicular distance from the axis to that line. Measure horizontally, even when the arm bends.</p>
+<h2>Calculate, then change the pose</h2>
+<p>Assume a horizontal upper arm, a straight wrist and a center of mass 147 mm beyond the wrist axis. Measure elbow angle θ upward from horizontal. The upper arm is 318 mm long and the forearm 235 mm. Use  <code>g = 9.81 m/s²</code>.</p>
+<ol>
+<li>The net vertical force is zero. The upward shoulder reaction increases by  <code>0.50 kg × 9.81 m/s² = 4.905 N</code>.</li>
+<li>The net torque about the shoulder is zero. Taking counterclockwise as positive, the weight produces  <code>−mgd</code>. The shoulder must supply  <code>+mgd</code>. The shoulder reaction passes through the axis and exerts zero torque about it.</li>
+<li><code>d = 0.318 m + (0.235 m + 0.147 m) × cos θ</code>. First, predict which extreme the 60° result will be closer to.</li>
+</ol>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Elbow angle</th>
+<th style="text-align: right;">Horizontal moment arm</th>
+<th style="text-align: right;">Extra holding torque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0°</td>
+<td style="text-align: right;">0.700 m</td>
+<td style="text-align: right;">3.434 N·m</td>
+</tr>
+<tr>
+<td>60°</td>
+<td style="text-align: right;">0.509 m</td>
+<td style="text-align: right;">2.497 N·m</td>
+</tr>
+<tr>
+<td>90°</td>
+<td style="text-align: right;">0.318 m</td>
+<td style="text-align: right;">1.560 N·m</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the arm extended horizontally, the static model displays about 6.39 N·m unloaded and 9.83 N·m with 0.50 kg. Subtracting the rounded displays gives 3.44 N·m. Subtracting first gives 3.4335 N·m, which rounds to 3.43 N·m. Display precision explains the difference.</p>
+<h2>A design question</h2>
+<p>If <strong>for this exercise only</strong> we allow ±0.02 kg in mass and ±0.010 m in the horizontal moment arm, the most demanding combination is  <code>0.52 kg × 9.81 m/s² × 0.710 m ≈ 3.622 N·m</code>. The other extreme is about 3.249 N·m. These assumed bounds come from no physical measurements and apply only to the extra static load.</p>
+<details>
+<summary>Self-check · What extra elbow torque does the same load produce with the arm extended?</summary>
+<p>Take moments about the elbow. The upper arm length drops out. <code>d = 0.235 m + 0.147 m = 0.382 m</code>, giving about  <code>4.905 N × 0.382 m = 1.874 N·m</code>. When the forearm is vertical, the weight acts through the elbow axis. This torque becomes zero, although the joint still transmits force.</p>
+</details>
+<h2>What to study next</h2>
+<ul>
+<li>For a course in Chinese, see the <a href="https://www.icourse163.org/course/detail.htm?cid=1002636001">Theoretical Mechanics syllabus</a>. Use constraints and force analysis from Chapter 1 and planar force systems from Chapter 2 to mark the balancing torque in each diagram.</li>
+<li>Start with the open textbook  <a href="https://engineeringstatics.org/Chapter_05-free-body-diagrams.html">Engineering Statics, Section 5.2</a>. Add the constraint reactions to the free-body diagram. Then use  <a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">OpenStax 10.6, Torque</a> to explain the signs using the moment arm.</li>
+<li>Go to <a href="#机械原理与机构学">mechanisms</a> to explore how posture changes the moment arm. Read <a href="#材料科学">Materials science</a> to distinguish loading, deformation and failure. For component design, see Norton’s Machine Design in the mechanics reading list.</li>
+<li>When you analyze <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/">accelerated motion</a>, add rotational inertia (resistance to a change in rotational speed) and angular acceleration. To select a drive, you also need the mass distribution, move time, transmission efficiency, peak and continuous duty, and temperature rise. The 3.43 N·m figure alone cannot determine a motor rating.</li>
+</ul>
+<p>Submit a <strong>free-body diagram</strong> showing the pivot, line of action and moment arm. Recalculate the extra shoulder torque for two poses, then take moments about another point and explain why the result changes.</p>
+</article>
+<article id="自动控制" tabindex="-1">
+<div class="meta"><span>04 / 13 · Automatic control</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Does stronger correction always help?</h1>
+<p><a href="feedback-control.html">Open the offline feedback lab</a> · <a href="#start">Interdisciplinary study guides</a> · <a href="index.html#domain-embedded">Embedded</a></p>
+<p>Choose “Damped oscillation” and watch the green curve. Hold K at 3 and load current at 50 µA. Change only the sampling interval from 50 to 100 ms. How can every correction aim toward the target while the error keeps growing?</p>
+<h2>See feedback in action</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 239" width="580" height="239" role="img" aria-label="Compare the target and measurement, adjust the drive, then read the capacitor voltage again for feedback.">
+  <title>Compare the target and measurement, adjust the drive, then read the capacitor voltage again for feedback.</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <g fill="none" stroke="#43635f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 98H100l-9 -5m9 5l-9 5M156 98h40l-9 -5m9 5l-9 5M306 98h45l-9 -5m9 5l-9 5M477 98h80l-9 -5m9 5l-9 5"/>
+    <path d="M414 40V70l-5 -9m5 9l5 -9" stroke="#a95722"/>
+    <path d="M515 98V190H128V127l-6 9m6 -9l6 9" stroke="#007467"/>
+    </g>
+    <circle cx="515" cy="98" r="5" fill="#114f48"/>
+    <circle cx="128" cy="98" r="27" stroke="#205550" stroke-width="2" fill="#fff"/>
+    <rect x="197" y="71" width="109" height="54" rx="9" fill="#125d55"/>
+    <rect x="352" y="71" width="125" height="54" rx="9" fill="#cde5d9"/>
+    <rect x="246" y="166" width="142" height="48" rx="9" fill="#e5f2eb" stroke="#007467"/>
+    <g text-anchor="middle">
+    <text x="53" y="44">Target</text><text x="53" y="70">2.50 V</text>
+    <text x="127" y="105" font-size="17">Error</text><text x="87" y="128">+</text><text x="149" y="151">−</text>
+    <text x="251" y="105" fill="white">Drive</text>
+    <text x="414" y="105">RC network</text>
+    <text x="415" y="29" fill="#964114">Load change</text>
+    <text x="521" y="71">Output</text>
+    <text x="317" y="197" fill="#045e52">Sample voltage</text>
+    </g>
+  </g>
+</svg></figure>
+<p>An open loop holds the drive fixed. A closed loop compares each measured result with the target to choose the next drive value. Proportional control uses the current error. A larger error produces a larger correction. The last reading determines the drive until the next sample.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Run a comparison</th>
+<th>Keep fixed</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set K to 0, then return to 2</td>
+<td>20 ms interval, 50 µA load</td>
+<td>When do the curves overlap? How much error remains?</td>
+</tr>
+<tr>
+<td>Set K to 3. Try 20, 50 and 100 ms.</td>
+<td>50 µA load</td>
+<td>Do successive readings approach from one side, alternate and converge, or swing back and forth?</td>
+</tr>
+<tr>
+<td>In “Sustained oscillation”, set the load to 0 and then 50 µA.</td>
+<td>K = 3, interval 100 ms</td>
+<td>Can a system exactly on target reveal instability without a disturbance?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Calculate the final offset</h2>
+<p>An ideal voltage source feeds a node through R = 10 kΩ. A capacitor C = 10 µF and the load connect to ground. The time constant is  <code>RC = 100 ms</code>. The load draws I = 50 µA. This teaching example assumes exact component values and ideal measurements. The drive is limited to 0–5 V.</p>
+<ul>
+<li>The open-loop drive stays at 2.50 V. In steady state the capacitor draws zero current. The resistor drops  <code>IR = 50 µA × 10 kΩ = 0.50 V</code> and the node approaches 2.00 V.</li>
+<li>The closed-loop error is  <code>e = 2.50 V − y</code>, where y is the sampled voltage. The drive is  <code>u = 2.50 V + K × e</code>, clipped at the limits. If the system settles without clipping, <code>y = u − IR</code>, giving  <code>e = IR / (1 + K)</code>.</li>
+<li>At K = 2, the error is about 0.167 V and the node approaches 2.333 V. Maintaining extra drive takes some error. Proportional control alone leaves an offset under a constant load.</li>
+</ul>
+<h2>Check convergence with successive samples</h2>
+<p>Watch the <a href="#工程数学">exponential response from engineering math</a>. With sampling interval h, <code>a = exp(−h / RC)</code>. Drive and load remain constant throughout the interval, giving <code>y(next) = a × y(now) + (1 − a) × (u − IR)</code>. Substitute the unclipped drive equation. The deviation from the <strong>equilibrium voltage</strong> changes at each step by the factor  <code>p = a − (1 − a) × K</code>.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th style="text-align: right;">K</th>
+<th style="text-align: right;">h</th>
+<th style="text-align: right;">Approximate p</th>
+<th>Effect on small errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;">0.275</td>
+<td>Shrinks on the same side</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">50 ms</td>
+<td style="text-align: right;">−0.574</td>
+<td>Alternates and shrinks</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">100 ms</td>
+<td style="text-align: right;">−1.528</td>
+<td>Alternates and grows until drive limits intervene</td>
+</tr>
+</tbody>
+</table></div>
+<p>In this ideal single-state model, <code>|p| &lt; 1</code>  is required for convergence. A negative p means the error changes sign. Below −1, the steady-state equation cannot predict a final reading. A flat trace without a disturbance gives no proof of stability. Real systems also include delays, noise and component variation.</p>
+<details>
+<summary>Self-check · Why can a slower controller miss the first chance to correct an error?</summary>
+<p>Set K = 3, the interval to 100 ms and the load to 50 µA. At 400 ms the capacitor is still at 2.500 V, with zero error. The drive stays at 2.500 V for another 100 ms. At 500 ms, <code>y = 2.00 V + 0.50 V × exp(−1) ≈ 2.184 V</code>. Only then does the drive rise to about 3.448 V. The next sample is about 2.667 V, above target. Export the CSV file (a plain-text table) and check the three rows. <code>drive_V</code>  is the drive just calculated at that time.</p>
+</details>
+<h2>Apply it to a project</h2>
+<p>In <a href="index.html#arm">the fixed-base arm example</a>, replace the target, measured voltage and drive with a target joint angle, measured angle and control command. List two factors absent from the capacitor model, such as changing gravity torque and transmission backlash. <strong>Do not copy the gain or sampling interval into a robot</strong>.</p>
+<p>For a Chinese course, try <a href="https://www.icourse163.org/course/HIT-1002531009">Harbin Institute of Technology’s Automatic Control Theory</a>. Begin with feedback, then study time-domain analysis. Practice reading response speed and steady-state error.</p>
+<p>Continue with  <a href="https://fbsbook.org/">Feedback Systems, 2nd edition, by Åström and Murray</a>. Read about feedback and stability before PID. P responds to the current error, I accumulates past errors and D tracks the rate of change. This experiment uses only P. Next, see <a href="#信号处理">Signal processing</a> to explore the trade-off between smoothing and delay.</p>
+<p>Keep two plots or tables in which <strong>only the sampling interval changes</strong>. Explain whether oscillations shrink. If the result surprises you, check for drive clipping at 0 V or 5 V and then verify the units.</p>
+</article>
+<article id="系统工程" tabindex="-1">
+<div class="meta"><span>05 / 13 · Systems engineering</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>If the right knee moves, can the robot squat?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · Whole-body requirements · Subsystem interfaces</p>
+<p>Open the <a href="knee.html">right knee demo</a>. Drag from 0° to 90°. Did the ankle stay in place? If both feet must stay flat, which parts of the model that were fixed might need to move?</p>
+<p>Systems engineering turns a user’s goal into agreements among components and outcomes you can check. First define <strong>what success looks like and how to test it</strong>. Then choose the components, software and specialists that need to work together.</p>
+<h2>Turn a goal into a test</h2>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><pre><code class="language-text">Observe a squat with both feet on the floor
+├─ Match length and coordinates across thigh and shin → compare skeleton and assembly
+├─ Check knee rotation direction → track the ankle center
+├─ Exclude unintended contact → inspect actual part profiles
+└─ Keep contact while the pelvis descends → replay the full motion and record lift and slip
+</code></pre></div>
+<p>The table links each requirement to a check. This is a <strong>requirements traceability matrix</strong>. The identifiers belong to this exercise. The last column reflects existing project records.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>ID and question</th>
+<th>Inputs and criteria</th>
+<th>Evidence source</th>
+<th>Supported conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Do joint centers match across files?</td>
+<td>In neutral pose, right hip, knee and ankle axis coordinates agree with nominal values within 0.01 mm.</td>
+<td>Assembly and skeleton comparison</td>
+<td>The three digital reference points match. Manufacturing tolerance remains open.</td>
+</tr>
+<tr>
+<td>B · Does the ankle move the right way when only the knee moves?</td>
+<td>Fix the thigh and check each degree from 0° to 90°. The ankle must move back and up while its distance from the knee stays at 374 mm.</td>
+<td><a href="knee.html">Geometry test and numerical error bounds</a></td>
+<td>The geometry of the ideal hinge has supporting evidence.</td>
+</tr>
+<tr>
+<td>C · Can the physical shapes rotate through the full range?</td>
+<td>Include part shapes. Record minimum clearance, angle, part number and permitted contact surfaces.</td>
+<td><a href="index.html#robot">Interference test plan</a></td>
+<td>Pending. B cannot establish this.</td>
+</tr>
+<tr>
+<td>D · How deep can the robot squat with both feet down?</td>
+<td>For a given pelvic descent, record heel and toe lift and horizontal slip.</td>
+<td>Full-body motion plan</td>
+<td>Depth and tolerances are still open. No acceptance result yet.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A and B check the work against the specification. Return to the original task and ask if the design helps someone identify why squat depth is limited. The two checks are called <a href="https://www.nasa.gov/reference/5-3-product-verification/">verification</a> and <a href="https://www.nasa.gov/reference/5-4-product-validation/">validation</a>.</p>
+<h2>Specify an interface and send one bad input</h2>
+<p>An interface defines how two parties exchange data or connect parts. This exercise restates the coordinate conventions. The suggested responses to invalid input are for practice.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Provider and user</th>
+<th>Valid example</th>
+<th>On error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knee angle</td>
+<td>Pose input → geometry</td>
+<td>0° at extension, positive when bending backward. Exercise range 0°–90°.</td>
+<td>Report the original out-of-range value with its unit.</td>
+</tr>
+<tr>
+<td>Right ankle coordinates</td>
+<td>Geometry → motion display</td>
+<td>x left, y forward and z up, in mm. At 45° expect about  <code>(−97, −264.46, 180.54)</code></td>
+<td>Check units, origin and directions before changing the equation.</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>Skeleton → geometry and assembly</td>
+<td>Hip to knee 469 mm, knee to ankle 374 mm</td>
+<td>Identify the model version. Trace conflicts to the source dimensions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>On paper, deliberately write y = +264.46 mm at 45°. Is the arc radius still correct? If you enter 0.374 mm instead of 374 mm, which check will fail first?</p>
+<details>
+<summary>Check your answers</summary>
+<p>Squaring removes the sign, so a mirrored path can pass the radius check. Test direction separately. Confusing meters with millimeters shortens the leg by a factor of 1,000. The neutral pose already reveals it. A single check of radius, direction or endpoints can miss errors.</p>
+</details>
+<h2>Try it in electronics</h2>
+<p>Take the <a href="index.html#practice">blinking LED</a> and turn “looks regular” into a <strong>proposed requirement</strong>. For example, “After startup, each of ten consecutive cycles shall last 0.95–1.05 s.” Specify the observation point, edge direction, time unit, treatment of a missing edge and who will decide. Use the <a href="#测量与实验设计">measurement exercise</a> and its ten-cycle mean to explain when the mean is enough to reject a result and when it cannot establish a pass.</p>
+<p>If the mean exceeds the upper limit, at least one cycle exceeded it. Even with a mean of exactly 1 s, cycles of 0.8 s and 1.2 s could cancel out. Retain each cycle for acceptance.</p>
+<p>For a Chinese introduction, use <a href="https://www.icourse163.org/course/NWPU-1485609166">Introduction to Systems Engineering at Northwestern Polytechnical University</a>. The systems analysis section introduces boundaries and external conditions. Open the  <a href="https://www.nasa.gov/reference/system-engineering-handbook-appendix/">NASA Systems Engineering Handbook appendices</a>. Appendix C covers testable requirements, D the verification matrix and E the validation plan. For a small project, start with one requirement, one interface, one valid example and one deliberate error.</p>
+</article>
+<article id="信号处理" tabindex="-1">
+<div class="meta"><span>06 / 13 · Signal processing</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>How much delay does smoothing add?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="#自动控制">Automatic control</a> · Embedded systems reading list</p>
+<p>Take the <a href="feedback-control.html">feedback lab</a> to a 20 ms sampling interval. Suppose the controller averages the three latest readings to steady the display. Can it still detect changes in time?</p>
+<h2>Filter a signal by hand</h2>
+<p>Sampling means taking a reading at regular intervals. A 20 ms interval corresponds to  <code>1 / 0.020 s = 50 Hz</code>. In this example the input jumps from 1 V to 4 V at 60 ms. Define a crossing as the first reading at or above 2.5 V. Compare when it occurs.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Time / ms</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">20</th>
+<th style="text-align: right;">40</th>
+<th style="text-align: right;">60</th>
+<th style="text-align: right;">80</th>
+<th style="text-align: right;">100</th>
+<th style="text-align: right;">120</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input / V</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Last three samples, mean / V</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wait for three samples before reporting the first value. Use only the present and past readings. <code>y[n] = (x[n] + x[n−1] + x[n−2])/3</code>. At 60 ms the mean is  <code>(4 + 1 + 1) V / 3 = 2 V</code>. The first crossing shifts from 60 to 80 ms, a delay of 20 ms. Changing the threshold, window or waveform may change the delay.</p>
+<details>
+<summary>Self-check · Replace the step with a single 4 V sample</summary>
+<p>The input is 1, 1, 1, 4, 1, 1, 1 V. The three-point averages are 1, 2, 2, 2, 1 V. Smoothing has pushed the pulse below the threshold. A detector looking for that event would miss it.</p>
+</details>
+<h2>An error that filtering after sampling cannot fix</h2>
+<p>Sample at 50 Hz again. Compare 10 Hz and 40 Hz cosines of equal amplitude and phase. At sample n, <code>cos(2π × 40 n / 50) = cos(2πn − 2π × 10 n / 50) = cos(2π × 10 n / 50)</code>. The signals produce identical sample sequences. This is aliasing. The stored numbers alone cannot identify which signal produced them.</p>
+<p>For an ideal band-limited baseband signal, sample above twice the highest frequency. Keeping 40 Hz requires more than 80 Hz in theory. In practice, allow a transition band and check the analog input filter, sampling clock and sensor bandwidth. This example assumes no noise, clock errors or quantization errors.</p>
+<h2>Apply the idea</h2>
+<p>For a future sensor exercise on a minimal MCU board, define the frequencies to keep, shortest event and maximum delay. For now, work with a file. Export the feedback lab’s  <code>time_ms</code>  and  <code>closed_V</code>  and calculate a trailing three-point mean. The first result belongs at the third sample. Compare raw and smoothed data near 400 ms. Never use future values for a decision about the present.</p>
+<p>Start with  <a href="https://www.dspguide.com/ch3/2.htm">The DSP Guide, Chapter 3 on sampling</a>, then <a href="https://www.dspguide.com/ch15/2.htm">Chapter 15 on noise and step response</a>. For spectral analysis, see Digital Signal Processing — Principles, Algorithms, and Applications. Submit a table of input and output with time units. Give one reason to preserve the raw data.</p>
+</article>
+<article id="人工智能与机器学习" tabindex="-1">
+<div class="meta"><span>07 / 13 · AI and machine learning</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Four correct answers. Why does a new sensor break the model?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="index.html#domain-software">Software</a> · <a href="knee.html">right knee demo</a></p>
+<p>Build an indicator for two robot poses, straight at 0° and bent at 60°. A geometry model can report the angle directly. What if the program receives only a sensor voltage? Can it still identify the pose?</p>
+<p>AI can use rules, search or learning to reach a decision. Here we practice supervised learning, using examples with known answers to predict new ones. Voltage is the <strong>feature</strong> and the pose is the <strong>label</strong>. Both sensors and all the readings are fictional examples for learning how to evaluate a model.</p>
+<h2>A classifier you can run by hand</h2>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Known pose</th>
+<th style="text-align: right;">Reading 1 / V</th>
+<th style="text-align: right;">Reading 2 / V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Straight</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.01</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Bent</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">2.01</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Straight</td>
+<td style="text-align: right;">1.80</td>
+<td style="text-align: right;">1.81</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Bent</td>
+<td style="text-align: right;">2.80</td>
+<td style="text-align: right;">2.81</td>
+</tr>
+</tbody>
+</table></div>
+<p>A nearest-neighbor classifier assigns a new reading the class of the nearest training voltage. Use the absolute difference between voltages as the distance. Record a tie as undecided. Use labels only for training or final scoring.</p>
+<ol>
+<li>Start with the <strong>same devices</strong>. Train on the first reading from each sensor in each pose and test on the second readings. A reading of 1.81 V is just 0.01 V from 1.80 V, so the prediction is straight. All four predictions are correct.</li>
+<li>Then <strong>switch devices</strong>. Train on all four A readings and test on the four B readings. A reading of 1.80 V is only 0.20 V from 2.00 V but 0.79 V from 1.01 V. The classifier incorrectly predicts bent. Complete the other three rows.</li>
+<li>Use <strong>a simple rule</strong> for comparison. If you always answer “bent”, how many B examples are correct? This baseline tells you whether training helps.</li>
+</ol>
+<details>
+<summary>Check the answer and the cost of mistakes</summary>
+<p>The second test predicts bent four times. Accuracy is 2/4 = 50%, matching the constant rule. It misses both straight examples. Even if unequal class sizes make overall accuracy look good, report false positives and false negatives separately. The first test evaluated new readings from familiar devices. It says little about a new device.</p>
+</details>
+<h2>Design the next test</h2>
+<ul>
+<li>Define where you will make predictions. Group examples by device for unseen sensors and by entire video for unseen motion recordings. Adjacent frames split across training and test sets can make performance on new motion look better than it is.</li>
+<li>Use training data to learn, validation data to choose a method and a final test set only after fixing the approach. Tuning a threshold repeatedly on test labels leaks the answers into the design. Estimate parameters for transformations such as standardization on the training set alone.</li>
+<li>Two devices cannot support independent model selection and final evaluation at the same time. First investigate offsets, calibration and interpretable rules, then collect data from independent devices. Noise, drift and intermediate angles remain untested. Keep this classifier away from real joint control.</li>
+</ul>
+<p>Read <a href="https://zh.d2l.ai/chapter_linear-regression/generalization.html">the generalization chapter in the Chinese edition of Dive into Deep Learning</a>, then consult scikit-learn on <a href="https://scikit-learn.org/stable/modules/neighbors.html">nearest neighbors</a> and <a href="https://scikit-learn.org/stable/modules/cross_validation.html">grouped splits</a> and <a href="https://scikit-learn.org/stable/common_pitfalls.html">data leakage</a>. Check both splits, keep a table and mark which columns are available when predicting.</p>
+</article>
+<article id="机械原理与机构学" tabindex="-1">
+<div class="meta"><span>08 / 13 · Mechanisms and kinematics</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Which paths can the same leg follow?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="index.html#domain-mechanical">Mechanics</a> · <a href="knee.html">Knee model</a></p>
+<p>Drag the knee slider. Predict the angle that brings the ankle <strong>halfway back</strong>. Try 45° first, then 30°. This question concerns relative motion. You can leave mass out for now.</p>
+<h2>Identify the fixed part, joint and link</h2>
+<ul>
+<li>Locate the right hip, knee and ankle in the assembly. Hold the thigh fixed. Model the lower leg as a rigid link of constant length and the knee as a hinge with one axis.</li>
+<li>One independent variable θ defines the pose, giving this simplified mechanism one degree of freedom. Counting parts in the full assembly cannot tell you how many degrees of freedom it has.</li>
+<li>Forward kinematics gives the endpoint from a joint angle. Inverse kinematics gives a joint angle from a desired position. Before solving the inverse problem, check that the point lies on the reachable path.</li>
+</ul>
+<h2>From angle to position and back</h2>
+<p>In the side view the knee is at  <code>(y,z) = (0,445) mm</code>, with forward and upward positive. The shin length is L = 374 mm. Measure θ from the downward vertical and limit it to 0°–90°. Then  <code>y = −L sin θ</code>, <code>z = 445 mm − L cos θ</code>.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th style="text-align: right;">θ</th>
+<th style="text-align: right;">Backward travel −y</th>
+<th style="text-align: right;">Ankle height z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">0 mm</td>
+<td style="text-align: right;">71 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">187 mm</td>
+<td style="text-align: right;">121.11 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">264.46 mm</td>
+<td style="text-align: right;">180.54 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">374 mm</td>
+<td style="text-align: right;">445 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>To move back 187 mm we need  <code>sin θ = 187/374 = 0.5</code>. Within the allowed range, only 30° works. Can the ankle also be 200 mm high?</p>
+<details>
+<summary>Use length to reject an impossible solution</summary>
+<p>The distance from the knee to this point is  <code>√[(187 mm)² + (445 mm − 200 mm)²] ≈ 308.21 mm</code>, less than 374 mm. A rigid link with a fixed knee cannot reach it. Freeing the hip or moving the pelvis changes the constraints and calls for a new calculation. Even at the right radius, check angle and direction because the arc covers only part of the circle.</p>
+</details>
+<h2>What happens when one constraint changes?</h2>
+<p>Return to the whole-body motion plan. Keeping the foot on the ground adds contact constraints. With the thigh and pelvis also fixed, the original path may no longer work. Draw both cases and mark what can move and what must stay fixed. Continue to <a href="#工程力学">Engineering mechanics</a> to consider contact forces.</p>
+<p>The calculation uses nominal lengths and omits axis offsets, joint clearance, soft tissue and housings. If only L varies by ±1 mm and the angle is exact, the worst-case change in backward travel at 30° is  <code>1 mm × sin 30° = 0.50 mm</code>. This is a sensitivity exercise. Physical tolerances remain open.</p>
+<p>Continue with  <a href="https://modernrobotics.northwestern.edu/chapters/chapter2/">Modern Robotics, Chapter 2</a>. Start with degrees of freedom in Sections 2.1 and 2.2. Then see <a href="https://modernrobotics.northwestern.edu/chapters/chapter4/">Chapter 4</a> on forward kinematics of open chains. Give one reachable point and one unreachable point. Identify limits due to length, angle or additional contact.</p>
+</article>
+<article id="材料科学" tabindex="-1">
+<div class="meta"><span>09 / 13 · Materials science</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Does less deformation mean greater strength?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="#工程力学">Engineering mechanics</a> · Mechanics reading list</p>
+<p>For the <a href="index.html#arm">robotic arm</a>, sketch a hypothetical slender tie rod. Make two rods of equal length and cross section from different materials. Under the same static tension A stretches less than B. Should you choose A? First compare <strong>how readily each deforms</strong>, then look for evidence of when permanent deformation begins.</p>
+<h2>Separate four quantities</h2>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Physical question</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stress σ</td>
+<td>Average force carried per unit area of the section</td>
+<td>Axial force F divided by area A. 1 N/mm² = 1 MPa.</td>
+</tr>
+<tr>
+<td>Strain ε</td>
+<td>What fraction of the original length does the extension represent?</td>
+<td>Extension ΔL divided by initial length L. This ratio is dimensionless.</td>
+</tr>
+<tr>
+<td>Elastic modulus E</td>
+<td>In the nearly linear elastic range, what strain results from a given stress?</td>
+<td><code>E = σ/ε</code>. A larger value means more resistance to stretching.</td>
+</tr>
+<tr>
+<td>Yield strength</td>
+<td>At what stress does the material retain a specified amount of permanent deformation?</td>
+<td>Check the grade, condition, temperature and test definition. E alone cannot predict it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A tensile test on paper</h2>
+<p>Assume two straight uniform rods, each 100 mm long with a cross section of 10 mm², under 20 N of axial tension. Both experience the same stress of  <code>20 N / 10 mm² = 2 MPa</code>. The material labels and values are hypothetical. Assume linear elasticity and ignore holes, bending and time effects.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th style="text-align: right;">Assumed E</th>
+<th style="text-align: right;">Assumed yield strength</th>
+<th style="text-align: right;">Strain σ/E</th>
+<th style="text-align: right;">Extension εL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">70,000 MPa</td>
+<td style="text-align: right;">60 MPa</td>
+<td style="text-align: right;">≈ 0.0000286</td>
+<td style="text-align: right;">≈ 0.00286 mm</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">2,000 MPa</td>
+<td style="text-align: right;">80 MPa</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.100 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>A stretches less at this load, yet B has the higher assumed yield strength. Geometry also matters. With the same material and load, doubling length doubles extension. Doubling area halves it. Record material properties separately from part stiffness.</p>
+<details>
+<summary>Self-check · If B must stretch no more than 0.10 mm, is the nominal result enough?</summary>
+<p>Allow only a ±5% variation in area. At the minimum of 9.5 mm², <code>ΔL = FL/(AE) = 20 N × 100 mm / (9.5 mm² × 2,000 N/mm²) ≈ 0.1053 mm</code>, exceeding the proposed limit. A comparison at nominal dimensions alone would miss this case.</p>
+</details>
+<h2>From material properties back to production</h2>
+<ol>
+<li>Read  <a href="https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus">OpenStax 12.3 on stress, strain and elastic modulus</a>. Identify the load direction and deformation range the equations assume.</li>
+<li>Find strength and fatigue in Machine Design. Distinguish one load from repeated loading. Then explore <a href="#制造与可靠性工程">manufacturing and reliability</a> for dimensional variation and service life.</li>
+<li>For each candidate, record the grade, processing or heat treatment, load direction, density, elastic modulus, strength, operating temperature and sources. For printed parts, check layer orientation and sample conditions. Mark missing data as unconfirmed.</li>
+</ol>
+<p>Give separate conclusions for deformation and yielding. Explain why a real part with holes and bending needs a different model. The exercise establishes no material choice or load rating for an actual project.</p>
+</article>
+<article id="热力学与流体力学" tabindex="-1">
+<div class="meta"><span>10 / 13 · Thermodynamics and fluid mechanics</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Does a smaller vent improve cooling?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="foundations.html#physics">Physics</a> · Minimal MCU board</p>
+<p>Imagine enclosing a small board. Someone suggests halving the outlet area to increase air speed. Draw two paths. Follow the energy through one and the air through the other.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><pre><code class="language-text">Electrical input → board losses → conduction → enclosure and air → surroundings
+Inlet → duct → outlet
+</code></pre></div>
+<p>This is a stand-alone calculation with assumed values. No board power, airflow or temperature measurements have been taken.</p>
+<h2>Follow the heat</h2>
+<p>Suppose a board draws 1.20 W, sends 0.20 W to an external load, and has no other energy output or net electrical storage. The board turns about  <code>1.20 W − 0.20 W = 1.00 W</code> into heat. In 60 s it generates about  <code>1.00 J/s × 60 s = 60 J</code>. Some of this energy raises the board temperature. Some has already left for the surroundings. Knowing only that it generated 60 J cannot tell you its temperature.</p>
+<p>Thermal resistance describes the steady-state temperature difference required to transfer 1 W under specific cooling conditions. Assume an effective 20 K/W from a point on the board to ambient air at 25 °C. Compare nominal and adverse steady-state conditions.</p>
+<ul>
+<li>Temperature difference <code>ΔT = 1.00 W × 20 K/W = 20 K</code>, a rise of 20 °C. The point reaches about 45 °C.</li>
+<li>With 0.9–1.1 W of loss, 18–24 K/W thermal resistance and the same 25 °C ambient, the worst-case rise is  <code>1.1 W × 24 K/W = 26.4 K</code>. The point rises 26.4 °C from 25 °C to about 51.4 °C. This temperature describes one point only. The chip junction temperature and ratings require separate checks.</li>
+</ul>
+<h2>Follow the air</h2>
+<p>For steady flow with no leaks and nearly constant density, the volumetric flow rate is  <code>Q = A × v</code>. A is the effective area and v the mean speed perpendicular to the section.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th style="text-align: right;">Q</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">Calculated v</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original duct</td>
+<td style="text-align: right;">2.0 L/s = 0.002 m³/s</td>
+<td style="text-align: right;">20 cm² = 0.002 m²</td>
+<td style="text-align: right;">1.0 m/s</td>
+</tr>
+<tr>
+<td>Half area, same assumed flow rate</td>
+<td style="text-align: right;">2.0 L/s</td>
+<td style="text-align: right;">10 cm²</td>
+<td style="text-align: right;">2.0 m/s</td>
+</tr>
+<tr>
+<td>Half area, reduced flow rate</td>
+<td style="text-align: right;">0.8 L/s</td>
+<td style="text-align: right;">10 cm²</td>
+<td style="text-align: right;">0.8 m/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Flow rate is conserved along a duct under these assumptions. A change to the duct can change the flow resistance and the total flow. Find out how much flow the fan can maintain at the new resistance and whether air reaches the hot components.</p>
+<details>
+<summary>Self-check · What does an average outlet speed of 1.2 m/s tell us?</summary>
+<p>The new flow rate is  <code>0.001 m² × 1.2 m/s = 0.0012 m³/s = 1.2 L/s</code>. Speed increases by 20% while flow rate falls by 40%. Compare the steady temperature rise at the same loss, ambient temperature and measurement point. Local air speed alone cannot settle the question.</p>
+</details>
+<p>Read the OpenStax sections on the <a href="https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics">first law of thermodynamics</a>, then <a href="https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer">conduction, convection and radiation</a> and <a href="https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics">continuity of flow</a>. Prepare an energy balance and an airflow counterexample. Identify the measurements to repeat. See <a href="#测量与实验设计">Measurement &amp; experiment design</a>.</p>
+</article>
+<article id="制造与可靠性工程" tabindex="-1">
+<div class="meta"><span>11 / 13 · Manufacturing and reliability</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>It fits the first time. Will it keep working?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · CNC · Robot joint inspection</p>
+<p>Imagine a cylindrical pin passing through a hole in a joint. Use fictional dimensions to review the drawing, then examine a simulated endurance record. Neither data set is suitable for making actual humanoid robot parts.</p>
+<h2>Find the extreme combinations before production</h2>
+<p>Tolerances define allowed dimensional variation. Hole diameter minus pin diameter gives diametral clearance. A positive value means the hole is larger. Assume rigid coaxial cylinders at the same temperature, with perfect geometry and no coatings.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th style="text-align: right;">Drawing assumption</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hole diameter</td>
+<td style="text-align: right;">10.10 ± 0.04 mm</td>
+<td style="text-align: right;">10.06 mm</td>
+<td style="text-align: right;">10.14 mm</td>
+</tr>
+<tr>
+<td>Pin diameter</td>
+<td style="text-align: right;">10.00 ± 0.03 mm</td>
+<td style="text-align: right;">9.97 mm</td>
+<td style="text-align: right;">10.03 mm</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The tightest fit combines the smallest hole with the largest pin. <code>10.06 mm − 10.03 mm = 0.03 mm</code>.</li>
+<li>The loosest fit combines the largest hole with the smallest pin. <code>10.14 mm − 9.97 mm = 0.17 mm</code>.</li>
+<li>Suppose diametral clearance must stay between 0.02 and 0.12 mm. The nominal 0.10 mm fits, but the drawing allows a maximum 0.05 mm above the limit. Choose whether to tighten tolerances, shift nominal dimensions or change the design based on manufacturing capability, cost and function.</li>
+</ul>
+<details>
+<summary>Self-check · Can reducing only the nominal hole diameter cover all combinations?</summary>
+<p>The original clearance interval spans  <code>0.17 mm − 0.03 mm = 0.14 mm</code>. The allowed window is only 0.10 mm wide. Sliding the interval cannot make it fit. With a 10.07 ± 0.02 mm hole and the same pin, clearance just fits 0.02–0.12 mm. That leaves no allowance for measurement or form error. Check datums, roundness, position, surface, temperature and gauges for a real fit. Diametral clearance differs from a one-sided gap.</p>
+</details>
+<h2>What fails after repeated use?</h2>
+<p>Reliability asks whether a device keeps performing its function for a specified time under given conditions. Cycle three samples under identical conditions. Define failure in advance as the first jam and end observation at 1,000 cycles.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Sample</th>
+<th>Observation</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>First jam at cycle 800</td>
+<td>Known failure time</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Working after 1,000 cycles</td>
+<td>Life exceeds the observation period</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Working after 1,000 cycles</td>
+<td>Life exceeds the observation period</td>
+</tr>
+</tbody>
+</table></div>
+<p>We have yet to observe failure for B and C. This is <strong>right censoring</strong>. Keep both observations without treating 1,000 cycles as their failure times. We can report that two of three samples completed 1,000 cycles. We cannot promise a lifetime for the next batch or use  <code>(800 + 1000 + 1000)/3</code>  as mean life to failure.</p>
+<h2>What to record</h2>
+<p>Trace the drawing through inspection and retest. Include revision, sample ID, material and batch, datum, gauge and reading error, dimensions, assembly result, conditions, stop reason and failure definition. Review the <a href="index.html#arm">arm assembly</a> and identify one dimension or motion checked in the model that still needs a physical test.</p>
+<p>Read about manufacturing quality in Fundamentals of Manufacturing Technology and then consult the mechanics text on interchangeability and measurement. NIST’s sections on <a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr111.htm">quality and reliability</a> and <a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm">censored data</a> cover the two examples. Complete the review on paper. No machine operation is needed.</p>
+</article>
+<article id="工业设计与人机工程" tabindex="-1">
+<div class="meta"><span>12 / 13 · Industrial design and ergonomics</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Can a first-time user set the right angle?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="index.html#domain-mechanical">Mechanics</a> · <a href="knee.html">right knee demo</a></p>
+<p>Imagine a desktop controller for the knee model. Users repeatedly compare two poses and occasionally need any angle in between. Industrial design covers form, layout, materials and how people use the product. Ergonomics considers how movement, perception and decisions fit the product. Begin with a paper prototype.</p>
+<h2>Try two tasks before choosing the form</h2>
+<p>Set the model to 0° and record how you perform two tasks. First, go from 0° to 90° and back three times. Then move from 0° to 37°, read the ankle height and return to the start. Try the presets, slider, keyboard or direct dragging.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Where it helps</th>
+<th>How it might fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Three preset buttons</td>
+<td>Jump straight to 0°, 45° or 90°.</td>
+<td>Three buttons alone cannot set 37°.</td>
+</tr>
+<tr>
+<td>B · Continuous adjustment with a readout</td>
+<td>Explore the full range.</td>
+<td>A fast movement can overshoot. A finger can cover the readout.</td>
+</tr>
+<tr>
+<td>C · Presets and continuous adjustment</td>
+<td>Quick reset and free exploration</td>
+<td>Needs more space. Both controls must indicate the same angle.</td>
+</tr>
+</tbody>
+</table></div>
+<p>On paper, estimate the <strong>positioning margin</strong>. Map 0°–90° uniformly onto a 90 mm line. Each degree occupies 1 mm. Assuming a finger placement error of ±2 mm gives ±2° in an ideal linear mapping. A 180 mm track reduces that to ±1° under the same assumption. These are sketch comparisons. They provide no anthropometric measurements or product standards.</p>
+<h2>Make a fair comparison</h2>
+<ol>
+<li>Try the tasks yourself first. Ask for consent before observing first-time volunteers. Use the same starting angle, target and display. Reverse the order of designs for the next user. Describe the task without suggesting a button.</li>
+<li>Sketch top views of B and C on equal sheets. Mark grip position, fingertip paths, possible readout obstruction and recovery from accidental touches. Check layout on paper and interaction on the webpage. Record these as separate types of evidence.</li>
+<li>Assume a target of 37° ±1°. Ask the user to read the final angle aloud. Record the angle, elapsed time in seconds, errors, requests for help and the first hesitation. Keep unsuccessful and slow trials.</li>
+</ol>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Design and task</th>
+<th style="text-align: right;">Start / °</th>
+<th style="text-align: right;">Target / °</th>
+<th>Actual / °</th>
+<th>Time / s</th>
+<th>Completed unaided?</th>
+<th>Observation and next change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C · Any angle</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">37</td>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>To fill in</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>Self-check · A reaches 40° in 3 s. B reaches 38° in 7 s. Who completes the task?</summary>
+<p>At 37° the model gives an ankle height of about 146.3 mm. Only B falls within the assumed 36°–38° window. Check completion and accuracy first. Compare times among successful attempts. A single self-test can expose a problem but cannot establish user preferences.</p>
+</details>
+<p>Follow  <a href="https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/">MIT’s Product Design and Development course</a> from user needs to prototypes. Read  <a href="https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing">GOV.UK’s guide to moderated usability testing</a> to practice observing and asking questions. Mark one evidence-based change on the drawing and plan to repeat the same task.</p>
+</article>
+<article id="创新与科学研究方法" tabindex="-1">
+<div class="meta"><span>13 / 13 · Innovation and research methods</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>Can an LED stay on longer without blinking slower?</h1>
+<p><a href="#start">Interdisciplinary study guides</a> · <a href="roadmap.html">Starting a project of your own</a> · <a href="#record">Lab notes</a></p>
+<p>Imagine a desktop indicator. A user finds each flash too brief but wants to keep the same beat. Turn that request into a claim that a counterexample could disprove before you choose a design.</p>
+<h2>Turn “better” into two questions</h2>
+<ol>
+<li><strong>Can the physics deliver it?</strong> In <a href="index.html#practice">the ideal LED model</a>, require the steady period to stay within 1% of the original and each on interval to grow by at least 0.10 s.</li>
+<li><strong>Will it help the user?</strong>  Under the same task and conditions, do people notice the signal more consistently and want to keep using it? Observe actual use. A longer pulse alone tells us little about preference.</li>
+</ol>
+<p>These criteria belong to a hypothetical exercise. Use the model and calculations only. Keep the original project components, wiring and acceptance criteria unchanged.</p>
+<h2>Compare different principles</h2>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>First assumption to test</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Increase only the capacitance</td>
+<td>The LED can stay on longer without changing the period.</td>
+<td>Use 20 µF as a counterexample.</td>
+</tr>
+<tr>
+<td>Redistribute charge and discharge times</td>
+<td>Allocate more of the same period to the on interval.</td>
+<td>Compare two sets of timing resistors in the equations.</td>
+</tr>
+<tr>
+<td>Use software timing</td>
+<td>The two intervals can be set independently, and programming effort and clock error are acceptable.</td>
+<td>List two switching times on paper before changing hardware.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If all you need is an indicator, compare commercial modules for range, lead time and cost. If you commission the design, specify a measurable period and on time. Choose according to your learning goals and constraints.</p>
+<h2>Run the smallest test that separates the ideas</h2>
+<p>From <a href="#工程数学">Engineering mathematics</a>, the period scales with  <code>(RA + 2 RB) × C1</code>  and on time scales with  <code>(RA + RB) × C1</code>. Hold C1 fixed, reduce RB by 18 kΩ and increase RA by 36 kΩ. The period’s resistance term stays constant and the on-time resistance term grows by 18 kΩ. This paired change tests a specific constraint. It cannot isolate the effect of either resistor alone.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th style="text-align: right;">RA</th>
+<th style="text-align: right;">RB</th>
+<th style="text-align: right;">C1</th>
+<th style="text-align: right;">Predicted on / s</th>
+<th style="text-align: right;">Predicted off / s</th>
+<th style="text-align: right;">Predicted period / s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Original</td>
+<td style="text-align: right;">10 kΩ</td>
+<td style="text-align: right;">68 kΩ</td>
+<td style="text-align: right;">10 µF</td>
+<td style="text-align: right;">0.541</td>
+<td style="text-align: right;">0.471</td>
+<td style="text-align: right;">1.012</td>
+</tr>
+<tr>
+<td>B · Capacitor only</td>
+<td style="text-align: right;">10 kΩ</td>
+<td style="text-align: right;">68 kΩ</td>
+<td style="text-align: right;">20 µF</td>
+<td style="text-align: right;">1.081</td>
+<td style="text-align: right;">0.943</td>
+<td style="text-align: right;">2.024</td>
+</tr>
+<tr>
+<td>C · Redistributed</td>
+<td style="text-align: right;">46 kΩ</td>
+<td style="text-align: right;">50 kΩ</td>
+<td style="text-align: right;">10 µF</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.347</td>
+<td style="text-align: right;">1.012</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check the steady-state readings for A on the homepage, skipping startup. Compare B by changing the capacitor. The resistors are fixed on the page, so calculate C on paper and use the same precision for all predictions. <strong>Before starting, write down a result that would disprove your design</strong>. If C changes the period by more than 1% relative to A, or adds less than 0.10 s of on time, recheck the equations, units and model settings.</p>
+<details>
+<summary>Check your answer · Which design is worth pursuing?</summary>
+<p>B doubles the period. In the nominal model C increases on time by about  <code>ln(2) × 18 kΩ × 10 µF = 0.1248 s</code> and keeps the period constant. This warrants further testing. Equal nominal values may differ on real hardware. With separate ±1% resistors for A and C and the same physical capacitor, the worst-case ratio of resistance terms can reach  <code>1.01/0.99 ≈ 1.0202</code>, about 2.02% higher. Check component and measurement errors again for real acceptance.</p>
+</details>
+<h2>Make the next test more useful</h2>
+<p>The derivation and the webpage share an equation. Agreement checks the implementation. To find out whether people notice the signal more easily, define the task, environment, missed signals, comparison order and stop conditions. Use the <a href="#工业设计与人机工程">ergonomics exercise</a> to plan voluntary observations. Keep unfavorable results. Label predictions separately from observations.</p>
+<p>Use the UK Design Council’s <a href="https://www.designcouncil.org.uk/resources/the-double-diamond/">Double Diamond</a> to explore the problem before comparing designs. Consult the  <a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm">NIST introduction to experimental design</a> to distinguish controlled variables from outcomes. Use <a href="#测量与实验设计">Measurement &amp; experiment design</a> to plan a comparison. Record your own decision, advice from AI or other people, a counterexample and the evidence you still need.</p>
+</article>
+<article id="record" tabindex="-1">
+<div class="meta"><span>Record your decision</span><a href="index.html#knowledge">Back to field notes ↗</a></div>
+<h1>One practice record</h1>
+<p><a href="#start">Back to the learning path</a></p>
+<p>Use this blank template to record one decision. Write the prediction and what would change your mind before the test. Complete the other fields afterward. Store independent exercises under the relevant subject or discipline. Keep original project evidence with the project.</p>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><pre><code class="language-text">Date and question
+Who will benefit, in what setting and how?
+What stays fixed? What will I compare?
+Sources — assumptions, model, references, measurements or user observations
+Prediction and acceptable range with units
+Result that would change my decision
+Raw records and version links
+Observations and differences (mark anything untested)
+Conclusions and limitations
+My decision and the contributions of AI, tools and collaborators
+Next test in a different setting
+</code></pre></div>
+<h2>Add a row for numerical work</h2>
+<div class="scroll" tabindex="0" aria-label="Scroll sideways for more"><table>
+<thead>
+<tr>
+<th>Conditions and units</th>
+<th>Expected</th>
+<th>Observed</th>
+<th>Difference</th>
+<th>Limit for comparison</th>
+<th>Evidence still needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>To fill in</td>
+<td>To fill in</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Example · Separating kinds of evidence</h2>
+<p>Suppose you compare two sampling intervals in the <a href="feedback-control.html">feedback lab</a>. Keep gain at 3 and load at 50 µA. Change only the interval from 50 to 100 ms. If both closed-loop curves settle, revisit your original prediction. Save both CSV files and label them as model exports. A script can reproduce the samples, but actual hardware delay and fluctuations remain unknown.</p>
+<p>To turn this exercise into a project, write down the intended use first. Assess individual topics and whole disciplines separately against the evidence.</p>
+</article>
+    <div class="turn" hidden><a id="prev" href="#start"></a><a id="next" href="#start"></a></div>
+  </main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const chapters = Array.from(document.querySelectorAll('article'));
+const topics = Array.from(document.querySelectorAll('nav a'));
+const aside = document.querySelector('aside');
+function filter() {
+  const term = $('find').value.trim().toLowerCase();
+  let count = 0;
+  for (const topic of topics) {
+    const question = topic.dataset.question;
+    topic.hidden = Boolean(question && !(question + topic.textContent).toLowerCase().includes(term));
+    if (question && !topic.hidden) count++;
+  }
+  $('empty').hidden = count > 0;
+}
+function showMenu(show) {
+  aside.classList.toggle('expanded', show);
+  $('menu').setAttribute('aria-expanded', String(show));
+  $('menu').textContent = show ? "Close topics" : "Topics";
+  if (show) $('find').focus();
+}
+function step(id, position, previous) {
+  const topic = topics[position], link = $(id);
+  link.hidden = !topic;
+  if (topic) {
+    link.href = topic.getAttribute('href');
+    const name = topic.textContent.replace(/^[0-9]+/,'');
+    link.textContent = previous ? '← ' + name : name + ' →';
+  }
+}
+function display(moveFocus) {
+  let key = 'start';
+  try { key = decodeURIComponent(location.hash.slice(1)) } catch {}
+  const index = Math.max(0, chapters.findIndex(ch => ch.id === key));
+  for (const [i,chapter] of chapters.entries()) {
+    chapter.hidden = i !== index;
+    if (i === index) topics[i].setAttribute('aria-current','page');
+    else topics[i].removeAttribute('aria-current');
+  }
+  const chosen = chapters[index];
+  document.title = (index > 0 && index < topics.length-1 ? topics[index].textContent.replace(/^[0-9]+/, '') + ' · ' : '') +
+    chosen.querySelector('h1').textContent + " · Hexagon Engineer";
+  $('current').textContent = topics[index].textContent.replace(/^[0-9]+/,'');
+  showMenu(false);
+  $('find').value = '';
+  filter();
+  step('prev',index-1,true);
+  step('next',index+1,false);
+  if (moveFocus) chosen.focus({preventScroll:true});
+  if (matchMedia('(min-width:891px)').matches) {
+    const item = topics[index];
+    if (item.offsetTop < aside.scrollTop || item.offsetTop+item.offsetHeight > aside.scrollTop+aside.clientHeight)
+      aside.scrollTop = item.offsetTop - aside.clientHeight / 2;
+  }
+  window.scrollTo(0,0);
+}
+$('find').addEventListener('input',filter);
+$('find').addEventListener('keydown',event=>{
+  if (event.key === 'Enter') topics.find(t => t.dataset.question && !t.hidden)?.click();
+});
+$('menu').addEventListener('click',()=>showMenu(!aside.classList.contains('expanded')));
+document.addEventListener('keydown',event=>{
+  if (event.key === 'Escape' && aside.classList.contains('expanded')) {
+    showMenu(false);
+    $('menu').focus();
+  }
+});
+document.addEventListener('click',event=>{
+  const a = event.target.closest('a[href^="#"]');
+  if (a && a.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    event.preventDefault();
+    display(true);
+  }
+});
+window.addEventListener('hashchange',()=>display(true));
+document.body.classList.add('enhanced');
+$('find').hidden = document.querySelector('.turn').hidden = false;
+display(false);
+</script>
+</body>
+</html>

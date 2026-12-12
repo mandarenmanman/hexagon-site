@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How voltage becomes a bit · Inverter gain</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--text:#1b2c39;--muted:#596a78;--line:#d5dfe7;--soft:#edf2f6;--bit:#b16712;--out:#287eac;--active:#168573}@media(prefers-color-scheme:dark){:root{--bg:#121d26;--card:#1a2a36;--text:#eef4f8;--muted:#b3c2cc;--line:#3c5160;--soft:#253845;--bit:#ffc071;--out:#77cbf4;--active:#74d6be}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:28px 22px 45px}h1{font-size:clamp(25px,3.8vw,36px);line-height:1.3;margin:10px 0}h2{font-size:19px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px;font-weight:500;color:var(--muted)}p{margin:8px 0}a{color:var(--out)}.muted{color:var(--muted)}.small{font-size:13px}.panel{padding:20px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--text);color:var(--card)}button:focus-visible,input:focus-visible{outline:3px solid var(--out);outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}label{display:block;font-size:13px;color:var(--muted)}input[type=range]{width:100%;min-height:32px;accent-color:var(--out)}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.read{padding:12px;background:var(--soft);border-radius:10px}.read span{display:block;font-size:12px;color:var(--muted)}.read strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;font-weight:600}
+.state{background:var(--soft);border-left:4px solid var(--bit);padding:11px 14px;margin:14px 0;font-size:14px}
+canvas{width:100%;display:block;border-radius:10px}
+#aZone[data-zone=steep]{color:var(--bit)}#aZone[data-zone=flat]{color:var(--active)}
+#bInside[data-settled=true]{color:var(--active)}#bInside[data-settled=false]{color:var(--bit)}
+.payoff{border-left:4px solid var(--active)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:13px}
+details.panel summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){.reads{grid-template-columns:1fr 1fr}}
+</style><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh" href="../voltage-to-bit.html">
+<link rel="alternate" hreflang="en" href="voltage-to-bit.html">
+<link rel="stylesheet" href="../pages.css">
+<script>
+(() => {
+  const key = 'hexagon-site:language';
+  const here = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  const other = here === 'en' ? 'zh' : 'en';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const choice = requested === 'en' || requested === 'zh' ? requested : '';
+  const alternate = document.querySelector('link[hreflang="' + other + '"]').href;
+  function target() {
+    const next = new URL(alternate);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    return next;
+  }
+  try {
+    if (choice) localStorage.setItem(key, choice);
+    const remembered = localStorage.getItem(key);
+    const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (choice === other || (!choice && !back && here === 'zh' && remembered === 'en')) {
+      location.replace(target().href);
+      return;
+    }
+  } catch (_) {
+    if (choice === other) location.replace(target().href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.site-language');
+    function sync() {
+      const next = target();
+      if (other === 'zh') next.searchParams.set('lang', 'zh');
+      toggle.href = next.href;
+    }
+    sync();
+    addEventListener('hashchange', sync);
+    toggle.addEventListener('click', () => {
+      sync();
+      if (!location.hash && scrollY > 120) {
+        const current = document.querySelector('#chapters a[aria-current], .reader-sidebar a[aria-current]');
+        if (current) toggle.hash = current.hash;
+      }
+      try { localStorage.setItem(key, other); } catch (_) {}
+    });
+  });
+})();
+</script>
+</head><body data-site="voltage-to-bit"><main><div class="site-tools"><a class="site-home" href="index.html"><img class="seal" width="31" height="31" alt="" src="../favicon.svg">Hexagon Engineer</a><a class="site-language" href="../voltage-to-bit.html" hreflang="zh" lang="zh" aria-label="切换到简体中文" title="切换到简体中文"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a></div>
+
+<p class="small muted">Electronics lab / From voltage to bits</p>
+<h1>How voltage becomes a bit through inverter gain</h1>
+<p class="muted">Digital 0s and 1s emerge from <b>circuits with gain</b>. How can a continuous curve turn an ambiguous voltage into two distinct states?</p>
+
+<section class="panel">
+<h2>1 · The inverter transfer curve</h2>
+<p>A high input gives a low output. The real relationship follows a continuous curve. Drag the input voltage slider and pay close attention to the middle of the curve.</p>
+
+<div class="controls">
+  <div>
+    <label for="aRange">Input voltage<output id="aVin">2.20 V</output></label>
+    <input id="aRange" type="range" min="0" max="5" step="0.01" value="2.2">
+  </div>
+</div>
+
+<div class="reads">
+  <div class="read"><span>Input voltage</span><strong id="aVin2">2.20 V</strong></div>
+  <div class="read"><span>Output voltage</span><strong id="aVout">—</strong></div>
+  <div class="read"><span>Local gain</span><strong id="aGain">—</strong></div>
+  <div class="read"><span>Output bit</span><strong id="aBit">—</strong></div>
+</div>
+
+<canvas id="curve" role="img" aria-label="As input rises from 0 to 5 V, inverter output falls from about 5 to 0 V. Gain magnitude exceeds 1 in the steep middle section."></canvas>
+<p class="state" id="aZone" role="status" aria-live="polite">—</p>
+<p class="small">Transition region ≈ <b id="regionLabel">—</b>, peak gain magnitude ≈ <b id="peakGainLabel">—</b>. Curve settings <span id="vsLabel">—</span>.</p>
+<p class="small muted">The output bit depends on the <b>output voltage</b>. Above the upper limit, the bit is 1. Below the lower limit, it is 0. Inside the transition region it is uncertain. Both plots follow this rule. A low input produces a high output.</p>
+<p><b>Try it. </b> Move the slider from 2.45 V to 2.55 V. Raising the input by just 0.10 V drops the model output from about 2.99 V to 2.01 V. Notice the size and direction of the change.</p>
+</section>
+
+<section class="panel">
+<h2>2 · How successive stages sharpen a signal</h2>
+<p>Real inputs vary with noise, component tolerances and temperature. Follow a fluctuating input through several inverters. At each stage, check how much time the output spends in the transition region. Less time there means a sharper signal in this model.</p>
+
+<div class="controls">
+  <div>
+    <label for="bCenterRange">Input center voltage<output id="bCenter">2.50 V</output></label>
+    <input id="bCenterRange" type="range" min="1.5" max="3.5" step="0.01" value="2.5">
+  </div>
+  <div>
+    <label for="bAmpRange">Fluctuation amplitude (nominal peak, about half the peak-to-peak value)<output id="bAmp">0.30 V</output></label>
+    <input id="bAmpRange" type="range" min="0" max="0.80" step="0.01" value="0.30">
+  </div>
+</div>
+
+<div class="row">
+  <span class="small muted">Inspect stage</span>
+  <button id="stage0" aria-pressed="false">Input</button>
+  <button id="stage1" aria-pressed="false">Stage 1</button>
+  <button id="stage2" aria-pressed="true">Stage 2</button>
+  <button id="stage3" aria-pressed="false">Stage 3</button>
+</div>
+
+<canvas id="cascade" role="img" aria-label="Four stacked waveforms. The input fluctuates. Stage 1 swings farther. Stages 2 and 3 approach square waves between 0 and 5 V."></canvas>
+
+<div class="reads">
+  <div class="read"><span>Selected stage</span><strong id="bStages">2</strong></div>
+  <div class="read"><span>Peak-to-peak span</span><strong id="bSpan">—</strong></div>
+  <div class="read"><span>Time in transition</span><strong id="bInside">—</strong></div>
+  <div class="read"><span>Signal quality</span><strong id="bSettled">—</strong></div>
+</div>
+<p class="state" id="bVerdict" role="status" aria-live="polite">—</p>
+<p><b>Why track time in the transition region?</b> A switching signal can span 0–5 V whether the transition is sharp or slow. Time in the transition region helps distinguish them.</p>
+<p><b>Trial 1.</b> Keep the amplitude at 0.30 V. Select stages 1, 2 and 3 in turn. Time in the transition region falls from 17.6% to 1.2% to 0.1%. Each stage cuts it by roughly a factor of ten. This is signal regeneration.</p>
+<p><b>Trial 2.</b> At 0.05 V amplitude, stage 1 spends 94.8% of the time in transition. Stage 2 drops to 7.5% and stage 3 to 0.8%. Each stage amplifies the small differences left by the previous one.</p>
+<p><b>Trial 3.</b> Keep the amplitude at 0.30 V. Set the center to 1.50 V or 3.50 V. The input stays outside the transition region, so the time spent inside is 0%.</p>
+</section>
+
+<section class="panel payoff">
+<h2>Why the uncertain region matters</h2>
+<p>The earlier example used an uncertain input range between 1.5 and 3.0 V. <b>Noise can decide the result.</b></p>
+<p>Look at the second plot. An input near the switching point with very little fluctuation can stay in the transition region for a long time. You can still get an ordinary-looking 0 or 1. A small disturbance at the instant of sampling can decide which value you see, with no warning in the software.</p>
+<p>Keeping the voltage well away from the transition region reduces the effect of noise. This explains <b>what pull-up and pull-down resistors do</b>. A resistor defines the input voltage when the switch opens. Check the pin’s voltage rating separately. Applying 5 V to a 3.3 V input without 5 V tolerance can damage the device. Check the allowed input range and logic thresholds for the specific pin in its data sheet first.</p>
+<p>Return to <a href="circuit-to-code.html">From circuits to code</a> to see how a register stores a bit and how that bit controls a pin voltage.</p>
+</section>
+
+<details class="panel">
+<summary>Model, equations and limits</summary>
+<p><b>This offline model displays curves and waveforms. It has no circuit schematic.</b></p>
+<p><b>Transfer curve.</b> The model uses <code>Vout = (VCC/2) · (1 − tanh((Vin − VCC/2) / VS))</code>, with VCC = 5.0 V and VS = 0.25 V. <b>The curve illustrates the principle.</b> In a real CMOS inverter, the relative sizes of NMOS and PMOS devices affect the curve. The switching point can move away from VCC/2 and the plateaus can slope. Supply, temperature and production lot also matter. For design, use the V<sub>IL</sub>/V<sub>IH</sub>/V<sub>OL</sub>/V<sub>OH</sub>  specifications in the actual data sheet.</p>
+<p><b>Gain</b> is the local slope. A negative sign indicates inversion. At the switching point the gain is −(VCC/2)/VS. We define the transition region as the input range where the magnitude of gain exceeds 1, or <code>|Vin − VCC/2| &lt; VS · arcosh(√((VCC/2)/VS))</code>. With these parameters the range is about 2.05–2.95 V. It describes amplification of small changes. A data sheet defines noise margins separately.</p>
+<p><b>Cascading.</b> The same ideal curve applies at every stage. We omit propagation delay, loading, input capacitance, crosstalk, rise and fall times and current limits. Real stages face speed and fan-out limits. The fluctuations follow 0.6·sin(2π·3t) + 0.4·sin(2π·4.7t). This gives a <b>repeatable test signal</b> with a peak of about 0.94 over the displayed interval. The actual peak-to-peak amplitude is slightly less than twice the nominal setting. Real noise varies randomly and may have larger excursions.</p>
+<p><b>Time in transition</b> is the fraction of samples inside the region with |gain| &gt; 1. A result below 5% counts as sharp in this exercise. This is a <b>teaching rule of thumb</b>. For real noise margins, check V<sub>IL</sub>/V<sub>IH</sub>/V<sub>OL</sub>/V<sub>OH</sub>  and calculate the margins. This cascade maps one point at a time. The percentage tells you how long the signal stays in the gain region. It cannot tell you edge speed or propagation delay.</p>
+<p><b>Topics for later</b> include positive feedback, hysteresis and the two thresholds of a Schmitt trigger, bit storage with cross-coupled inverters, clocks and timing.</p>
+<p>No SPICE simulation, ERC, DRC or bench measurements have been performed.</p>
+<p>References · <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf">ATmega328P data sheet</a> (input and output levels under electrical characteristics).</p>
+</details>
+
+<footer class="small muted">2026-09-19 · v1.0 · Works offline · <a href="index.html#catalog">Lab index</a> · <a href="circuit-to-code.html">Back to circuits and code</a></footer><noscript>Enable JavaScript to run the animation.</noscript>
+</main><script src="voltage-to-bit.js"></script></body></html>
