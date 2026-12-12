@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从电路到软件 · 全链路学习地图</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, "Microsoft YaHei", sans-serif; background: light-dark(#f7f8fa,#121820); color: light-dark(#17212b,#e9eef4); }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1100px; margin: auto; padding: 26px 20px 48px; }
+    h1 { font-size: clamp(1.5rem,3vw,2.25rem); margin: 0 0 6px; }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    p { line-height: 1.6; }
+    .intro { color: light-dark(#435363,#b6c2cf); margin: 0 0 22px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    button { font: inherit; cursor: pointer; border: 1px solid light-dark(#bdc9d4,#455360); background: light-dark(#fff,#1c2732); color: inherit; border-radius: 10px; padding: 9px 14px; }
+    button:hover, button:focus-visible { border-color: light-dark(#1769aa,#78b8ed); outline: 2px solid transparent; }
+    button[aria-pressed="true"] { background: light-dark(#175b91,#7dc0ee); border-color: transparent; color: light-dark(#fff,#10202b); }
+    .flow { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; margin: 0 0 20px; list-style: none; padding: 0; }
+    .flow li { min-width: 0; position: relative; }
+    .flow li:not(:last-child)::after { content: "→"; position: absolute; right: -12px; top: 39%; z-index: 2; color: light-dark(#617384,#aab9c8); font-weight: 700; }
+    .flow button { width: 100%; min-height: 103px; text-align: left; padding: 12px; }
+    .flow button[aria-current="step"] { border: 2px solid light-dark(#1769aa,#7dc0ee); box-shadow: 0 0 0 3px light-dark(#deecf7,#24445a); }
+    .num { display: block; color: light-dark(#556575,#adbdcb); font-size: .8rem; margin-bottom: 5px; }
+    .name { display: block; font-weight: 700; margin-bottom: 5px; }
+    .small { display: block; font-size: .82rem; color: light-dark(#435363,#b8c5d1); line-height: 1.35; }
+    .flow button[aria-pressed="true"] .num, .flow button[aria-pressed="true"] .small { color: inherit; }
+    .detail { border: 1px solid light-dark(#ced7df,#3c4b58); background: light-dark(#fff,#1b2530); border-radius: 14px; padding: 20px; min-height: 214px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .detail-grid div { border-left: 3px solid light-dark(#77aede,#658fac); padding-left: 12px; }
+    .label { color: light-dark(#435363,#b8c5d1); font-size: .82rem; margin-bottom: 5px; }
+    .detail p { margin: 0; }
+    .status { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid light-dark(#dde4ea,#3c4b58); }
+    .foot { color: light-dark(#435363,#b8c5d1); font-size: .9rem; margin-top: 18px; }
+    @media (max-width: 760px) { .flow { grid-template-columns: repeat(2,minmax(0,1fr)); } .flow li::after { display: none; } .detail-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>从电路到软件 · 全链路学习地图</h1>
+  <p class="intro">选一条方向，再点任意节点，查看信号经过什么、下一层收到什么，以及怎样亲自验证。这里展示的是学习路径，不是已完成的电路仿真。</p>
+  <div class="controls" role="group" aria-label="观察方向">
+    <button id="buttonPath" type="button" aria-pressed="true">按钮 → 电脑</button>
+    <button id="ledPath" type="button" aria-pressed="false">电脑 → LED</button>
+  </div>
+  <ol class="flow" id="flow" aria-label="六段路径"></ol>
+  <section class="detail" aria-live="polite" aria-atomic="true">
+    <h2 id="detailTitle"></h2>
+    <div class="detail-grid">
+      <div><div class="label">输入</div><p id="detailInput"></p></div>
+      <div><div class="label">这一层做什么</div><p id="detailAction"></p></div>
+      <div><div class="label">输出与验证</div><p id="detailVerify"></p></div>
+    </div>
+    <p class="status" id="detailStatus"></p>
+  </section>
+  <p class="foot">前置知识：MOSFET 栅极电场与开关 → CMOS 逻辑门 → 反馈存储 → 加法器与控制器 → 机器指令与程序。MCU 是把处理器、存储器和外设集成在芯片中；可以先用现成开发板实验，无需先亲手造出完整 CPU。</p>
+</main>
+<script>
+(() => {
+  const paths = {
+    button: [
+      { name: '按钮电路', short: '电压与上拉', input: '手指按下或释放按钮。', action: '按钮和上拉或下拉电阻确定引脚电压；接点可能抖动。', verify: '万用表量按下与释放的电压，并确认不会让输入悬空。' },
+      { name: 'GPIO 输入', short: '电压 → 0/1', input: '芯片引脚上的电压。', action: '输入缓冲器按该芯片的电平门限形成数字 0 或 1。', verify: '读取 GPIO 输入值，与实测引脚电压对应；门限以具体芯片资料为准。' },
+      { name: '固件逻辑', short: '消抖与事件', input: '连续采到的 GPIO 值。', action: '程序按约定的稳定时间消抖，识别一次按键事件。', verify: '单次按下只生成一次事件；反复按、长按和复位后再试。' },
+      { name: '通信外设', short: '事件 → 字节', input: '固件准备的按键事件。', action: 'UART 外设把字节变成线上时序，再经实际板上的接口送出。', verify: '核对电平、共地、波特率和帧格式；记录发送字节。' },
+      { name: '电脑接口', short: '线缆 → 数据流', input: '设备发送的电信号。', action: '接口电路把信号交给电脑；USB 串口桥不是 MCU 原生 UART。', verify: '确认正确端口能收到与设备日志一致的字节。' },
+      { name: '电脑软件', short: '字节 → 显示', input: '收到的协议字节。', action: '程序解析消息，显示“按钮已按下”，并处理断线或无效消息。', verify: '界面或日志与实际按钮动作一一对应。' }
+    ],
+    led: [
+      { name: '电脑软件', short: '操作 → 命令', input: '用户选择开灯或关灯。', action: '电脑程序按约定格式生成命令字节。', verify: '日志显示发出的字节与预期命令一致。' },
+      { name: '电脑接口', short: '数据流 → 线缆', input: '待发送的命令字节。', action: '电脑接口和板载转换电路将字节送到设备接收端。', verify: '确认端口、线缆、电平与共地满足实际板卡要求。' },
+      { name: '通信外设', short: '字节接收', input: '接收引脚上的串行时序。', action: 'UART 外设按设定的波特率和帧格式还原字节。', verify: '对照电脑发送和设备收到的数据；测试错帧或超时。' },
+      { name: '固件逻辑', short: '解析与写寄存器', input: '完整的开灯或关灯命令。', action: '程序校验命令，并更新 GPIO 外设的输出状态。', verify: '记录命令处理结果；非法命令不应意外点灯。' },
+      { name: 'GPIO 输出', short: '0/1 → 电压', input: 'GPIO 输出寄存器中的状态。', action: '芯片输出驱动使引脚达到相应电平。', verify: '测量 LED 控制引脚电压；检查复位期间默认状态。' },
+      { name: 'LED 电路', short: '电流 → 发光', input: '引脚电压与供电形成的回路。', action: '电流经限流电阻和 LED 流动，LED 发光或熄灭。', verify: '确认亮灭与命令一致，计算并核对 LED 电流和引脚驱动能力。' }
+    ]
+  };
+  let mode = 'button';
+  let selected = 0;
+  const flow = document.getElementById('flow');
+  const modeButtons = { button: document.getElementById('buttonPath'), led: document.getElementById('ledPath') };
+  function render() {
+    modeButtons.button.setAttribute('aria-pressed', String(mode === 'button'));
+    modeButtons.led.setAttribute('aria-pressed', String(mode === 'led'));
+    flow.replaceChildren();
+    paths[mode].forEach((step, index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-current', index === selected ? 'step' : 'false');
+      button.setAttribute('aria-pressed', String(index === selected));
+      button.innerHTML = '<span class="num">第 ' + (index + 1) + ' 段</span><span class="name"></span><span class="small"></span>';
+      button.querySelector('.name').textContent = step.name;
+      button.querySelector('.small').textContent = step.short;
+      button.addEventListener('click', () => { selected = index; render(); });
+      item.append(button);
+      flow.append(item);
+    });
+    const step = paths[mode][selected];
+    document.getElementById('detailTitle').textContent = '第 ' + (selected + 1) + ' 段 · ' + step.name;
+    document.getElementById('detailInput').textContent = step.input;
+    document.getElementById('detailAction').textContent = step.action;
+    document.getElementById('detailVerify').textContent = step.verify;
+    document.getElementById('detailStatus').textContent = '状态：学习路线与预期验证动作；尚未接入实际开发板测量。';
+  }
+  modeButtons.button.addEventListener('click', () => { mode = 'button'; selected = 0; render(); });
+  modeButtons.led.addEventListener('click', () => { mode = 'led'; selected = 0; render(); });
+  render();
+})();
+</script>
+<p style="text-align:center"><a style="color:inherit" href="index.html#logic">返回研习手记 ↗</a></p></body>
+</html>

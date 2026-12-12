@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>负载改变后，电压会回来吗？ · 反馈实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f32;--muted:#4d6669;--rule:#d4e0dd;--green:#007765;--light:#e1f4ed;--warm:#ad551b;--warn:#9e3628;--paper:#f4f6f2}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1176px,94%);margin:0 auto;padding:26px 0 40px}
+h1,h2,p,figure,fieldset{margin:0}
+button,input,select{font:inherit;accent-color:var(--green)}
+button,select{background:white;border:1px solid #bbcfc9;border-radius:9px;min-height:40px;padding:6px 13px;font-weight:600;color:var(--ink);cursor:pointer}
+button:hover,select:hover{border-color:var(--green);background:#eff9f6}
+button[aria-pressed=true]{color:white;background:#144f49;border-color:#144f49}
+:focus-visible{outline:3px solid #416adc;outline-offset:3px}
+a{color:#006455;text-underline-offset:4px}
+.mast,.row,.legend,.presets,.brand,.bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mast,.row,.bottom{justify-content:space-between}
+.mast{font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.brand{font-weight:750;letter-spacing:.04em}
+.brand svg{background:#134e47;border-radius:8px;padding:4px}
+.kicker,.note,.mast,.intro,details p,figcaption{color:var(--muted)}
+h1{font-size:clamp(26px,3.42vw,41px);letter-spacing:-.03em;line-height:1.28;margin:23px 0 7px}
+h2{font-size:18px;line-height:1.4}
+.intro{font-size:16px}
+.presets{margin:20px 0 16px;font-size:14px;gap:8px}
+.presets .kicker{margin-right:4px;font-weight:600}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:stretch}
+.panel{background:white;border:1px solid var(--rule);border-radius:16px;padding:21px;min-width:0}
+.legend{font-size:13px;gap:14px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:20px;border-top:3px solid var(--green)}
+.legend span:nth-child(2) i{border-top:2px dashed var(--warm)}
+.legend span:nth-child(3) i{border-top:2px dotted #536673}
+canvas{display:block;width:100%;height:clamp(262px,33vh,365px);cursor:crosshair;margin:10px 0 0;touch-action:pan-y}
+input[type=range]{width:100%;min-height:28px;cursor:pointer;margin:4px 0;display:block}
+figcaption,.note{font-size:13px}
+.cursor{font-size:14px;margin-top:10px}
+.cursor .row{gap:2px}
+output{font-weight:700;color:#005e52}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;padding-top:13px;border-top:1px solid var(--rule)}
+.readings small,.readings b{display:block}
+.readings small{font-size:13px;color:var(--muted)}
+.readings b{font-weight:650;font-size:clamp(19px,2vw,25px);line-height:1.45;white-space:nowrap}
+.feedback{color:var(--green)}.open{color:var(--warm)}
+.panel aside{padding:9px 12px;background:#f4f7f4;border-radius:8px;font-size:13px;margin-top:12px}
+.tune{display:flex;flex-direction:column;gap:16px}
+.tune label{font-weight:600;font-size:15px}
+.tune .row{gap:4px}
+.reset{font-size:14px;min-height:34px;padding:3px 10px}
+select{width:100%;margin:6px 0;font-size:15px}
+.insight{padding:14px 16px;border-radius:10px;background:var(--light);margin-top:auto;color:#12534b}
+.insight b{display:block;font-size:17px}
+.insight p{font-size:14px;margin-top:4px}
+.insight.warn{color:var(--warn);background:#fff1e9}
+details{border-block:1px solid var(--rule);margin:20px 0 14px;padding:13px 0;font-size:15px}
+details p{margin:10px 0 0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650}
+.bottom{font-size:14px}
+#save{font-size:14px}
+@media(max-width:890px){
+  .board{grid-template-columns:1fr}
+  .tune{display:grid;grid-template-columns:1fr 1fr}
+  .tune>div:first-child{grid-column:1/-1}
+  .insight{margin:0}
+  canvas{height:288px}
+}
+@media(max-width:600px){
+  main{width:calc(100% - 28px);padding-top:14px}
+  h1{margin-top:16px}.intro{font-size:14px}
+  .mast{padding-bottom:12px}.presets{margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .presets .kicker{display:none}.presets button{font-size:13px;padding:5px 2px}
+  .panel{border-radius:12px;padding:14px}
+  .legend{font-size:12px;gap:11px}
+  canvas{height:238px}
+  .readings{gap:4px}
+  .readings b{font-size:clamp(15px,4.6vw,19px)}
+  .readings small{font-size:12px}
+  .tune{display:flex;gap:14px}.note{font-size:12px}
+  .row{gap:6px}h2{font-size:17px}
+  .cursor .note{display:none}
+  .brand{gap:6px}.brand svg{width:27px;height:27px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13H6L9 4L14 20L17 10L19 13H23" fill="none" stroke="#acfae0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>电子实验室 · 自动控制</div>
+  <a href="study.html#自动控制">阅读导学</a>
+</header>
+<h1>负载改变后，电压会回来吗？</h1>
+<p class="intro">两组电容都从 2.50 V 开始。到 0.40 s 时，负载开始取电。开环保持原来的驱动，闭环根据读数纠偏。</p>
+<div class="presets" role="group" aria-label="对照实验">
+  <span class="kicker">选择实验</span>
+  <button data-preset="0" aria-pressed="true">平稳纠偏</button>
+  <button data-preset="1" aria-pressed="false">逐渐收敛</button>
+  <button data-preset="2" aria-pressed="false">持续摆动</button>
+</div>
+<div class="board">
+  <section class="panel" aria-labelledby="plotTitle">
+    <div class="row">
+      <h2 id="plotTitle">电容电压随时间的变化</h2>
+      <div class="legend" aria-hidden="true"><span><i></i>闭环</span><span><i></i>开环</span><span><i></i>目标</span></div>
+    </div>
+    <figure>
+      <canvas id="plot" role="img" aria-label="电容电压变化曲线" aria-describedby="result">通过下方时间滑块读取两路电压。</canvas>
+      <figcaption>实线为闭环，长虚线为开环，点线为目标。纵轴随数据调整，比较时请看刻度。</figcaption>
+    </figure>
+    <div class="cursor">
+      <div class="row"><label for="time">读数时刻　<output id="moment" for="time"></output></label><span class="note">点选曲线，或用方向键逐格查看</span></div>
+      <input id="time" type="range" min="0" max="2000" step="2" value="1000" aria-label="读数时刻，毫秒">
+    </div>
+    <div class="readings">
+      <div><small>闭环电压</small><b class="feedback" id="closed"></b></div>
+      <div><small>开环电压</small><b class="open" id="open"></b></div>
+      <div><small>目标减闭环</small><b id="error"></b></div>
+    </div>
+    <aside id="drive"></aside>
+  </section>
+  <section class="panel tune" aria-labelledby="tuneTitle">
+    <div class="row"><h2 id="tuneTitle">改变纠偏方式</h2><button class="reset" id="reset">复位</button></div>
+    <div>
+      <div class="row"><label for="gain">比例增益 K</label><output id="gainVal" for="gain"></output></div>
+      <input id="gain" type="range" min="0" max="6" step="0.5" value="2">
+      <p class="note">偏差放大几倍用于纠偏。调到 0，两条线会重合。</p>
+    </div>
+    <div>
+      <label for="sample">隔多久读一次电压</label>
+      <select id="sample"><option value="20">20 ms　每秒 50 次</option><option value="50">50 ms　每秒 20 次</option><option value="100">100 ms　每秒 10 次</option></select>
+      <p class="note">两次读数之间，驱动电压保持不变。</p>
+    </div>
+    <div>
+      <div class="row"><label for="load">新增负载电流</label><output id="loadVal" for="load"></output></div>
+      <input id="load" type="range" min="0" max="100" step="10" value="50">
+      <p class="note">从电容节点持续流向地，0 µA 时没有扰动。</p>
+    </div>
+    <div class="insight" id="result" role="status"><b id="state"></b><p id="why"></p></div>
+  </section>
+</div>
+<details>
+  <summary>为什么反馈过强、采样太慢会来回摆动？</summary>
+  <p>只看上一次读数时，控制器可能在电压已经越过目标之后，仍然沿原来的方向用力。试把 K 固定在 3，负载设为 50 µA，先选 50 ms，再选 100 ms，比较相邻采样点。</p>
+  <p>模型中的可调电压源经 10 kΩ 电阻接到输出节点。节点上有 10 µF 电容和理想负载，二者另一端接地。时间常数 RC = 100 ms。开环驱动固定为 2.50 V，闭环驱动 u = 2.50 V + K × (2.50 V − 采样电压)，限制在 0～5 V。</p>
+  <p>设采样间隔为 h，a = exp(−h / RC)。每个间隔里电容电压从 y 出发，朝 u − I × R 靠近，下一次读数为 a × y + (1 − a) × (u − I × R)。未触及驱动上下限时，相对平衡点的偏差每步乘以 p = a − (1 − a) × K。</p>
+  <p id="factor"></p>
+  <p>曲线由本页的 JavaScript 计算，用 Canvas 绘制。这是教学模型。元件取标称值，读数理想，忽略噪声、转换耗时、温度和器件差异。超出驱动范围时按上下限截断。曲线仅反映这组假设，不能用于实物接线、驱动选型或直接给机器人调参。</p>
+</details>
+<footer class="bottom">
+  <span>理想 RC 模型 · 可离线使用 · <a href="study.html">学习路线</a></span>
+  <button id="save">导出本次采样 CSV</button>
+</footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const target = 2.5, tauMs = 100, startMs = 400, stopMs = 2000, stepMs = 2;
+const presets = [[2,20,50],[3,50,50],[3,100,50]];
+const V = v => (Math.abs(v) < 0.0005 ? 0 : v).toFixed(3) + ' V';
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+// Time in ms, current in µA, voltage in V. Hold u constant between samples.
+// The load step lies exactly on a sampling boundary for every allowed interval.
+function simulate(k, h, load) {
+  const rows = [];
+  let closed = target, open = target, u = target;
+  const decay = Math.exp(-stepMs / tauMs);
+  const a = Math.exp(-h / tauMs);
+  const p = a - (1 - a) * k;
+  let clipped = false;
+  for (let t = 0; t <= stopMs; t += stepMs) {
+    const current = t < startMs ? 0 : load;
+    if (t % h === 0) {
+      const request = target + k * (target - closed);
+      u = clamp(request, 0, 5);
+      if (u !== request) clipped = true;
+    }
+    rows.push({t, closed, open, current, u});
+    const drop = current * 0.01; // 10 kΩ × 1 µA = 0.01 V
+    closed += (1 - decay) * (u - drop - closed);
+    open += (1 - decay) * (target - drop - open);
+  }
+  return {k, h, load, p, rows, clipped};
+}
+
+const plot = el('plot'), ctx = plot.getContext('2d');
+let data, scale;
+function chart() {
+  const width = plot.clientWidth, height = plot.clientHeight;
+  if (width < 1 || height < 1) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(width * dpr), h = Math.round(height * dpr);
+  if (plot.width !== w || plot.height !== h) {
+    plot.width = w; plot.height = h;
+  }
+  ctx.setTransform(w / width, 0, 0, h / height, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const left = width < 380 ? 37 : 45, right = width - 18, top = 28, bottom = height - 32;
+  const {rows} = data;
+  const low = Math.min(...rows.map(r => Math.min(r.open, r.closed)));
+  const high = Math.max(...rows.map(r => Math.max(r.open, r.closed)));
+  const dy = [0.05,0.1,0.2,0.25,0.5,1,2].find(d => high-low <= 4.5*d);
+  const lo = Math.floor((low - dy * 0.55) / dy);
+  const hi = Math.ceil((high + dy * 0.55) / dy);
+  const x = t => left + (right-left) * t / stopMs;
+  const y = volts => bottom - (bottom-top) * (volts / dy-lo) / (hi-lo);
+  scale = {left,right};
+  ctx.fillStyle = '#f4f8f5';
+  ctx.fillRect(x(startMs),top,right-x(startMs),bottom-top);
+  ctx.font = '12px system-ui, "Microsoft YaHei", sans-serif';
+  function line(x1,y1,x2,y2,c,dash=[],thickness=1) {
+    ctx.strokeStyle = c; ctx.setLineDash(dash); ctx.lineWidth = thickness;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  }
+  function label(text,x,y,align='left',c='#4d6669') {
+    ctx.fillStyle=c; ctx.textAlign=align; ctx.fillText(text,x,y);
+  }
+  for (let i=lo; i<=hi; i++) {
+    line(left,y(i*dy),right,y(i*dy),'#dbe6e1');
+    label((i*dy).toFixed(2),left-7,y(i*dy)+4,'right');
+  }
+  for (let t=0; t<=stopMs; t+=width<490 ? 400 : 200) {
+    line(x(t),top,x(t),bottom,'#e3ece8');
+    label((t/1000).toFixed(1),x(t),bottom+19,'center');
+  }
+  label('V',left-8,16,'right');
+  label('时间 / s',right,16,'right');
+  line(x(startMs),top,x(startMs),bottom,'#748588',[4,4]);
+  label(data.load ? '接入负载' : '无扰动',x(startMs),16,'center');
+  line(left,y(target),right,y(target),'#536673',[2,4],1.7);
+  function curve(key,color,dash,thickness) {
+    ctx.setLineDash(dash); ctx.strokeStyle=color; ctx.lineWidth=thickness;
+    ctx.lineJoin='round'; ctx.beginPath();
+    for (const r of rows) ctx.lineTo(x(r.t),y(r[key]));
+    ctx.stroke();
+  }
+  curve('closed','#007765',[],2.8);
+  curve('open','#ad551b',[8,5],2);
+  const r = rows[Number(el('time').value)/stepMs];
+  line(x(r.t),top,x(r.t),bottom,'#344b51',[3,3]);
+  ctx.setLineDash([]);
+  for (const [value,c,radius] of [[r.open,'#ad551b',5],[r.closed,'#007765',4]]) {
+    ctx.fillStyle=c; ctx.strokeStyle='white'; ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(x(r.t),y(value),radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+  }
+}
+
+function readAtCursor() {
+  const r = data.rows[Number(el('time').value)/stepMs];
+  el('moment').textContent = (r.t / 1000).toFixed(3) + ' s';
+  el('time').setAttribute('aria-valuetext',el('moment').textContent);
+  el('closed').textContent = V(r.closed);
+  el('open').textContent = V(r.open);
+  el('error').textContent = V(target - r.closed);
+  el('drive').textContent = '负载 ' + r.current + ' µA　·　闭环驱动 ' + V(r.u) +
+    '　·　最近一次采样 ' + (r.t - r.t % data.h) + ' ms';
+  chart();
+}
+function update() {
+  const k = +el('gain').value, h = +el('sample').value, load = +el('load').value;
+  data = simulate(k,h,load);
+  el('gainVal').textContent = k.toFixed(1) + ' 倍';
+  el('loadVal').textContent = load + ' µA';
+  for (const b of document.querySelectorAll('[data-preset]')) {
+    const [a,bh,c] = presets[+b.dataset.preset];
+    b.setAttribute('aria-pressed',String(k===a && h===bh && load===c));
+  }
+  const unstable = Math.abs(data.p) >= 1;
+  let title, note;
+  if (!load) {
+    title = '两条曲线重合';
+    note = '初值恰好等于目标。' + (unstable ? '这个设置不稳定，试着加一点负载。' : '增加负载电流，观察纠偏过程。');
+  } else if (!k) {
+    title = '两组都没有纠偏';
+    note = '驱动电压始终相同，负载使两路都趋向 ' + V(target-load*0.01) + '。';
+  } else if (unstable) {
+    title = '纠偏过度，电压来回摆动';
+    note = '在相邻读数之间，驱动保持得太久。减小增益或缩短采样间隔再试。' +
+      (data.clipped ? '驱动已碰到 0～5 V 的限制。' : '图中只有 2 s，振幅仍可能继续增大。');
+  } else {
+    title = data.p < 0 ? '来回摆动后收敛' : '平稳靠近新的电压';
+    note = '开环趋向 ' + V(target-load*0.01) + '，闭环趋向 ' + V(target-load*0.01/(1+k)) +
+      '。闭环仍差 ' + V(load*0.01/(1+k)) + '。';
+  }
+  el('result').classList.toggle('warn',unstable);
+  el('state').textContent = title;
+  el('why').textContent = note;
+  el('factor').textContent = '当前 p = ' + data.p.toFixed(3) + '。' +
+    (unstable ? '|p| ≥ 1，小偏差不会逐步消失。截断会改变后续的运动。' :
+    '|p| < 1，偏差会逐步缩小。' + (data.p<0 ? '负号意味着每一步都换到平衡点的另一侧。' : '正号意味着连续两步在平衡点同一侧。'));
+  readAtCursor();
+}
+
+function applyPreset(i) {
+  const [k,h,current] = presets[i];
+  el('gain').value=k; el('sample').value=h;
+  el('load').value=current; el('time').value=1000;
+  update();
+}
+for (const b of document.querySelectorAll('[data-preset]')) {
+  b.addEventListener('click',()=>applyPreset(+b.dataset.preset));
+}
+el('reset').addEventListener('click',()=>applyPreset(0));
+for (const id of ['gain','load','sample']) el(id).addEventListener('input',update);
+el('time').addEventListener('input',readAtCursor);
+function point(e) {
+  if (!scale) return;
+  const t = (e.clientX - plot.getBoundingClientRect().left - scale.left) / (scale.right - scale.left);
+  el('time').value = Math.round(clamp(t,0,1)*stopMs/stepMs)*stepMs;
+  readAtCursor();
+}
+plot.addEventListener('pointerdown',e=>{
+  plot.setPointerCapture(e.pointerId);
+  point(e);
+});
+plot.addEventListener('pointermove',e=>{if(plot.hasPointerCapture(e.pointerId)) point(e)});
+el('save').addEventListener('click',()=>{
+  const {rows,h,k} = data;
+  const lines = ['time_ms,sample_ms,gain,load_uA,target_V,open_V,closed_V,drive_V'];
+  for (const r of rows) {
+    if (r.t % h === 0) lines.push([r.t,h,k,r.current,target,r.open.toFixed(7),
+      r.closed.toFixed(7),r.u.toFixed(7)].join(','));
+  }
+  const url = URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href=url; a.download='rc-model-K'+k+'-'+h+'ms-'+data.load+'uA.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+update();
+new ResizeObserver(chart).observe(plot);
+</script>
+</body>
+</html>

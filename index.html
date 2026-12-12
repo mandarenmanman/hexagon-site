@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<title>六边形工程师 · 研习手记与作品</title>
+
+<style>
+:root{
+  --paper:#f8f6ee;--ink:#202f2b;--jade:#235b4d;--deep:#163f36;--muted:#5e685f;
+  --red:#a63928;--line:#c8cabe;--faint:#e3e2d8;
+  --font-body:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --font-display:"KaiTi","STKaiti","Kaiti SC","楷体","Songti SC",serif;
+  --font-label:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --font-code:Consolas,"Cascadia Mono","SFMono-Regular",monospace;
+  --font-number:Georgia,"Times New Roman",var(--font-body);
+  color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--font-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("hemp-paper-fine-texture.png") repeat 50% 0/760px auto;opacity:.115;pointer-events:none}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+h1,h2,h3,h4,.serif{font-family:var(--font-display);line-height:1.35}
+a{color:var(--jade);text-decoration:none;text-underline-offset:.25em}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+button,summary,a{touch-action:manipulation}
+button,summary{cursor:pointer}
+button:disabled{cursor:default}
+code,kbd,pre{font-family:var(--font-code)}
+svg,img{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+::selection{background:#d7e5d8;color:#132c23}
+.muted{color:var(--muted)}
+.seal{width:41px;height:42px;transform:rotate(-3deg);color:var(--red)}
+.chapter,.ink-link{font:14px/1.65 var(--font-label)}
+.chapter{color:var(--red);letter-spacing:.13em}
+.skip{position:fixed;left:12px;top:-100px;z-index:90;background:var(--deep);padding:8px 16px;color:white}
+.skip:focus{top:10px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<style>
+:root{--edge:clamp(22px,5.8vw,94px);--max:1240px}
+.shell{width:min(var(--max),100% - var(--edge) * 2);margin-inline:auto}
+.icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mast{position:sticky;z-index:12;top:0;border-bottom:1px solid #c4c7bb;background:rgba(249,247,239,.95);backdrop-filter:blur(10px)}
+.topbar,.brand,.menu,.toptools,.link,.button,.eyebrow,.folio,.scope-bar,.choice,.work-info,.work-actions,.switch,.radar-key,.book-row,.note-links,.bottom,.library-head,.search-field{display:flex;align-items:center}
+.topbar{height:78px;gap:clamp(24px,4.5vw,75px)}
+.brand{gap:13px;color:var(--ink);flex-shrink:0}
+.brand:hover,.link:hover,.button:hover,.menu a:hover,.book-row:hover,.work-actions a:hover{text-decoration:none}
+.brand b{display:block;letter-spacing:.035em;font:700 24px/1.14 var(--font-display)}
+.brand small{display:block;margin-top:5px;font:10px/1 var(--font-code);letter-spacing:.22em;color:#52625b}
+.menu{gap:clamp(20px,3vw,44px);margin-left:auto;align-self:stretch}
+.menu a{display:flex;align-items:center;position:relative;font:15px/1.4 var(--font-label);color:#3e4c45;white-space:nowrap}
+.menu a:hover,.menu a[aria-current]{color:var(--jade)}
+.menu a[aria-current]::after{content:"";height:2px;background:var(--jade);position:absolute;bottom:-1px;inset-inline:0}
+.toptools{gap:16px}
+.search-toggle,.menu-toggle{display:flex;align-items:center;gap:9px;min-height:40px;font:14px var(--font-label)}
+.search-toggle{position:relative}
+.search-toggle::before{content:"";border-left:1px solid var(--line);height:21px;position:absolute;left:-2.1vw}
+.search-toggle:hover,.menu-toggle:hover{color:var(--red)}
+.toptools .icon{width:21px;height:21px}
+.menu-toggle{display:none}
+.eyebrow{color:var(--red);gap:12px;font:600 13px/1.5 var(--font-label);letter-spacing:.14em}
+.eyebrow::before{content:"";width:30px;border-top:1px solid currentColor}
+.hero{display:grid;grid-template-columns:45% 55%;position:relative;align-items:center;border-bottom:1px solid #9aa89b}
+.hero-copy{position:relative;z-index:1;padding:clamp(40px,4vw,64px) 0 clamp(40px,4.4vw,66px)}
+h1{font-size:clamp(46px,4.6vw,70px);letter-spacing:.03em;line-height:1.17;margin:19px 0 17px;font-weight:700;color:#182e27}
+h1 span{display:block;white-space:nowrap}
+h1 em{color:var(--red);font-style:normal}
+.hero-intro{font-size:clamp(16px,1.28vw,19px);line-height:1.9;max-width:26em;color:#3e4d45;text-wrap:pretty}
+.actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:26px}
+.button,.link{width:fit-content;gap:10px;font:15px/1.5 var(--font-label);transition:background .2s,color .2s}
+.button{padding:13px 22px;color:#fffdf4;background:var(--deep);border-radius:3px}
+.button:hover{background:var(--jade)}
+.button .icon{margin-left:6px}
+.link{color:var(--jade);border-bottom:1px solid #80998a;padding:5px 0}
+.link:hover{color:var(--red);border-color:currentColor}
+.plate{position:relative;align-self:center;width:105%;margin:0 -3% 0 -2%;isolation:isolate}
+.plate img{width:100%;height:auto;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 92%,transparent)}
+.plate{mix-blend-mode:multiply;container-type:inline-size}
+.leader{position:absolute;padding:4px 0;color:#465c51;font:14px/1.4 var(--font-display);display:flex;align-items:center;gap:5px}
+.leader::before{content:"";position:absolute;left:8px;height:var(--stem);border-left:1px solid currentColor}
+.leader::after{content:"";position:absolute;left:5px;width:7px;height:7px;background:var(--paper);box-shadow:0 0 0 1px currentColor;border-radius:50%}
+.leader:hover{color:var(--red);text-decoration:none}
+.leader .icon{width:14px;height:14px}
+.pin-led{top:72%;left:5%;--stem:18.6cqw}
+.pin-led::before{bottom:100%;transform-origin:bottom;transform:rotate(14deg)}
+.pin-led::after{bottom:calc(100% + var(--stem) * .970 - 4px);left:calc(5px + var(--stem) * .242)}
+.pin-arm{top:9%;left:68%;--stem:12cqw}
+.pin-arm::before{top:100%;transform-origin:top;transform:rotate(18deg)}
+.pin-arm::after{top:calc(100% + var(--stem) * .951 - 4px);left:calc(5px - var(--stem) * .309)}
+.plate figcaption{position:absolute;bottom:4%;left:4.8%;font:11px/1.5 var(--font-label);color:var(--muted);letter-spacing:.1em}
+.plate figcaption span{font-family:var(--font-code);margin-right:10px}
+.section{padding:54px 0 58px;border-bottom:1px solid var(--line);position:relative}
+.folio{gap:18px;justify-content:space-between;margin-bottom:26px}
+.folio h2{font-size:34px;font-weight:700;letter-spacing:.045em}
+.folio h2 span,.chapter-no{margin-right:17px;color:var(--red);font:italic 22px var(--font-number);letter-spacing:.01em}
+.folio .link{font-size:14px}
+.folio-note,.small,.caption{font:13px/1.75 var(--font-label);color:var(--muted)}
+.inline-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 23px}
+.inline-links a,.work-actions a{font:14px/1.6 var(--font-label);color:var(--jade)}
+.inline-links a:hover,.work-actions a:hover{color:var(--red)}
+.inline-links .icon,.work-actions .icon{width:15px;height:15px;margin-left:3px}
+
+.lab{padding:37px 0 39px;display:grid;grid-template-columns:41fr 59fr;gap:clamp(32px,4vw,68px);align-items:center}
+.lab-intro .eyebrow{gap:11px}
+.subject{font:13px var(--font-label);color:var(--muted);letter-spacing:.06em;border-left:1px solid var(--line);padding-left:12px}
+.lab h2{font-size:clamp(26px,2.35vw,36px);letter-spacing:.015em;margin:13px 0 10px;text-wrap:balance}
+.lab-intro p:not(.eyebrow){color:#425047;max-width:28em;line-height:1.78}
+.choice{font:14px var(--font-label);gap:9px;flex-wrap:wrap}
+.choice span{margin-right:5px}
+.choice button,.switch button{font:15px/1.45 var(--font-label);border:1px solid #a1b0a4;padding:8px 16px;border-radius:3px;white-space:nowrap}
+.choice button:hover,.switch button:hover{background:#e9eee4}
+.choice button[aria-pressed=true],.switch button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:white}
+.lab .choice{margin:20px 0 21px}
+.lab small{font:12px/1.6 var(--font-label);display:block;margin-top:16px;color:var(--muted)}
+.scope{border:1px solid #b7c5b8;border-radius:4px;background:#f0f3e9aa;overflow:hidden}
+.scope-bar{padding:12px 22px;justify-content:space-between;gap:12px;font:13px var(--font-label)}
+.scope-bar h3{font:600 14px var(--font-label);color:var(--deep)}
+.lamp{display:flex;align-items:center;gap:6px;min-width:4.9em;color:#4d645a}
+.lamp::before{content:"";width:10px;height:10px;border-radius:50%;background:#e8dfcf;box-shadow:inset 0 0 0 1px #9e907c}
+.lamp.on{color:#9d2e1b}
+.lamp.on::before{background:#d23a22;box-shadow:0 0 8px #d23a2266,inset 0 0 0 1px #aa2f21}
+#play{border-left:1px solid #bcc8ba;padding:5px 0 5px 13px;min-width:5.5em;display:flex;justify-content:center;align-items:center;gap:4px;color:var(--deep)}
+#play:hover{color:var(--red)}
+.scope-readout{display:flex;align-items:center;gap:14px;white-space:nowrap}
+#phase-plot{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;color:#51685a;font:13px var(--font-code)}
+#phase-plot:focus-visible{outline-offset:-3px}
+.scope-times{border-top:1px solid #ccd4c8;display:grid;grid-template-columns:repeat(3,1fr);padding:13px 0 15px}
+.scope-times div{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+.scope-times div+div{border-left:1px solid #c3d0c0}
+.scope-times dt{font:13px var(--font-label);color:#4b6557}
+.scope-times dd{font:22px/1.2 var(--font-number);font-variant-numeric:tabular-nums;color:#233f34}
+.scope-times div:last-child dd{color:var(--red)}
+.scope-controls{display:flex;align-items:center;gap:12px;padding:2px 20px 10px;justify-content:space-between;font:12px var(--font-label);color:#515e55}
+.scope-controls input{flex:1;min-width:0;margin:0;height:20px;cursor:pointer;accent-color:var(--jade)}
+.scope-controls output{font:13px var(--font-code);width:15ch;white-space:nowrap;text-align:right}
+#derivation{grid-column:1/-1;font-size:15px;line-height:1.85;background:#ecede486;border-left:2px solid var(--jade);padding:12px 22px;margin-top:-12px}
+#derivation p+p{margin-top:7px}
+.calc-toggle{font:14px/1.6 var(--font-label);color:var(--jade)}
+.calc-toggle[aria-expanded=true] .icon{transform:rotate(180deg)}
+.calc-toggle:hover{color:var(--red)}
+
+.exhibits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.exhibits article{display:flex;flex-direction:column;min-width:0;scroll-margin-top:20px}
+.exhibits article:target .work-info span{color:var(--red)}
+.work-info{justify-content:space-between;gap:4px;border-top:1px solid #71887c;padding:13px 0 15px;font:12px var(--font-label);color:var(--muted)}
+.work-info span{font-size:15px;color:var(--deep);font-weight:600}
+.specimen{position:relative;overflow:hidden;background-color:#edeee480;background-image:linear-gradient(#275b4210 1px,transparent 1px),linear-gradient(90deg,#275b4210 1px,transparent 1px);background-size:20px 20px}
+.knee,.arm-view,.truth{width:100%;height:clamp(175px,14.2vw,212px);object-fit:contain}
+.knee{font-family:var(--font-label)}
+.knee #rise,.knee #back{font:23px var(--font-number);fill:var(--deep)}
+.knee #ankle-text{fill:var(--red)}
+.arm-view{mix-blend-mode:multiply}
+.work-control{height:45px;display:flex;align-items:center;justify-content:center;gap:12px;font:14px var(--font-label);color:var(--deep);background:#e6ebe1b3;padding:0 18px}
+.work-control input{width:65%;height:25px;accent-color:var(--jade);cursor:pointer;min-width:0;flex:1}
+.work-control output{font:16px var(--font-code);min-width:3ch}
+.work-control button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:100%}
+.work-control button:hover{color:var(--red)}
+.truth{display:grid;grid-template-columns:1.28fr 1fr;gap:5%;padding:6% 5%;align-items:center}
+.gate{display:grid;grid-template-columns:1fr auto;gap:16px 0;align-items:center;font:15px var(--font-code);isolation:isolate}
+.gate button{position:relative;justify-self:stretch;display:flex;align-items:center;gap:6px;--wire-gap:6px}
+.gate button:nth-child(2){grid-column:1;grid-row:2}
+.gate b,.gate output{display:grid;place-items:center;width:36px;aspect-ratio:1;border:1px solid #89a094;background:#f8f7ee;color:var(--jade);font-size:19px}
+.gate button[aria-pressed=true] b{background:var(--jade);color:white;border-color:var(--jade)}
+.gate button:hover b{outline:1px solid var(--jade);outline-offset:2px}
+.gate output{border-radius:50%;font-weight:bold}
+.gate output:not(.off){color:var(--red);border-color:var(--red);background:#fff3e5}
+.gate button::after,.xor::after{content:"";position:absolute;top:50%;left:100%;width:28px;border-top:1px solid #617566;z-index:-1}
+.gate button::after{position:static;flex:1;min-width:6px;margin-left:calc(-1 * var(--wire-gap))}
+.xor{grid-column:2;grid-row:1/3;align-self:stretch;display:grid;place-items:center;position:relative;margin-right:47px;padding:6px;background:#e0e9de;border:1px solid #6c8d78;color:var(--deep)}
+.gate output{grid-column:2;grid-row:1/3;justify-self:end;z-index:1}
+.truth table{width:100%;border-collapse:collapse;font:14px/1.55 var(--font-code);text-align:center}
+.truth th{font:13px/1.65 var(--font-label);padding-bottom:4px}
+.truth td{border-top:1px solid #a1b7a5a1;padding-block:3px}
+.truth .highlight{background:#d6e5d5;color:#154833;font-weight:700}
+.exhibits h3{font-size:clamp(20px,1.65vw,24px);margin:19px 0 9px}
+.exhibits h3+p{font-size:15px;line-height:1.85;color:#43534a;margin-bottom:16px}
+#back-ratio{font-family:var(--font-code);color:var(--red)}
+.work-actions{gap:19px;margin-top:auto;flex-wrap:wrap}
+.work-actions a:hover{text-decoration:underline}
+#catalog{margin-top:29px;border-top:1px solid var(--line)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .icon{transition:transform .22s}
+details[open]>summary .icon{transform:rotate(180deg)}
+summary:hover{color:var(--red)}
+#catalog summary{display:flex;align-items:center;gap:13px;width:fit-content;margin:0 auto;font:15px var(--font-label);padding:17px 8px 2px}
+#catalog ol{padding:0;margin:22px 0;list-style:none}
+#catalog li{display:grid;grid-template-columns:1fr 1.54fr 1fr;gap:18px;align-items:center;padding:13px 0;border-bottom:1px solid var(--faint);font-size:15px}
+#catalog li>a{display:flex;gap:14px;align-items:center;font:15px var(--font-label)}
+#catalog li span{font:italic 16px var(--font-number);color:var(--muted)}
+#catalog li>div{justify-content:end}
+#catalog li p{color:#49544b}
+@media (max-width:1100px){
+  .exhibits{gap:20px}
+  .truth{gap:4%;padding:7% 4%;grid-template-columns:1.45fr 1fr}
+  .gate b,.gate output{width:29px;font-size:17px}
+  .gate{gap:15px 0;font-size:13px}
+  .gate button{gap:3px;--wire-gap:3px}
+  .xor{margin-right:38px;padding:4px}
+  .truth td{padding-block:1px}
+  .work-info span,.work-control,.inline-links a,.work-actions a{font-size:13px}
+}
+@media (max-width:925px) and (min-width:741px){
+  .exhibits{gap:15px}
+  .exhibits .work-info{font-size:11px}
+  .truth th{font-size:12px}
+  .truth table{font-size:12px}
+  .gate b,.gate output{width:25px;font-size:14px}
+  .gate{font-size:12px}
+  .xor{margin-right:31px;padding:2px}
+  .knee text{font-size:16px}
+  .work-control{padding:0 9px;gap:7px}
+  .exhibits h3{font-size:19px}
+  .work-actions{gap:10px}
+}
+@media (max-width:740px){
+  .exhibits{grid-template-columns:minmax(0,1fr);gap:28px}
+  .work-info span,.exhibits h3+p{font-size:15px}
+  .exhibits h3{font-size:22px}
+  .exhibits .work-actions a{font-size:14px}
+  .specimen{display:grid;justify-items:center}
+  .work-control{width:100%}
+  .knee,.arm-view,.truth{height:clamp(183px,49vw,230px);max-width:420px}
+  .truth{gap:7%;padding:6% 7%}
+  .gate b,.gate output{width:36px;font-size:19px}
+  .gate{font-size:15px}
+  .xor{padding:6px;margin-right:45px}
+  .truth td{padding-block:3px}
+  #catalog li{grid-template-columns:1fr;gap:8px}
+  #catalog li>div{justify-content:start}
+  #catalog li>div,#catalog li p{padding-left:32px}
+}
+@media (max-width:365px){
+  .truth{gap:4%;padding:6% 4%}
+  .gate b,.gate output{width:30px}
+  .xor{margin-right:37px}
+}
+
+.shelves{display:grid;grid-template-columns:40fr 60fr;gap:5.5%}
+.library-head{justify-content:space-between;border-bottom:1px solid #859789;padding-bottom:13px}
+.library-head a{color:var(--muted);font:13px var(--font-label)}
+.library-head h3{font-size:23px;color:var(--deep)}
+.book-row{gap:14px;min-height:57px;border-bottom:1px solid #d9dbcf}
+.book-row b,.subject-row h4{font:600 15px/1.6 var(--font-label);color:var(--deep)}
+.book-row b{width:5.7em;flex:none}
+.book-row span{font-size:15px;color:#44574a}
+.book-row .icon{margin-left:auto;opacity:.75}
+.book-row:hover b,.book-row:hover span,.book-row:hover .icon{color:var(--red);opacity:1}
+.subjects{display:flex;flex-direction:column}
+.subject-row{display:grid;grid-template-columns:7.4em 1fr;gap:10px;align-items:baseline;align-content:center;border-bottom:1px solid #d9dbcf;flex:1;padding:12px 0}
+.subject-row h4{color:#586959}
+.subject-row>div{display:flex;gap:8px 0;flex-wrap:wrap;align-items:baseline;margin-left:-12px}
+.subject-row a{font-size:16px;color:var(--ink);padding:0 12px;position:relative;border-left:1px solid #ccd0c2;line-height:1.45;margin-left:-1px}
+.subject-row a:hover,.note-links a:hover{color:var(--red)}
+.note-links{margin-top:22px;gap:10px 27px;flex-wrap:wrap;font:14px/1.7 var(--font-label)}
+@media(max-width:1100px){
+  .shelves{gap:4%;grid-template-columns:43fr 57fr}
+  .book-row{gap:7px}
+  .book-row span{font-size:14px}
+  .subject-row{grid-template-columns:6em 1fr}
+}
+@media(max-width:925px){
+  .shelves{gap:4%;grid-template-columns:1fr 1.08fr}
+  .book-row{min-height:69px}
+  .book-row b{font-size:14px}
+  .subject-row{grid-template-columns:1fr;gap:7px}
+  .subject-row>div{margin-inline:0}
+  .subject-row a{font-size:15px}
+}
+@media(max-width:740px){
+  .shelves{grid-template-columns:1fr;gap:30px}
+  .book-row{min-height:56px;padding:7px 0}
+  .book-row b{width:5.25em}
+  .library-head h3{font-size:20px}
+  .subject-row{padding:14px 0}
+  .subject-row>div{gap:7px 0}
+  .subject-row a{padding:3px 11px}
+  .note-links{font-size:13px;gap:6px 16px}
+}
+
+
+.switch{gap:0}
+.switch button{font-size:14px;padding:8px 17px}
+.switch button:first-child{border-radius:3px 0 0 3px}
+.switch button:last-child{border-radius:0 3px 3px 0;margin-left:-1px}
+.switch button:focus-visible{z-index:1}
+.abilities{display:grid;grid-template-columns:46fr 54fr;gap:6%;align-items:center}
+.plot-wrap{width:100%;max-width:500px;justify-self:center}
+.compass{position:relative;aspect-ratio:500/396}
+.compass>svg{width:100%;height:100%}
+.domain-btn{width:min(30%,120px);position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);padding:7px 0;color:var(--deep);background:#f5f5eb;border:1px solid #b3c3b6;border-radius:3px;font:600 16px/1.5 var(--font-label)}
+.domain-btn small{display:block;color:var(--muted);font:12px/1.55 var(--font-label)}
+.domain-btn:hover{border-color:var(--jade);background:#ecf0e5}
+.domain-btn[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+.domain-btn[aria-pressed=true] small{color:#e2eede}
+.domain-btn[data-axis="0"]{--x:50%;--y:8%}
+.domain-btn[data-axis="1"]{--x:83%;--y:29%}
+.domain-btn[data-axis="2"]{--x:83%;--y:71%}
+.domain-btn[data-axis="3"]{--x:50%;--y:92%}
+.domain-btn[data-axis="4"]{--x:17%;--y:71%}
+.domain-btn[data-axis="5"]{--x:17%;--y:29%}
+.plot-wrap .caption{text-align:center;margin-top:13px}
+.radar-key{justify-content:center;gap:16px;font-size:12px;flex-wrap:wrap;margin-bottom:7px;color:var(--ink)}
+.radar-key span{display:flex;align-items:center;gap:7px}
+.radar-key span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--jade)}
+.radar-key span+span::before{width:18px;border-top:2px dashed var(--red);height:0;background:none;border-radius:0}
+#level-key label{display:inline-flex;align-items:center;gap:6px;color:var(--jade);margin-top:8px;cursor:pointer}
+#level-key input{accent-color:var(--jade);width:16px;height:16px;margin:0}
+#prep-note{color:#775622;margin-top:5px}
+.domain-title{display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.domain-title h3{font:700 30px/1.4 var(--font-display)}
+#priority{color:var(--red);font:14px var(--font-label)}
+#assessment{color:var(--muted);margin-left:auto;font:13px var(--font-label)}
+.domain-record>p{font-size:18px;line-height:1.75;margin:19px 0}
+.domain-record dl,.road-detail dl{display:grid;gap:11px;font-size:15px;line-height:1.75;color:#3f5249}
+.domain-record dl div,.road-detail dl div{display:grid;grid-template-columns:62px 1fr;gap:10px}
+.domain-record dt,.road-detail dt{font:14px/1.85 var(--font-label);color:var(--muted)}
+.domain-record dl div:last-child dt{color:var(--red)}
+.domain-record .inline-links{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:1000px){
+  .abilities{gap:4%}
+  .domain-btn{font-size:14px;padding:5px 0}
+  .domain-btn small{font-size:11px}
+  .domain-record dl div{grid-template-columns:48px 1fr}
+  .domain-record>p{font-size:17px}
+  .domain-title h3{font-size:26px}
+}
+@media (max-width:740px){
+  .abilities{grid-template-columns:minmax(0,1fr);gap:26px}
+  .switch button{font-size:13px;padding:7px 11px}
+  .plot-wrap{max-width:420px}
+  .domain-record>p{margin:13px 0}
+  .domain-record dl div,.road-detail dl div{grid-template-columns:48px 1fr}
+  .radar-key{gap:8px}
+  .plot-wrap .caption{font-size:12px}
+}
+@media (max-width:365px){
+  .domain-btn{font-size:13px;padding:3px 0}
+  .domain-btn small{font-size:10px}
+  .switch button{padding:7px 8px}
+}
+
+.route{display:grid;grid-template-columns:36fr 64fr;gap:7%;align-items:start}
+.route aside{padding-top:13px}
+.route aside h3{font-size:24px}
+.route aside h3+p{color:#3f5048;margin:15px 0 20px;line-height:1.9}
+.route .caption{margin-top:28px;max-width:30em}
+.road-detail{border-top:1px solid var(--line);padding:0 4px}
+.road-detail:last-child{border-bottom:1px solid var(--line)}
+.road-detail summary{display:grid;grid-template-columns:26px auto 1fr 18px;align-items:center;gap:12px;padding:14px 0}
+.road-detail summary span{font:italic 21px var(--font-number);color:var(--red)}
+.road-detail h3{font:500 16px/1.7 var(--font-label)}
+.road-detail small{text-align:right;color:var(--muted);font:13px/1.6 var(--font-label)}
+.road-detail>div{padding:4px 0 18px 38px}
+.road-detail .ink-link{display:inline-block;margin-top:14px}
+.endnotes{padding:28px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.endnotes details[open]{width:100%}
+.endnotes summary{font:14px/1.55 var(--font-label);display:flex;gap:10px;align-items:center;width:fit-content}
+.endnotes details>div{max-width:800px;font-size:15px;color:var(--muted)}
+.endnotes details p,.endnotes details .inline-links{margin-top:10px}
+.bottom{font:13px/1.7 var(--font-label);color:var(--muted);gap:20px;padding:23px 0 31px}
+.bottom span{color:var(--deep);font:17px var(--font-display)}
+.bottom small{font-size:12px}
+.bottom a{margin-left:auto}
+body:has(#finder[open]){overflow:hidden}
+#finder{width:min(630px,94vw);max-width:none;max-height:87dvh;overflow:hidden;margin:10vh auto auto;padding:0;border:1px solid var(--line);border-radius:5px;font:15px/1.65 var(--font-label);background:var(--paper);color:var(--ink);box-shadow:0 18px 65px #0d201e25}
+#finder::backdrop{background:#122c2594}
+.search-field{padding:14px 19px;gap:10px;color:var(--deep);border-bottom:1px solid var(--line)}
+.search-field .icon{width:22px;height:22px}
+.search-field input{min-width:0;flex:1;padding:5px;border:none;background:transparent;border-radius:0;font-size:16px;outline:none}
+.search-field:focus-within{border-color:var(--jade)}
+#dismiss{display:flex;padding:6px}
+#tally{padding:13px 24px 8px;font-size:13px;color:var(--muted)}
+#results{max-height:min(54dvh,490px);overflow:auto;padding:0 13px 13px;overscroll-behavior:contain}
+#results a{display:flex;align-items:center;gap:14px;padding:11px 12px;color:var(--deep);border-bottom:1px solid var(--faint)}
+#results a:last-child{border:none}
+#results a:hover,#results a:focus{background:#e7eee2;text-decoration:none}
+#results a:focus-visible{outline-offset:-2px}
+#results span{font-size:12px;min-width:4.2em;color:var(--muted)}
+#results a::after{content:"↗";margin-left:auto;font-size:14px;color:var(--muted)}
+@media (max-width:1000px){
+  .route{gap:4%}.road-detail small{font-size:12px}
+  .road-detail summary{gap:8px;grid-template-columns:20px auto 1fr 18px}
+  .road-detail>div{padding-left:28px}
+  .road-detail h3{font-size:15px}
+}
+@media (max-width:740px){
+  .route{grid-template-columns:minmax(0,1fr);gap:25px}
+  .route aside{padding-top:0}
+  .route aside h3{font-size:21px}
+  .route aside h3+p{margin:9px 0 12px}
+  .route aside .caption{margin-top:13px}
+  .road-detail summary{padding-block:12px}
+  .road-detail>div{padding:3px 0 15px}
+  .bottom{flex-wrap:wrap;gap:8px}
+  .bottom small{order:2;width:100%}
+  .search-field{gap:5px;padding:10px}
+  #finder{margin-top:5dvh}
+  #results{max-height:58dvh;padding-inline:6px}
+  #tally{padding-inline:18px}
+}
+@media (max-width:520px){
+  .road-detail summary{grid-template-columns:22px auto 18px;gap:1px 7px}
+  .road-detail summary small{grid-column:2;text-align:left}
+  .road-detail summary .icon{grid-column:3;grid-row:1/3}
+  #find-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:1100px){
+  :root{--edge:4.25vw}
+  .topbar{gap:32px}.menu{gap:21px}.search-toggle::before{left:-16px}
+  .menu a{font-size:14px}.brand{gap:9px}.brand b{font-size:22px}
+  .plate{width:104%}
+  .hero-intro{font-size:16px;max-width:24em}
+  .scope-times div{gap:6px}
+  .scope-times dd{font-size:20px}
+}
+@media (max-width:925px){
+  .menu-toggle{display:flex;justify-content:center;width:34px}
+  .search-toggle::before,.search-toggle span{display:none}
+  .search-toggle{width:37px;justify-content:center}
+  .toptools{margin-left:auto;gap:6px}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-block:1px solid var(--line);padding:10px var(--edge);box-shadow:0 16px 18px #23392d0d}
+  .menu.visible{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px}
+  .menu a{padding:12px 0;justify-content:center}
+  .topbar{height:67px}
+  .hero{grid-template-columns:48fr 52fr}
+  h1{font-size:4.96vw}
+  .hero-intro{max-width:22em}
+  .hero .actions{gap:18px}
+  .plate figcaption{font-size:10px;bottom:0;letter-spacing:0}
+  .leader{font-size:13px}
+  .pin-arm{top:5%}
+  .scope-times dt{font-size:12px}
+  .scope-times div{flex-direction:column;align-items:center;gap:1px}
+  .lab{grid-template-columns:45fr 55fr;gap:20px}
+  .lab .choice{gap:5px}
+  .choice button{padding:8px 12px}
+  .lab-intro p:not(.eyebrow){font-size:15px}
+  .scope-bar{padding:10px 14px}.scope-readout{gap:6px}
+  .scope-controls{padding-inline:13px}
+}
+@media (max-width:740px){
+  :root{--edge:clamp(18px,5.4vw,34px)}
+  html{scroll-padding-top:70px}
+  .hero,.lab{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{padding:32px 0 0}
+  h1{font-size:clamp(32px,8.9vw,52px);line-height:1.19;margin:13px 0 10px}
+  .hero-intro{max-width:29em;font-size:16px;text-wrap:balance}
+  .wide{display:inline}
+  .hero .actions{margin-top:18px;gap:24px}
+  .button,.link{font-size:14px}
+  .button{padding:11px 16px}
+  .plate{max-width:488px;margin:10px auto 18px;width:100%}
+  .plate figcaption{bottom:1%;font-size:10px}
+  .pin-led{top:69%;left:3%}
+  .pin-arm{top:1%;left:68%}
+  .section{padding:34px 0 39px}
+  .lab{gap:0}
+  .lab-intro{display:contents}
+  .scope{order:1}
+  .lab-intro .inline-links{order:2;margin-top:16px}
+  .lab-intro small{order:3}
+  .lab h2{font-size:clamp(23px,6.5vw,30px)}
+  .lab .choice{margin:15px 0;gap:10px}
+  .lab-intro p:not(.eyebrow){max-width:none;font-size:16px}
+  .lab small{margin-top:9px}
+  .choice button{font-size:14px;padding:9px 15px}
+  #derivation{order:4;margin-top:13px;padding:11px 16px}
+  .hero-copy .eyebrow,.eyebrow{font-size:12px}
+  .folio{margin-bottom:18px;gap:10px;flex-wrap:wrap}
+  .folio h2{font-size:27px}
+  .folio h2 span,.chapter-no{font-size:18px;margin-right:10px}
+  .folio .link,.folio-note{font-size:13px}
+}
+@media (max-width:460px){
+  .topbar{height:62px;gap:6px}
+  .seal{width:34px;height:35px}
+  .brand b{font-size:20px}.brand small{font-size:8px}
+  .plate{width:103%;margin:13px 0 15px -1.5%}
+  .plate figcaption{bottom:0;left:3%;font-size:9px}
+  .plate figcaption span{margin-right:5px}
+  .hero-intro{font-size:15px;line-height:1.8}
+  .scope-times dd{font-size:18px}
+  .lab .scope-bar{padding:9px 11px}
+  .scope-bar h3{font-size:13px}
+  .lamp{min-width:3.1em}
+  #play{min-width:auto;padding-left:7px}
+  .scope .scope-controls{gap:5px}
+  .lab h2{margin:10px 0 6px}
+  .lab .choice{gap:6px}
+  .hero .actions{gap:20px}
+}
+@media (max-width:365px){
+  .wide{display:none}
+  .scope-bar,.scope-readout{gap:5px}
+  .lab .scope-bar{padding-inline:9px}
+  .scope-bar h3,.scope-bar .lamp{font-size:12px}
+  .hero .actions{gap:16px}
+  .hero .button{padding:10px 13px}
+  .plate figcaption span{display:none}
+  .leader{font-size:12px}
+  .lab .choice button{padding-inline:10px}
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到研习内容</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  <symbol id="start-icon" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+</svg>
+
+<header class="mast">
+  <div class="shell topbar">
+    <a class="brand" href="#top" aria-label="六边形工程师首页">
+      <svg class="seal" viewBox="0 0 44 45" aria-hidden="true">
+        <path d="M4 1 40 2Q43 2 43 6L42 39Q42 43 39 43L5 44Q1 44 1 40L2 5Q2 1 4 1Z" fill="currentColor"/>
+        <path d="M5 5H39V40H5Z" fill="none" stroke="#f9eee1" stroke-width="1.1"/>
+        <g stroke="#fff6e7" stroke-width="2" stroke-linejoin="round" stroke-linecap="square" fill="none">
+          <path d="M20 9h3v5M10 15h24v4M10 15v4M17 21v6l-6 5v3M27 21v6l6 5v3"/>
+        </g>
+      </svg>
+      <span><b>六边形工程师</b><small>HEXAGON ENGINEER</small></span>
+    </a>
+    <nav id="chapters" class="menu" aria-label="页面章节">
+      <a href="#practice">今日实验</a><a href="#evidence">作品集</a><a href="#knowledge">学科索引</a><a href="#arts">工程领域</a><a href="#journey">成长路线</a>
+    </nav>
+    <div class="toptools">
+      <button type="button" class="search-toggle" aria-label="检索作品、学科与专题" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><span>检索</span></button>
+      <button type="button" class="menu-toggle" aria-label="页面目录" aria-controls="chapters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">工程研习手记</p>
+      <h1 id="hero-title"><span>求其理，明其法，</span><em>造其物。</em></h1>
+      <p class="hero-intro">从一盏闪烁的小灯，到一只会取杯的机械手。<br class="wide">把心里的构想画出来，算一遍，再动手验证。</p>
+      <div class="actions">
+        <a class="button" href="#practice">试一试闪灯 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="link" href="#evidence">翻阅作品集 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </div>
+    <figure class="plate">
+      <img width="1672" height="941" fetchpriority="high" src="hexagon-hand-led.png" alt="机械手轻捏一枚红色发光二极管的概念手稿">
+      <a class="leader pin-led" href="#practice">发光二极管 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="leader pin-arm" href="#arm">仿生机械臂 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <figcaption><span>FIG. 01</span>机械手与 LED · 构想草图</figcaption>
+    </figure>
+  </section>
+
+  <section class="section lab" id="practice" aria-labelledby="practice-title">
+    <div class="lab-intro">
+      <p class="eyebrow">今日实验 <span class="subject">电子主线 · 555 定时器</span></p>
+      <h2 id="practice-title">电容加倍，灯会怎样闪？</h2>
+      <p>两只电阻保持不变。先猜一猜，换成两倍的电容，灯亮的时间和熄灭的时间会一起变长吗？</p>
+      <div class="choice" role="group" aria-label="选择定时电容">
+        <span>电容 C1</span>
+        <button type="button" data-cap="10" aria-pressed="true">10 µF</button>
+        <button type="button" data-cap="20" aria-pressed="false">20 µF</button>
+      </div>
+      <div class="inline-links">
+        <button class="calc-toggle" aria-expanded="false" aria-controls="derivation">怎么算的 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+        <a href="study.html#工程数学" data-find="555 闪灯 电路图 电容 亮灭">看充放电推导<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <small>供电 5 V。图中为理想稳态计算，实物周期需要测量。</small>
+    </div>
+    <div class="scope" role="group" aria-label="可调电容波形">
+      <div class="scope-bar">
+        <h3>电容电压 <span>／ V</span></h3>
+        <div class="scope-readout">
+          <span class="lamp on" id="lamp">充电 · 灯亮</span>
+          <button id="play" type="button"><svg class="icon" aria-hidden="true"><use href="#start-icon"/></svg><span>播放</span></button>
+        </div>
+      </div>
+      <svg id="phase-plot" role="img" aria-labelledby="plot-title" viewBox="0 0 600 136" preserveAspectRatio="none">
+        <title id="plot-title">电容从约 1.67 V 充到 3.33 V，再放电，时间以秒计</title>
+        <g id="grid"></g>
+        <path id="wave-fill" fill="#36725d" opacity=".08"/>
+        <path id="wave" stroke="#215c4f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path id="cursor" fill="none" stroke="#b6422d" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle id="probe" r="4.8" fill="#b43924" stroke="#fff9ee" stroke-width="1.8"/>
+      </svg>
+      <div class="scope-controls">
+        <label for="playhead">读数</label>
+        <input type="range" id="playhead" min="0" max="2200" step="1" value="320" aria-label="查看时刻，单位毫秒">
+        <output for="playhead" id="reading" aria-live="off"></output>
+      </div>
+      <dl class="scope-times" aria-live="polite" aria-atomic="true">
+        <div><dt>亮灯</dt><dd id="on-time">0.541 s</dd></div>
+        <div><dt>熄灭</dt><dd id="off-time">0.471 s</dd></div>
+        <div><dt>周期</dt><dd id="period">1.012 s</dd></div>
+      </dl>
+    </div>
+    <div id="derivation" hidden>
+      <p>固定 RA = 10 kΩ、RB = 68 kΩ。电容充电经过两只电阻，放电只经过 RB。稳态下，电压在电源电压的 1/3 与 2/3 之间反复变化。亮灯时间是 ln(2) × (RA + RB) × C1，熄灭时间是 ln(2) × RB × C1。两段相加得到周期。</p>
+      <p id="formula"></p>
+      <p>第一次从 0 V 充起会更久，图中已跳过。按项目电阻 ±1%、10 µF 电容 ±20%，仅计阻容偏差时周期约 0.8015～1.2265 s。实际还受门限、温度与漏电影响。20 µF 仅供对照。</p>
+      <p class="inline-links"><a href="study.html#工程数学">看充放电推导 ↗</a><a href="study.html#测量与实验设计">试着判断 1.15 秒是否合格 ↗</a></p>
+    </div>
+  </section>
+
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="folio">
+      <h2 id="evidence-title"><span>01</span>作品集</h2>
+      <a class="link" href="#catalog">实验目录 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+    <div class="exhibits">
+      <article id="robot">
+        <div class="work-info"><span>人形机器人</span>几何模型</div>
+        <div class="specimen">
+          <svg class="knee" viewBox="0 0 350 194" role="img" aria-labelledby="knee-caption">
+            <title id="knee-caption">右膝侧视，踝点在半径 374 mm 的圆弧上向后上方运动</title>
+            <g stroke="#96a69a" stroke-dasharray="3 4" fill="none">
+              <path d="M40 36H174V170M174 170A134 134 0 0 1 40 36"/>
+              <path id="knee-guide"/>
+            </g>
+            <path d="M166 0V36H182V0" fill="#d2dfd3" stroke="#36594d" stroke-width="1.7"/>
+            <path id="arc" fill="none" stroke="#ab4932" stroke-width="1.8"/>
+            <g id="leg">
+              <path d="M163 36L168 170H180L185 36Z" stroke="#235747" stroke-width="1.7" fill="#becfc3"/>
+              <path d="M174 56V154" stroke="#527565" stroke-width="1.4"/>
+              <circle cx="174" cy="170" r="8" fill="#faf6e9" stroke="#a63928" stroke-width="2"/>
+              <circle cx="174" cy="170" r="3.5" fill="#a63928"/>
+            </g>
+            <g stroke="#315446" stroke-width="2"><circle cx="174" cy="36" r="14" fill="#f9f7ed"/><circle cx="174" cy="36" r="6" fill="#b8cbbf"/></g>
+            <g fill="#445b4d" font-size="13">
+              <text x="201" y="40">膝</text><text id="ankle-text">踝</text>
+              <text x="232" y="83">后移 / mm</text><text id="back" x="232" y="108">264.5</text>
+              <text x="232" y="137">抬高 / mm</text><text id="rise" x="232" y="162">109.5</text>
+            </g>
+          </svg>
+          <div class="work-control">
+            <label for="bend">屈膝</label>
+            <input id="bend" type="range" min="0" max="90" value="45" aria-label="屈膝角度">
+            <output for="bend" id="degrees">45°</output>
+          </div>
+        </div>
+        <h3>脚踝后移一半，要弯几度？</h3>
+        <p>固定大腿，小腿长 374 mm。脚踝现在后移了最大距离的 <strong id="back-ratio">70.7%</strong>。试着把角度从 45° 调到 30°，再看距离。</p>
+        <div class="work-actions">
+          <a href="knee.html" data-find="机器人 右膝 屈膝 脚踝 轨迹">右膝轨迹 ↗</a>
+          <a href="study.html#机械原理与机构学">看推导 ↗</a>
+        </div>
+      </article>
+      <article id="arm">
+        <div class="work-info"><span>固定肩机械臂</span>数字样机</div>
+        <div class="specimen">
+          <img class="arm-view" id="arm-view" src="assembly.png" loading="lazy" width="1000" height="720" alt="固定肩座机械臂的数字装配">
+          <div class="work-control">
+            <button type="button" id="replay" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#start-icon"/></svg><span>回放取杯动作</span></button>
+          </div>
+        </div>
+        <h3>同一个杯子，伸臂更费力吗？</h3>
+        <p>保持上臂水平。按静载模型，伸直时，0.50 kg 的杯子给肩轴增加 3.43 N·m 的力矩。屈肘 90° 让前臂竖直，增量降到 1.56 N·m。</p>
+        <div class="work-actions">
+          <a href="foundations.html#physics" data-find="肩轴 静载 取杯">物理直觉 ↗</a>
+          <a href="study.html#工程力学">看受力图 ↗</a>
+        </div>
+      </article>
+      <article id="logic">
+        <div class="work-info"><span>从逻辑门造计算机</span>课程练习</div>
+        <div class="specimen">
+          <div class="truth">
+            <div class="gate" role="group" aria-label="切换异或输入">
+              <button type="button" aria-label="输入 A" aria-pressed="true" id="bit-a">A <b>1</b></button>
+              <button type="button" aria-label="输入 B" aria-pressed="false" id="bit-b">B <b>0</b></button>
+              <span class="xor">XOR</span>
+              <output id="bit-out" aria-label="异或输出">1</output>
+            </div>
+            <table aria-label="异或真值表"><thead><tr><th>A</th><th>B</th><th>输出</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td></tr>
+                <tr class="highlight"><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>1</td><td>1</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="work-control">点按 A 或 B，观察异或输出</p>
+        </div>
+        <h3>两个输入都为 1，输出呢？</h3>
+        <p>异或门只在两个输入不同时输出 1。分别改变两个开关，看输出和右侧表格里高亮的行怎样一起变化。</p>
+        <div class="work-actions">
+          <a href="foundations.html#computer-science" data-find="异或 二进制">二进制入门 ↗</a>
+          <a href="circuit-to-software-map.html" data-find="逻辑门 位 电路 软件 计算机">从电路到软件 ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <details id="catalog">
+      <summary>查看全部实验与学习图 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+<ol>
+<li><a href="knee.html" data-find="实验 人形机器人"><span>01</span>人形机器人</a><p>脚踝如何沿圆弧运动？</p><div class="inline-links"><a href="knee.html">右膝模型 ↗</a></div></li>
+<li><a href="upper-limb.html" data-find="实验 上肢动作"><span>02</span>上肢动作</a><p>翻掌和弯腕分别用到哪些关节？</p><div class="inline-links"><a href="upper-limb.html">上肢图谱 ↗</a></div></li>
+<li><a href="#arm" data-find="实验 固定肩机械臂"><span>03</span>固定肩机械臂</a><p>同一个杯子，伸臂更费力吗？</p><div class="inline-links"><a href="cup.gif">取杯回放 ↗</a></div></li>
+<li><a href="#practice" data-find="实验 555 单灯闪烁"><span>04</span>555 单灯闪烁</a><p>电容加倍，闪灯周期如何改变？</p><div class="inline-links"><a href="#practice">波形实验 ↗</a></div></li>
+<li><a href="#logic" data-find="实验 异或门"><span>05</span>异或门</a><p>两个输入都为 1，输出是什么？</p><div class="inline-links"><a href="#logic">切换输入 ↗</a></div></li>
+<li><a href="feedback-control.html" data-find="实验 反馈控制"><span>06</span>反馈控制</a><p>采样间隔加倍，电压还能稳定吗？</p><div class="inline-links"><a href="feedback-control.html">反馈实验 ↗</a></div></li>
+<li><a href="circuit-to-code.html" data-find="实验 从电路到代码"><span>07</span>从电路到代码</a><p>一条指令如何让小灯亮起来？</p><div class="inline-links"><a href="circuit-to-code.html">电路与指令 ↗</a></div></li>
+<li><a href="circuit-to-software-map.html" data-find="实验 计算机组成"><span>08</span>计算机组成</a><p>一个位如何参与计算、存储和执行？</p><div class="inline-links"><a href="circuit-to-software-map.html">学习地图 ↗</a></div></li>
+</ol>
+</details>
+  </section>
+
+
+  <section id="knowledge" class="section" aria-labelledby="knowledge-title">
+    <div class="folio">
+      <h2 id="knowledge-title"><span>02</span>学科索引</h2>
+      <a href="study.html" class="link" data-find="导学 跨领域学习路线">打开导学 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+    <div class="shelves">
+      <div class="foundations">
+        <div class="library-head"><h3>共同科学基础</h3><a href="foundations.html">五门学科 ↗</a></div>
+        <a class="book-row" href="foundations.html#mathematics" data-find="数学与统计 如何算出闪灯周期的上下限？"><b>数学与统计</b><span>如何算出闪灯周期的上下限？</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="book-row" href="foundations.html#physics" data-find="物理 为什么屈肘后力矩会变小？"><b>物理</b><span>为什么屈肘后力矩会变小？</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="book-row" href="foundations.html#chemistry" data-find="化学 标着 2% 的溶液，分母是什么？"><b>化学</b><span>标着 2% 的溶液，分母是什么？</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="book-row" href="foundations.html#biology" data-find="生物学 翻掌和弯腕用了相同的关节吗？"><b>生物学</b><span>翻掌和弯腕用了相同的关节吗？</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="book-row" href="foundations.html#computer-science" data-find="计算机科学 加了 1，四盏灯怎么全灭了？"><b>计算机科学</b><span>加了 1，四盏灯怎么全灭了？</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="subjects">
+        <div class="library-head"><h3>跨领域专题</h3><a href="study.html">十三份讲义 ↗</a></div>
+        <div class="subject-row"><h4>电路与信息</h4><div><a href="study.html#工程数学" data-find="工程数学 微分方程 555 充电 电容">工程数学</a><a href="study.html#自动控制" data-find="自动控制 采样 反馈 收敛 振荡">自动控制</a><a href="study.html#信号处理" data-find="信号处理 波形 滤波 频率">信号处理</a><a href="study.html#人工智能与机器学习" data-find="人工智能与机器学习 训练 模型 传感器 数据 AI">人工智能与机器学习</a></div></div>
+        <div class="subject-row"><h4>结构与制造</h4><div><a href="study.html#工程力学" data-find="工程力学 受力图 肩 力矩">工程力学</a><a href="study.html#机械原理与机构学" data-find="机械原理与机构学 可达性 运动学 踝">机械原理与机构学</a><a href="study.html#材料科学" data-find="材料科学 变形 强度 刚度 拉伸">材料科学</a><a href="study.html#热力学与流体力学" data-find="热力学与流体力学 风口 散热 温升">热力学与流体力学</a><a href="study.html#制造与可靠性工程" data-find="制造与可靠性工程 孔 销 公差 寿命 CNC">制造与可靠性工程</a></div></div>
+        <div class="subject-row"><h4>设计与验证</h4><div><a href="study.html#测量与实验设计" data-find="测量与实验设计 统计 数据 误差 容差">测量与实验设计</a><a href="study.html#系统工程" data-find="系统工程 接口 需求 机器人 验收">系统工程</a><a href="study.html#工业设计与人机工程" data-find="工业设计与人机工程 布局 操作 手势 控制器">工业设计与人机工程</a><a href="study.html#创新与科学研究方法" data-find="创新与科学研究方法 设计 反例 对照 创造 提示灯">创新与科学研究方法</a></div></div>
+      </div>
+    </div>
+    <div class="note-links">
+      <a href="#catalog">实验目录 ↗</a>
+      <a href="feedback-control.html" data-find="反馈实验 自动控制 RC 采样">离线反馈实验 ↗</a>
+      <a href="study.html#record" data-find="练习 记录 模板 笔记">练习记录模板 ↗</a>
+      <a href="#arts">六维工程 ↗</a>
+    </div>
+  </section>
+
+
+  <section id="arts" class="section" aria-labelledby="arts-title">
+    <div class="folio">
+      <h2 id="arts-title"><span>03</span>六维工程</h2>
+      <a href="roadmap.html#卷三--六路技艺" class="link">六个领域怎样协作 ↗</a>
+    </div>
+    <div class="abilities">
+      <div class="plot-wrap">
+        <div class="compass" id="compass">
+          <svg viewBox="0 0 500 396" aria-hidden="true">
+            <g id="record-lines" fill="none">
+              <circle cx="250" cy="198" r="139" stroke="#bfcabf" stroke-dasharray="1 6"/>
+              <path d="M250 59 370.38 128.5V267.5L250 337 129.62 267.5V128.5Z" stroke="#839a8b"/>
+              <g stroke="#a9b8aa" stroke-dasharray="4 5">
+                <path d="M250 59V337M129.62 128.5 370.38 267.5M129.62 267.5 370.38 128.5"/>
+              </g>
+              <path id="axis-focus" stroke="#276653" stroke-width="2.5"/>
+              <circle cx="250" cy="198" r="65" fill="#f5f5eb" stroke="#89a08e"/>
+              <circle cx="250" cy="198" r="59" stroke="#c5cfc1"/>
+              <g fill="#204d40" text-anchor="middle">
+                <text id="active-axis" x="250" y="198" font-size="29" font-family="var(--font-display)">电子</text>
+                <text x="250" y="222" font-size="14" font-family="var(--font-label)" letter-spacing="2">练习方向</text>
+              </g>
+            </g>
+          </svg>
+          <div class="axes" role="group" aria-label="选择工程领域">
+            <button type="button" class="domain-btn" data-axis="0" aria-pressed="false" aria-controls="domain-detail">软件<small>逻辑门</small></button>
+            <button type="button" class="domain-btn" data-axis="1" aria-pressed="false" aria-controls="domain-detail">嵌入式<small>引脚与程序</small></button>
+            <button type="button" class="domain-btn" data-axis="2" aria-pressed="true" aria-controls="domain-detail">电子<small>定时波形</small></button>
+            <button type="button" class="domain-btn" data-axis="3" aria-pressed="false" aria-controls="domain-detail">机械<small>运动与力矩</small></button>
+            <button type="button" class="domain-btn" data-axis="4" aria-pressed="false" aria-controls="domain-detail">CNC<small>公差与装配</small></button>
+            <button type="button" class="domain-btn" data-axis="5" aria-pressed="false" aria-controls="domain-detail">强电<small>控制原理</small></button>
+          </div>
+        </div>
+        <p class="caption">选一个工程领域，从一个可验证的问题开始。</p>
+      </div>
+      <article id="domain-detail" aria-live="polite">
+        <div class="domain-title"><h3 id="domain-name">电子</h3><span id="priority">当前主线</span></div>
+              <div class="domain-record" id="domain-software" hidden>
+          <p>从两个开关出发，电路怎样完成一次判断？</p><dl><div><dt>试一试</dt><dd>列出异或门的四种输入，先写下输出，再用实验逐行验证。</dd></div></dl>
+          <div class="inline-links"><a href="#logic">试试异或门 ↗</a><a href="foundations.html#computer-science">计算机科学 ↗</a></div>
+        </div>
+        <div class="domain-record" id="domain-embedded" hidden>
+          <p>按钮的电压如何变成一条程序读到的数字？</p><dl><div><dt>试一试</dt><dd>对照电路和程序执行顺序，观察引脚、寄存器与指示灯。</dd></div></dl>
+          <div class="inline-links"><a href="circuit-to-code.html">从电路到代码 ↗</a><a href="study.html#信号处理">信号处理 ↗</a></div>
+        </div>
+        <div class="domain-record" id="domain-electronics">
+          <p>电容加倍时，灯亮和熄灭的时间都会加倍吗？</p><dl><div><dt>试一试</dt><dd>先估算两个时长，再拖动波形游标，比较相同时刻的电压。</dd></div></dl>
+          <div class="inline-links"><a href="#practice">闪灯实验 ↗</a><a href="study.html#工程数学">工程数学 ↗</a></div>
+        </div>
+        <div class="domain-record" id="domain-mechanical" hidden>
+          <p>同一个杯子，为什么屈肘后肩膀会轻松一些？</p><dl><div><dt>试一试</dt><dd>保持上臂水平，比较两种姿势下杯子重力线到肩轴的水平距离。</dd></div></dl>
+          <div class="inline-links"><a href="#arm">取杯回放 ↗</a><a href="study.html#工程力学">工程力学 ↗</a></div>
+        </div>
+        <div class="domain-record" id="domain-cnc" hidden>
+          <p>孔和销的标称尺寸一致，实际一定能装进去吗？</p><dl><div><dt>试一试</dt><dd>分别找出最小孔径与最大销径，计算最小间隙。实际加工需具备培训和现场条件。</dd></div></dl>
+          <div class="inline-links"><a href="study.html#制造与可靠性工程">公差练习 ↗</a><a href="study.html#材料科学">材料科学 ↗</a></div>
+        </div>
+        <div class="domain-record" id="domain-power" hidden>
+          <p>只用离线模型，如何看出控制回路在反复纠偏？</p><dl><div><dt>试一试</dt><dd>改变反馈实验的采样间隔，比较两条响应曲线。强电实操需在正规培训及授权场景中进行。</dd></div></dl>
+          <div class="inline-links"><a href="feedback-control.html">低压反馈模型 ↗</a><a href="study.html#自动控制">自动控制 ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="journey" aria-labelledby="journey-title">
+    <div class="folio">
+      <h2 id="journey-title"><span>04</span>成长路线</h2>
+      <a class="link" href="roadmap.html" data-find="六边形工程师 七卷 修行纲领 学习路线">读完整路线 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+    <div class="route">
+      <aside>
+        <h3>有了想做的东西，从哪开始？</h3>
+        <p>先写下谁会用它，想看见什么效果。再挑出一个最没把握的想法，做一次能分出对错的小实验。</p>
+        <div class="inline-links">
+          <a href="roadmap.html#自主作品怎样开始" data-find="自主构想 作品 原理 方案 验证">自主作品怎样开始 ↗</a>
+          <a href="study.html#record" data-find="记录构想 作品入口">构想记录模板 ↗</a>
+        </div>
+        <p class="caption">从基础开始练，可以顺着<a href="roadmap.html#卷四--主线行程">阶段 A 至 F</a> 找到当前需要的知识。强电实操须进入正规培训体系。</p>
+      </aside>
+      <div class="stages">
+      <details class="road-detail">
+        <summary><span>A</span><h3>电学与电路基础</h3><small>电荷 · 电场 · 电阻 · 波形</small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div>
+          <dl>
+            <div><dt>开始前</dt><dd>先确认低压实验、仪表与限流条件。</dd></div>
+            <div><dt>留下</dt><dd>电阻网络计算与核对记录，解释分压负载和 RC 趋势。</dd></div>
+            <div><dt>自检</dt><dd>能连贯解释电压、电流、能量与参考点。未通过的节点继续练习。</dd></div>
+          </dl>
+          <a href="roadmap.html#阶段-a电学与电路基础" class="ink-link" data-find="阶段 A 电学与电路基础 电荷 · 电场 · 电阻 · 波形">阅读阶段 A 的完整要求 ↗</a>
+        </div>
+      </details>
+      <details class="road-detail">
+        <summary><span>B</span><h3>半导体与基础器件</h3><small>晶格 · 载流子 · PN 结</small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div>
+          <dl>
+            <div><dt>开始前</dt><dd>阶段 A 核心概念已验证。</dd></div>
+            <div><dt>留下</dt><dd>材料结构与器件行为图解，核对极性、参数与限流验证。</dd></div>
+            <div><dt>自检</dt><dd>能从结构解释曲线与现象，补齐目标电路所需器件知识。</dd></div>
+          </dl>
+          <a href="roadmap.html#阶段-b半导体与基础器件" class="ink-link" data-find="阶段 B 半导体与基础器件 晶格 · 载流子 · PN 结">阅读阶段 B 的完整要求 ↗</a>
+        </div>
+      </details>
+      <details class="road-detail">
+        <summary><span>C</span><h3>功能电路与原理图验证</h3><small>选型 · 计算 · 面包板</small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div>
+          <dl>
+            <div><dt>开始前</dt><dd>基础器件已理解，目标功能分支所需原理具备。</dd></div>
+            <div><dt>留下</dt><dd>完整料号与手册、带单位计算、仿真与面包板测量。</dd></div>
+            <div><dt>自检</dt><dd>能解释每个元件用途，关键参数及异常状态已有依据。</dd></div>
+          </dl>
+          <a href="roadmap.html#阶段-c功能电路与原理图验证" class="ink-link" data-find="阶段 C 功能电路与原理图验证 选型 · 计算 · 面包板">阅读阶段 C 的完整要求 ↗</a>
+        </div>
+      </details>
+      <details class="road-detail">
+        <summary><span>D</span><h3>PCB 与跨域集成</h3><small>检查 · 制造 · 实测</small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div>
+          <dl>
+            <div><dt>开始前</dt><dd>目标电路已理解并验证。符号与封装映射待逐项核对。</dd></div>
+            <div><dt>留下</dt><dd>原理图、PCB、BOM、ERC／DRC 记录、制造预览与首次上电记录。</dd></div>
+            <div><dt>自检</dt><dd>文件、实物与测量一致，接口与尺寸稳定后加入机械。</dd></div>
+          </dl>
+          <a href="roadmap.html#阶段-dpcb-与跨域集成" class="ink-link" data-find="阶段 D PCB 与跨域集成 检查 · 制造 · 实测">阅读阶段 D 的完整要求 ↗</a>
+        </div>
+      </details>
+      <details class="road-detail">
+        <summary><span>E</span><h3>机械与 CNC 扩展</h3><small>尺寸 · 工艺 · 装配</small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div>
+          <dl>
+            <div><dt>开始前</dt><dd>对象实际尺寸明确。CNC 实操另需培训、机器与场地。</dd></div>
+            <div><dt>留下</dt><dd>模型、工程图、工艺设定、尺寸与装配验证。</dd></div>
+            <div><dt>自检</dt><dd>根据具体加工需求展开。委托加工不能替代本人操作验收。</dd></div>
+          </dl>
+          <a href="roadmap.html#阶段-e机械与-cnc-扩展相关基础与场地具备后" class="ink-link" data-find="阶段 E 机械与 CNC 扩展 尺寸 · 工艺 · 装配">阅读阶段 E 的完整要求 ↗</a>
+        </div>
+      </details>
+      <details class="road-detail">
+        <summary><span>F</span><h3>强电电气</h3><small>理论持续 · 实操单独准入</small><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div>
+          <dl>
+            <div><dt>开始前</dt><dd>理论可提前。市电实操进入正规培训与授权场景。</dd></div>
+            <div><dt>留下</dt><dd>培训、理论与实操考试、取证，以及经批准的任务记录。</dd></div>
+            <div><dt>自检</dt><dd>按强电独立标准认定等级。PLC 仿真不能替代培训与取证。</dd></div>
+          </dl>
+          <a href="roadmap.html#阶段-f强电电气理论持续实操单独准入" class="ink-link" data-find="阶段 F 强电电气 理论持续 · 实操单独准入">阅读阶段 F 的完整要求 ↗</a>
+        </div>
+      </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="shell">
+  <div class="endnotes">
+    <nav class="inline-links" aria-label="继续探索"><a href="#catalog">实验目录</a><a href="foundations.html">共同科学基础</a><a href="study.html">专题导学</a><a href="roadmap.html">成长路线</a></nav>
+    <small class="small">封面为 AI 构想草图，实验为教学模型。</small>
+  </div>
+  <div class="bottom"><span>天地万物，皆有其理。</span><small>六边形工程师 · 研习手记</small><a href="#top">回到页首 ↑</a></div>
+</footer>
+
+<dialog id="finder" aria-labelledby="find-title">
+  <div class="search-field">
+    <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+    <label id="find-title" for="query">检索</label>
+    <input id="query" type="search" autocomplete="off" placeholder="试试「机器人」或「电容」" autofocus>
+    <button id="dismiss" type="button" aria-label="关闭检索"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <p id="tally" role="status"></p>
+  <div id="results"></div>
+</dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+function svgPart(name, attributes, text) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg',name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// Ideal 555 in steady state. Match the original project's ln(2) timing law.
+// Snap points at exact thresholds in addition to the regular samples.
+function timingExperiment() {
+  const chart = $('phase-plot'), thumb = $('playhead'), play = $('play');
+  const span = thumb.max / 1000, rail = 5, left = 47, top = 15, base = 104;
+  const y = volts => base - (volts - rail/3) * (base-top) / (rail/3);
+  const x = seconds => left + seconds/span * (right - left);
+  let right, width, charge, discharge, high, low, period, frame = 0, start;
+  function at(t) {
+    const phase = t % period;
+    const on = phase < high;
+    const voltage = on
+      ? rail - 2*rail/3 * Math.exp(-phase/charge)
+      : 2*rail/3 * Math.exp(-(phase-high)/discharge);
+    return {on,voltage};
+  }
+  function read() {
+    const t = thumb.valueAsNumber / 1000;
+    const {on,voltage} = at(t);
+    const time = t.toFixed(3)+' s', v = voltage.toFixed(2)+' V';
+    $('cursor').setAttribute('d','M'+x(t)+' 6V'+(base+4));
+    $('probe').setAttribute('cx',x(t));
+    $('probe').setAttribute('cy',y(voltage));
+    const lamp = $('lamp');
+    lamp.classList.toggle('on',on);
+    const label = on ? '充电 · 灯亮' : '放电 · 灯灭';
+    if (lamp.textContent !== label) lamp.textContent = label;
+    $('reading').textContent = time+' · '+v;
+    thumb.setAttribute('aria-valuetext',time+'，'+v+'，'+label);
+  }
+  function plot() {
+    width = Math.max(220,chart.clientWidth);
+    right = width - 20;
+    chart.setAttribute('viewBox','0 0 '+width+' 136');
+    const grid = $('grid');
+    grid.replaceChildren();
+    const rule = (x1,y1,x2,y2,major) => grid.append(svgPart('line',{
+      x1,y1,x2,y2,stroke:major?'#91aa9c':'#d1ddd0','stroke-width':major?1:0.65,'stroke-dasharray':major?'4 3':'none'
+    }));
+    for (let i=0; i<=8; ++i) {
+      const yy = top + (base-top)*i/8;
+      rule(left,yy,right,yy,i===0||i===8);
+    }
+    for (let i=0; i<=22; ++i) {
+      const xx = x(i/10);
+      rule(xx,top,xx,base,false);
+      if (i%(width<370?10:5)===0) grid.append(svgPart('text',{x:xx,y:127,fill:'currentColor','text-anchor':'middle'},(i/10).toFixed(1)));
+    }
+    grid.append(svgPart('text',{x:width-9,y:127,fill:'currentColor','text-anchor':'end'},'s'));
+    for (const v of [rail/3,2*rail/3]) grid.append(svgPart('text',{
+      x:left-7,y:y(v)+4,fill:'currentColor','text-anchor':'end'
+    },v.toFixed(2)));
+    const times = Array.from({length:441},(_, i)=>span*i/440);
+    for (let t=0; t<span; t+=period) {
+      times.push(t);
+      if (t+high<span) times.push(t+high);
+    }
+    const points = times.sort((a,b)=>a-b).map(t=>x(t).toFixed(2)+' '+y(at(t).voltage).toFixed(2));
+    const path = 'M'+points.join(' L');
+    $('wave').setAttribute('d',path);
+    $('wave-fill').setAttribute('d',path+'V'+base+'H'+left+'Z');
+    read();
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame=0;
+    play.querySelector('span').textContent='播放';
+    play.querySelector('use').setAttribute('href','#start-icon');
+  }
+  function animate(now) {
+    const ms = Math.round(now-start);
+    thumb.value = Math.min(ms, Number(thumb.max));
+    read();
+    if (ms >= Number(thumb.max)) stop();
+    else frame = requestAnimationFrame(animate);
+  }
+  play.addEventListener('click',()=>{
+    if (frame) return stop();
+    if (thumb.value===thumb.max) thumb.value=0;
+    start=performance.now()-thumb.valueAsNumber;
+    play.querySelector('span').textContent='暂停';
+    play.querySelector('use').setAttribute('href','#pause-icon');
+    frame=requestAnimationFrame(animate);
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()});
+  thumb.addEventListener('input',()=>{stop();read()});
+  function scrub(e) {
+    const t = (e.clientX-chart.getBoundingClientRect().left-left)/(right-left);
+    thumb.value = Math.max(0,Math.min(Number(thumb.max),Math.round(t*Number(thumb.max))));
+    read();
+  }
+  chart.addEventListener('pointerdown', e=>{
+    if (e.button!==0) return;
+    stop();chart.setPointerCapture(e.pointerId);scrub(e);
+  });
+  chart.addEventListener('pointermove',e=>{if(chart.hasPointerCapture(e.pointerId)) scrub(e)});
+  const options=all('[data-cap]');
+  function setCap(cap) {
+    stop();
+    for (const b of options) b.setAttribute('aria-pressed',String(+b.dataset.cap===cap));
+    charge = (10+68)*cap/1000;
+    discharge = 68*cap/1000;
+    high = charge*Math.LN2;
+    low = discharge*Math.LN2;
+    period = high + low;
+    for (const [id,t] of [['on-time',high],['off-time',low],['period',period]]) $(id).textContent=t.toFixed(3)+' s';
+    $('formula').textContent='T = ln(2) × (10 kΩ + 2 × 68 kΩ) × '+cap+' µF ≈ '+period.toFixed(3)+' s。电容加倍时，亮与灭都要花两倍的时间，闪烁频率减半。';
+    plot();
+  }
+  for (const b of options) b.addEventListener('click',()=>setCap(+b.dataset.cap));
+  const show=all('.calc-toggle')[0];
+  show.addEventListener('click',()=>{
+    $('derivation').hidden=!$('derivation').hidden;
+    show.setAttribute('aria-expanded',String(!$('derivation').hidden));
+  });
+  setCap(10);
+  new ResizeObserver(plot).observe(chart);
+}
+timingExperiment();
+
+
+// Three small studies. The numerical and test records linked below remain the originals.
+function projectStudies() {
+  const angle=$('bend');
+  function bend() {
+    const degrees=angle.valueAsNumber;
+    const radians=degrees*Math.PI/180;
+    const x=174-134*Math.sin(radians), y=36+134*Math.cos(radians);
+    $('leg').setAttribute('transform','rotate('+degrees+' 174 36)');
+    $('arc').setAttribute('d','M174 170A134 134 0 0 1 '+x+' '+y);
+    $('knee-guide').setAttribute('d','M'+x+' 36V'+y+'H174');
+    $('ankle-text').setAttribute('x',x-26);
+    $('ankle-text').setAttribute('y',y+5);
+    $('back').textContent=(374*Math.sin(radians)).toFixed(1);
+    $('rise').textContent=(374*(1-Math.cos(radians))).toFixed(1);
+    $('back-ratio').textContent=(100*Math.sin(radians)).toFixed(1)+'%';
+    $('degrees').textContent=degrees+'°';
+    angle.setAttribute('aria-valuetext',degrees+' 度，后移 '+$('back').textContent+' 毫米，抬高 '+$('rise').textContent+' 毫米');
+  }
+  angle.addEventListener('input',bend);
+  bend();
+  const replay=$('replay'), view=$('arm-view');
+  const assembly=view.getAttribute('src');
+  const movie='cup.gif';
+  replay.addEventListener('click',()=>{
+    const run=replay.getAttribute('aria-pressed')!=='true';
+    replay.setAttribute('aria-pressed',String(run));
+    replay.querySelector('span').textContent=run?'返回装配图':'回放取杯动作';
+    replay.querySelector('use').setAttribute('href',run?'#close':'#start-icon');
+    view.src=run?movie:assembly;
+    view.alt=run?'机械臂取杯仿真回放':'固定肩座机械臂的数字装配';
+  });
+  const inputs=[$('bit-a'),$('bit-b')];
+  for (const input of inputs) input.addEventListener('click',()=>{
+    const active=input.getAttribute('aria-pressed')!=='true';
+    input.setAttribute('aria-pressed',String(active));
+    input.querySelector('b').textContent=Number(active);
+    const [a,b]=inputs.map(btn=>Number(btn.getAttribute('aria-pressed')==='true'));
+    $('bit-out').textContent=a^b;
+    $('bit-out').classList.toggle('off',a===b);
+    all('.truth tbody tr').forEach((row,i)=>row.classList.toggle('highlight',i===2*a+b));
+  });
+  const catalog=$('catalog');
+  function reveal() {
+    if (location.hash==='#catalog') catalog.open=true;
+  }
+  document.addEventListener('click',event=>{
+    if(event.target.closest('a[href="#catalog"]')) catalog.open=true;
+  });
+  window.addEventListener('hashchange',reveal);
+  reveal();
+}
+projectStudies();
+
+
+function engineeringRecord() {
+  const axes=all('.domain-btn'),records=all('.domain-record');
+  let selected=2;
+  function select(i) {
+    selected=i;
+    axes.forEach((btn,j)=>{
+      btn.setAttribute('aria-pressed',i===j);
+      records[j].hidden=i!==j;
+    });
+    const r=139,theta=i*2*Math.PI/axes.length;
+    $('axis-focus').setAttribute('d','M250 198L'+(250+r*Math.sin(theta))+' '+(198-r*Math.cos(theta)));
+    $('active-axis').textContent=$('domain-name').textContent=axes[i].firstChild.textContent.trim();
+    $('priority').hidden=i!==2;
+  }
+  function choose(i) {
+    select(i);
+    if(location.hash==='#arts' || location.hash.startsWith('#domain-')) {
+      history.replaceState(history.state,'','#'+records[i].id);
+    }
+  }
+  axes.forEach((btn,i)=>{
+    btn.addEventListener('click',()=>choose(i));
+    btn.addEventListener('keydown',event=>{
+      const step={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[event.key];
+      if(!step) return;
+      event.preventDefault();
+      choose((i+step+axes.length)%axes.length);
+      axes[selected].focus({preventScroll:true});
+    });
+  });
+  function linkedRecord() {
+    const index=records.findIndex(record=>record.id===location.hash.slice(1));
+    if(index<0) return;
+    select(index);
+    $('arts').scrollIntoView({behavior:'instant'});
+  }
+  select(selected);
+  window.addEventListener('hashchange',linkedRecord);
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#domain-"]');
+    if(link && link.hash===location.hash && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      linkedRecord();
+    }
+  });
+  if(location.hash.startsWith('#domain-')) {
+    linkedRecord();
+    window.addEventListener('load',linkedRecord,{once:true});
+  }
+}
+engineeringRecord();
+
+function pageNavigation() {
+  const menu=$('chapters'), trigger=all('.menu-toggle')[0];
+  const tabs=all('a',menu), sections=tabs.map(link=>$(link.hash.slice(1)));
+  const mast=all('.mast')[0];
+  function expand(open) {
+    menu.classList.toggle('visible',open);
+    trigger.setAttribute('aria-expanded',open);
+    trigger.querySelector('use').setAttribute('href',open?'#close':'#menu');
+  }
+  trigger.addEventListener('click',event=>{
+    const open=!menu.classList.contains('visible');
+    expand(open);
+    if(open && event.detail===0) tabs[0].focus();
+  });
+  document.addEventListener('click',event=>{
+    if(menu.classList.contains('visible') && !trigger.contains(event.target)) expand(false);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && menu.classList.contains('visible')) {
+      expand(false);
+      trigger.focus();
+    }
+  });
+  document.addEventListener('focusin',event=>{
+    if(!mast.contains(event.target)) expand(false);
+  });
+  matchMedia('(max-width:925px)').addEventListener('change',()=>expand(false));
+  let last=-1;
+  function markSection() {
+    const top=mast.offsetHeight+80;
+    let active=-1;
+    sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<top) active=i});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) active=tabs.length-1;
+    if(active===last) return;
+    tabs.forEach((link,i)=>{
+      if(active===i) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    last=active;
+  }
+  window.addEventListener('scroll',markSection,{passive:true});
+  new ResizeObserver(markSection).observe(document.body);
+  markSection();
+}
+pageNavigation();
+
+// 从静态入口生成索引，离线打开时无需读取其他文件。
+function localSearch() {
+  const dialog=$('finder'), query=$('query'), results=$('results');
+  const entries=new Map();
+  function add(href,kind,title,more) {
+    if(!entries.has(href)) entries.set(href,{href,kind,title,words:''});
+    entries.get(href).words+=(' '+kind+' '+title+' '+more).toLowerCase();
+  }
+  add('#practice','实验','电容加倍，灯会怎样闪？','今日实验 电子 电容 555 闪灯 LED 波形');
+  add('#robot','实验','拖动右膝，观察脚踝的轨迹','人形机器人 机械 屈膝 角度');
+  add('#arm','回放','固定肩机械臂取杯','仿生机器人 取杯 力矩');
+  add('#logic','实验','切换异或门的两个输入','逻辑门 XOR 软件 nand2tetris');
+  add('#catalog','作品','实验目录','项目 目录');
+  add('#arts','领域','六维工程','工程领域 练习方向');
+  const axisButtons=all('.domain-btn');
+  all('.domain-record').forEach((record,i)=>{
+    const name=axisButtons[i].firstChild.textContent.trim();
+    add('#'+record.id,'领域',name+' · 练习方向',name+' 学科 '+record.querySelector('p').textContent);
+  });
+  const groups=[
+    ['#catalog li','作品'],['.book-row','基础'],['.subject-row','专题'],
+    ['.domain-record','领域'],['#journey','路线'],['.exhibits','作品'],['#practice','实验']
+  ];
+  for(const a of all('a[data-find]')) {
+    const {find}=a.dataset;
+    const kind=groups.find(([selector])=>a.closest(selector))?.[1]||'索引';
+    let title=(a.querySelector('b')||a).textContent.replace('↗','').trim();
+    if(a.closest('#catalog li')) title=title.replace(/^\d\d/,'');
+    const stage=a.closest('.road-detail');
+    if(stage) title='阶段 '+stage.querySelector('summary span').textContent+' · '+stage.querySelector('h3').textContent;
+    if(a.closest('.domain-record')) title=find.split(' ')[0]+(find.includes('学习领域')?'领域':'');
+    if(a.closest('#arm')) title='机械臂 · '+title;
+    if(a.closest('#robot')) title='人形机器人 · '+title;
+    if(a.closest('#practice')) title='工程数学 · 555 充放电推导';
+    add(a.getAttribute('href'),kind,title,find+' '+(a.closest('li')?.querySelector('p')?.textContent||''));
+  }
+  function update() {
+    const terms=query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const matching=[...entries.values()].filter(entry=>terms.every(t=>entry.words.includes(t)));
+    $('tally').textContent=matching.length?(terms.length?'找到 '+matching.length+' 个入口':'作品、学科与路线 · '+matching.length+' 个入口'):'没有匹配项，试试更短的关键词。';
+    results.replaceChildren();
+    for(const {href,kind,title} of matching) {
+      const link=document.createElement('a'), tag=document.createElement('span');
+      tag.textContent=kind;
+      link.href=href;
+      link.append(tag,title);
+      results.append(link);
+    }
+    results.scrollTop=0;
+  }
+  function open() {
+    if(!dialog.open) {
+      query.value='';
+      update();
+      dialog.showModal();
+    }
+    query.focus();
+    query.select();
+  }
+  all('.search-toggle')[0].addEventListener('click',open);
+  $('dismiss').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if(event.target.closest('a') || event.target===dialog) dialog.close();
+  });
+  query.addEventListener('input',update);
+  window.addEventListener('keydown',event=>{
+    if(event.isComposing) return;
+    if((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='k') {
+      event.preventDefault();
+      open();
+    }
+    if(!dialog.open) return;
+    if(event.key==='Enter' && event.target===query) {
+      event.preventDefault();
+      results.firstElementChild?.click();
+    }
+    if(!['ArrowDown','ArrowUp'].includes(event.key)) return;
+    const links=[query,...all('a',results)];
+    const index=links.indexOf(event.target);
+    if(index<0) return;
+    event.preventDefault();
+    const next=(index+links.length+(event.key==='ArrowDown'?1:-1))%links.length;
+    links[next].focus();
+  });
+}
+localSearch();
+</script>
+</body>
+</html>

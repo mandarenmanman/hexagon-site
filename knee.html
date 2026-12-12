@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>右膝屈伸 · 踝关节轨迹</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18363f;--muted:#536d72;--edge:#d2dfdc;--teal:#007569;--orange:#b55117}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1060px,92%);margin:auto}
+nav,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:17px 0;color:var(--muted);font-size:14px}
+nav strong{letter-spacing:.06em;color:var(--ink)}
+a{color:var(--teal);text-underline-offset:4px}
+main{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(340px,1fr);margin-bottom:32px;background:white;border:1px solid var(--edge);border-radius:16px;overflow:hidden;box-shadow:0 10px 34px #163d3709}
+figure{margin:0;display:grid;place-items:center;background:#fafcfb;border-right:1px solid var(--edge)}
+svg{display:block;width:100%;max-height:740px;font:32px "Microsoft YaHei",sans-serif;fill:var(--ink);user-select:none}
+#ankle{cursor:grab;touch-action:none}
+#ankle:active{cursor:grabbing}
+section{padding:clamp(22px,3vw,40px);align-self:center;min-width:0}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(26px,3vw,35px);line-height:1.3;letter-spacing:.04em}
+h2,label{font-size:17px;font-weight:650}
+p{color:var(--muted);font-size:14px;margin-top:8px}
+.angle{margin-top:20px}
+#theta{color:var(--teal);font-size:30px;font-weight:650;line-height:1.25}
+input{display:block;width:100%;height:34px;margin:4px 0;accent-color:var(--teal);cursor:pointer}
+button{flex:1;min-height:42px;border:1px solid var(--edge);border-radius:7px;background:white;color:var(--ink);font:inherit;cursor:pointer}
+button:hover{background:#edf6f2}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #c76727;outline-offset:3px}
+.readings{margin:24px 0 20px;padding:20px 0;border-block:1px solid var(--edge)}
+.unit{font-size:13px;color:var(--muted)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+dt{font-size:14px;color:var(--muted)}
+dd{font:600 clamp(24px,2.6vw,31px)/1.35 Consolas,monospace;color:var(--teal)}
+.delta{padding:9px 13px;background:#eff5f2;border-radius:6px}
+.delta dd{font-size:21px;color:var(--ink)}
+.formula{font:16px/1.7 Consolas,monospace;margin:8px 0}
+.limit{font-size:13px;margin-top:16px}
+@media(max-width:760px){
+  main{display:block}
+  nav{font-size:13px;padding:12px 0}
+  figure{border-right:0;border-bottom:1px solid var(--edge)}
+  svg{height:clamp(340px,48dvh,500px)}
+  section{padding:18px}
+  .angle{margin-top:12px}
+  .readings{margin:18px 0;padding:16px 0}
+}
+@media(max-width:370px){nav strong{display:none}nav .links{width:100%}section{padding:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="项目导航">
+  <strong>人形机器人</strong>
+  <div class="links"><a href="study.html#机械原理与机构学">查看几何推导</a><a href="index.html#robot">回到手记 ↗</a></div>
+</nav>
+<main>
+<figure>
+  
+  <svg id="drawing" viewBox="0 0 900 1070" role="img" aria-labelledby="diagramTitle diagramNote">
+    <title id="diagramTitle">右腿侧视图，髋和膝固定，踝沿四分之一圆弧移动</title>
+    <desc id="diagramNote">向右为前，向上为高。可拖动橙色踝点或使用屈膝角滑块。图中长度单位为毫米。</desc>
+    <defs>
+      <pattern id="grid" width="100" height="100" x="50" y="74" patternUnits="userSpaceOnUse">
+        <path d="M100 0H0V100" fill="none" stroke="#dfe8e5" stroke-width="2"/>
+      </pattern>
+      <pattern id="hatch" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M0 20L20 0" stroke="#a2b6b3" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <rect x="50" y="34" width="800" height="940" fill="url(#grid)"/>
+    <path d="M50 974H850" stroke="#637f80" stroke-width="3"/>
+    <rect x="50" y="976" width="800" height="18" fill="url(#hatch)"/>
+    <g font-size="30" fill="#536d72">
+      <text x="54" y="1040">地面 · z = 0</text>
+      <text x="846" y="1040" text-anchor="end">每格 100 mm</text>
+      <text x="76" y="86" font-weight="bold">右侧视图</text>
+      <text x="76" y="131">x = −97 mm</text>
+      <path d="M100 205V328H225 M88 225L100 205L112 225 M205 316L225 328L205 340" fill="none" stroke="#536d72" stroke-width="4"/>
+      <text x="127" y="224">+z 上</text>
+      <text x="240" y="337">+y 前</text>
+    </g>
+    
+    <path d="M176 529H550V903" fill="none" stroke="#a0b7b4" stroke-width="3" stroke-dasharray="11 10"/>
+    <path d="M550 903A374 374 0 0 1 176 529" fill="none" stroke="#b55117" stroke-width="4" stroke-dasharray="8 9"/>
+    <path id="travel" fill="none" stroke="#b55117" stroke-width="5"/>
+    <path id="sector" fill="#bee4da" stroke="#007569" stroke-width="3"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M550 60V529" stroke="#244654" stroke-width="40"/>
+      <path d="M550 109V480" stroke="#66838e" stroke-width="5"/>
+      <line id="shin" x1="550" y1="529" stroke="#007569" stroke-width="36"/>
+    </g>
+    <g fill="#fafcfb" stroke="#244654" stroke-width="10">
+      <circle cx="550" cy="60" r="28"/><circle cx="550" cy="529" r="32"/>
+    </g>
+    <g fill="#244654">
+      <circle cx="550" cy="60" r="7"/><circle cx="550" cy="529" r="9"/>
+      <text x="608" y="72">髋 · 914 mm</text>
+      <text x="608" y="541">膝 · 445 mm</text>
+      <text x="608" y="915">伸直 · 71 mm</text>
+    </g>
+    <g font-size="30">
+      <text x="606" y="280">大腿</text>
+      <text x="606" y="324" font-weight="bold">469 mm</text>
+      <text x="606" y="700" fill="#007569">小腿</text>
+      <text x="606" y="744" fill="#007569" font-weight="bold">374 mm</text>
+    </g>
+    <g id="ankle" fill="#b55117">
+      <circle r="49" fill="transparent"/>
+      <circle r="32" fill="#fff5e9" stroke="#b55117" stroke-width="8"/>
+      <circle r="12"/>
+      <text x="-54" y="12" text-anchor="end" stroke="#fafcfb" stroke-width="10" paint-order="stroke" font-weight="bold">踝</text>
+    </g>
+  </svg>
+</figure>
+<section>
+  <h1>右膝屈伸</h1>
+  <p>大腿保持竖直。拖动橙色踝点或滑块，观察脚踝向后移动的同时升高了多少。</p>
+  <div class="row angle"><label for="angle">屈膝角 θ</label><output id="theta" for="angle"></output></div>
+  <input id="angle" type="range" min="0" max="90" step="1" value="45">
+  <div class="row" role="group" aria-label="预设屈膝角">
+    <button data-angle="0">0°</button><button data-angle="45">45°</button><button data-angle="90">90°</button>
+  </div>
+  <div class="readings">
+    <div class="row"><h2>右踝位置</h2><span class="unit">单位 mm</span></div>
+    <dl>
+      <div><dt>前后坐标 y</dt><dd id="y"></dd></div>
+      <div><dt>离地高度 z</dt><dd id="z"></dd></div>
+      <div class="delta"><dt>向后移动</dt><dd id="back"></dd></div>
+      <div class="delta"><dt>向上抬高</dt><dd id="rise"></dd></div>
+    </dl>
+  </div>
+  <h2>从伸直位置算起</h2>
+  <p>伸直时右踝离地 71 mm。向前为正，所以屈膝后 y 为负，抬高量为当前高度减去 71 mm。</p>
+  <div class="formula">y = −374 × sin θ<br>z = 445 − 374 × cos θ</div>
+  <p class="limit">只计算固定膝轴下的关节中心轨迹。图中杆件宽度为示意，未检查零件碰撞、承载或整机平衡。</p>
+  <noscript>请启用 JavaScript 查看关节位置。</noscript>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const angle = byId('angle'), ankle = byId('ankle'), drawing = byId('drawing');
+const presets = document.querySelectorAll('button[data-angle]');
+const kneeX = 550, ground = 974, kneeZ = 445, kneeY = ground - kneeZ, lengthMm = 374;
+
+function render() {
+  const degrees = angle.valueAsNumber, radians = degrees * Math.PI / 180;
+  const sin = Math.sin(radians), cos = Math.cos(radians);
+  const y = -lengthMm * sin, z = kneeZ - lengthMm * cos;
+  const xScreen = kneeX + y, yScreen = ground - z;
+  byId('theta').value = degrees + '°';
+  angle.setAttribute('aria-valuetext', degrees + ' 度');
+  for (const button of presets) button.setAttribute('aria-pressed', button.dataset.angle === angle.value);
+  for (const [id, value] of Object.entries({y, z, back: -y, rise: z - (kneeZ - lengthMm)})) {
+    byId(id).textContent = value.toFixed(1);
+  }
+  ankle.setAttribute('transform', 'translate(' + xScreen + ' ' + yScreen + ')');
+  byId('shin').setAttribute('x2', xScreen);
+  byId('shin').setAttribute('y2', yScreen);
+  byId('travel').setAttribute('d', degrees ? 'M550 903 A374 374 0 0 1 ' + xScreen + ' ' + yScreen : '');
+  byId('sector').setAttribute('d', degrees ? 'M550 529 v112 A112 112 0 0 1 ' +
+    (kneeX - 112 * sin) + ' ' + (kneeY + 112 * cos) + ' Z' : '');
+}
+angle.addEventListener('input', render);
+for (const button of presets) {
+  button.onclick = () => { angle.value = button.dataset.angle; render(); };
+}
+ankle.onpointerdown = event => {
+  if (event.isPrimary && event.button === 0) ankle.setPointerCapture(event.pointerId);
+};
+ankle.onpointermove = event => {
+  if (!ankle.hasPointerCapture(event.pointerId)) return;
+  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(drawing.getScreenCTM().inverse());
+  const back = Math.max(0, kneeX - point.x), down = Math.max(0, point.y - kneeY);
+  if (Math.hypot(back, down) < 10) return;
+  angle.value = Math.round(Math.atan2(back, down) * 180 / Math.PI);
+  render();
+};
+render();
+</script>
+</body>
+</html>

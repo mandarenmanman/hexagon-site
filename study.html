@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨领域学习路线 · Hexagon Engineer</title>
+
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f34;--muted:#586c70;--rule:#dce5e1;--paper:#f5f7f3;--teal:#006958;--light:#e6f4ec;--gold:#94531c;color-scheme:light}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.87 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--teal);text-decoration-color:#9abdb3;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#074239;text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #4275b5;outline-offset:3px}
+header{border-bottom:1px solid #cfdcd5;background:#fcfdfa;position:sticky;top:0;z-index:3}
+.top,.layout{width:min(1270px,96%);margin:auto}
+.top,.brand,.tools,.meta,.turn,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{height:68px;padding-inline:14px}
+.brand{font-size:17px;letter-spacing:.025em;line-height:1.3;font-weight:700;text-decoration:none;color:var(--ink)}
+.tools{gap:22px;font-size:14px}
+.tools a{text-decoration:none}
+.tools a:hover{text-decoration:underline}
+.experiment{display:inline-flex;align-items:center;gap:7px;color:white;background:#145a50;padding:7px 14px;border-radius:9px;font-weight:600;white-space:nowrap}
+.tools .experiment:hover{background:#103e38;color:white;text-decoration:none}
+button,input{font:inherit;color:var(--ink);background:white;border:1px solid #becfc8;border-radius:8px}
+button{cursor:pointer;min-height:39px;font-size:14px;font-weight:650;padding:5px 12px}
+.layout{display:grid;grid-template-columns:253px minmax(0,1fr);gap:28px;padding:24px 14px 42px}
+aside{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 102px);overflow:auto;padding:6px 8px 12px 3px;scrollbar-width:thin}
+input{font-size:14px;padding:8px 12px;width:100%;margin:2px 0 10px}
+input::placeholder{color:#687c78}
+nav a{display:flex;align-items:center;gap:12px;padding:7px 10px;color:#34494d;text-decoration:none;border-radius:8px;font-size:14px;line-height:1.52;min-height:37px;margin-bottom:2px}
+nav a span{font:13px ui-monospace,Consolas,monospace;color:#71807c}
+nav a:hover{background:#eaf0ea}
+nav a[aria-current]{background:#d9ede4;font-weight:700;color:#095549}
+nav a[aria-current] span{color:#126558}
+nav .home{font-weight:700;margin:4px 0 9px}
+nav .home:last-child{margin:10px 0 0;border:1px solid #ccd9d3}
+aside p{font-size:14px;color:var(--muted)}
+main{min-width:0}
+article{background:#fff;border:1px solid var(--rule);padding:32px clamp(22px,4vw,56px) 36px;border-radius:16px;scroll-margin-top:82px;overflow-wrap:anywhere}
+article:focus{outline:none}
+article+article:not([hidden]){margin-top:20px}
+.enhanced article+article:not([hidden]){margin-top:0}
+.meta{font-size:13px;color:var(--teal);font-weight:650;letter-spacing:.02em}
+.meta a{font-weight:400;color:var(--muted);white-space:nowrap}
+h1,h2,h3{line-height:1.45;letter-spacing:-.018em}
+h1{font-size:clamp(25px,2.5vw,35px);margin:10px 0 6px;text-wrap:balance}
+h2{margin:34px 0 14px;font-size:22px;display:flex;align-items:flex-start;gap:10px}
+h2:before{content:"";width:4px;height:21px;flex:none;border-radius:3px;background:#38947e;margin-top:5px}
+article p{margin:16px 0}
+figure{margin:22px 0}
+figure svg{display:block;max-width:100%;height:auto;margin:auto}
+h1+p{margin:6px 0 22px;font-size:14px;color:var(--muted);padding-bottom:17px;border-bottom:1px solid var(--rule)}
+#start h1+p+p{border:1px solid #cee5d7;background:#f1f8f3;padding:16px 20px;border-radius:10px;margin:15px 0}
+article strong{color:#123f38}
+article li{margin:8px 0}
+ol,ul{padding-left:1.6em}
+li::marker{font-weight:bold;color:var(--teal)}
+.scroll{overflow-x:auto;max-width:100%;margin:16px 0;border:1px solid var(--rule);border-radius:10px;scrollbar-width:thin}
+table{width:100%;border-spacing:0;font-size:14px;line-height:1.7;min-width:475px;font-variant-numeric:tabular-nums}
+table a{font-weight:650}
+th,td{padding:10px 13px;vertical-align:top;overflow-wrap:normal}
+th{text-align:left;background:#edf3ef;color:#425752}
+td{border-top:1px solid #e6ede8}
+tr:hover td{background:#f8fbf8}
+#start table{min-width:590px}
+#start td:nth-child(1){width:31%}
+#start td:nth-child(2){width:26%}
+code{color:#1c5550;background:#eef4f0;border-radius:4px;padding:1px 4px;font:0.92em/1.7 Consolas,monospace}
+pre{font-size:14px;margin:0;background:#f8faf8;padding:15px 18px;min-width:max-content;line-height:1.6}
+pre code{background:none;color:#204748;padding:0;font-size:inherit}
+details{border:1px solid #e8ddc5;background:#fdfaf2;border-radius:9px;margin:22px 0;padding:0 18px}
+details p{font-size:15px;margin-top:4px}
+summary{padding:13px 0;color:#774319;font-weight:650;cursor:pointer}
+.turn{margin-top:18px}
+.turn a{max-width:49%;font-size:15px;text-decoration:none;color:var(--teal);padding:13px 17px;background:white;border:1px solid var(--rule);border-radius:10px;line-height:1.6}
+.turn a:last-child{text-align:right;margin-left:auto}
+.turn a:hover{border-color:var(--teal)}
+.switch{display:none}
+[hidden]{display:none!important}
+@media(max-width:890px){
+  header{position:static}
+  .top,.layout{width:100%;padding-inline:16px}
+  .top{height:60px}.brand{font-size:15px;gap:8px}.brand svg{width:29px}
+  .tools a:not(.experiment){display:none}.experiment{font-size:13px;padding:6px 10px}
+  .layout{display:block;padding-top:10px}
+  aside{max-height:none;position:static;padding:0}
+  .enhanced .switch{display:flex;margin-bottom:10px;font-size:14px;color:var(--muted)}
+  .switch button{white-space:nowrap}
+  .enhanced aside:not(.expanded) .drawer{display:none}
+  .drawer{padding:4px 6px 14px}nav a{min-height:42px}
+  article{scroll-margin-top:10px}
+}
+@media(max-width:600px){
+  .layout{padding:9px 10px 30px}
+  .top{padding-inline:12px}
+  .brand{letter-spacing:0}.experiment svg{display:none}
+  article{font-size:15px;line-height:1.85;border-radius:12px;padding:18px 15px 22px}
+  h1{font-size:25px}h2{font-size:19px;margin-top:25px}
+  h2:before{height:18px}
+  .meta{font-size:12px}
+  #start h1+p+p,details{padding-inline:12px}
+  #start table,#start tbody,#start tr,#start td{display:block;min-width:0;width:100%!important}
+  #start thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #start tr{padding:12px 14px;display:flex;flex-direction:column}
+  #start tr+tr{border-top:1px solid var(--rule)}
+  #start td{border:0;padding:0;line-height:1.6}
+  #start td:nth-child(2){order:-1;font-size:16px;padding-bottom:3px}
+  #start td:nth-child(3){font-size:13px;color:var(--muted);padding-top:3px}
+  .turn a{font-size:14px;padding:10px}
+  .switch{padding-inline:6px}
+}
+@media print{
+  header,aside,.turn,.meta{display:none}
+  body{background:white;font-size:11pt}
+  .layout{display:block;padding:0;width:100%}
+  article{padding:0;border:0}
+  .scroll{overflow:visible;break-inside:avoid}
+  table,#start table{min-width:0;font-size:9pt}th,td{padding:5px}
+  pre{font-size:9pt;white-space:pre-wrap;min-width:0}
+  h1,h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="#start"><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#145a50" d="M18 0L34 9V27L18 36L2 27V9Z"/><path fill="none" stroke="#ecfff4" stroke-width="1.8" d="M9 11L18 14L27 11V23L18 26L9 23Z M18 14V26"/></svg>六边形工程师 · 导学</a>
+    <div class="tools">
+      <a href="roadmap.html">总路线</a><a href="knee.html">右膝模型</a>
+      <a class="experiment" href="feedback-control.html"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M0 9H6L9 2L13 16L16 9H22" stroke="currentColor" stroke-width="2" fill="none"/></svg>反馈实验 ↗</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="switch"><button id="menu" aria-controls="drawer" aria-expanded="false">专题目录</button><span id="current"></span></div>
+    <div id="drawer" class="drawer">
+      <input hidden id="find" type="search" placeholder="搜索专题或问题" aria-label="搜索专题名称或开头的问题">
+      <nav aria-label="专题目录"><a href="#start" class="home">学习路线</a>
+<a href="#工程数学" data-question="电容加倍，灯会怎样闪"><span>01</span>工程数学</a>
+<a href="#测量与实验设计" data-question="1.15 s 能不能接受"><span>02</span>测量与实验设计</a>
+<a href="#工程力学" data-question="手里多拿 0.50 kg，肩要多用多少力"><span>03</span>工程力学</a>
+<a href="#自动控制" data-question="纠偏越用力越好吗"><span>04</span>自动控制</a>
+<a href="#系统工程" data-question="右膝能动，能说明整机可以下蹲吗"><span>05</span>系统工程</a>
+<a href="#信号处理" data-question="平滑读数会漏掉什么"><span>06</span>信号处理</a>
+<a href="#人工智能与机器学习" data-question="为什么换一个传感器，分类就不准了"><span>07</span>人工智能与机器学习</a>
+<a href="#机械原理与机构学" data-question="踝点后移一半，膝盖要弯多少"><span>08</span>机械原理与机构学</a>
+<a href="#材料科学" data-question="变形更小就更结实吗"><span>09</span>材料科学</a>
+<a href="#热力学与流体力学" data-question="风口缩小散热就会更好吗"><span>10</span>热力学与流体力学</a>
+<a href="#制造与可靠性工程" data-question="第一次能装上，能保证一直好用吗"><span>11</span>制造与可靠性工程</a>
+<a href="#工业设计与人机工程" data-question="如何让第一次使用的人调准角度"><span>12</span>工业设计与人机工程</a>
+<a href="#创新与科学研究方法" data-question="提示灯的节奏不变，能让它亮得更久吗"><span>13</span>创新与科学研究方法</a>
+<a href="#record" class="home">练习记录模板</a></nav>
+      <p id="empty" hidden>没有匹配的专题，换个关键词试试。</p>
+    </div>
+  </aside>
+  <main>
+    <article id="start" tabindex="-1">
+<div class="meta"><span>13 个专题　·　两条练习路线</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>跨领域学习路线</h1>
+<p><a href="index.html#knowledge">学科与工程领域</a> · <a href="index.html#catalog">作品目录</a> · <a href="#record">练习记录</a></p>
+<p><strong>第一次来，从闪灯开始。</strong> 先预测电容加倍会怎样，再看<a href="index.html#practice">555 闪灯实验</a>，最后用<a href="#工程数学">工程数学</a>解释你看到的结果。想先动手又没有网络，可以打开<a href="feedback-control.html">反馈实验</a>，保持增益 3、负载 50 µA，只比较 50 ms 和 100 ms 两种采样间隔。</p>
+<p>每份导学都从一个问题出发，有算例或观察任务、自检和延伸阅读。先按手边的问题选一份，做完后写一条能被别人复核的结论。五门<a href="foundations.html">共同科学基础</a>可按需要回查。</p>
+<h2>优先学习的五个方向</h2>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>先选一道题</th>
+<th>从哪个专题入手</th>
+<th>做完留下什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电容加倍，灯会怎样闪</td>
+<td><a href="#工程数学">工程数学</a></td>
+<td>亮、灭时间的预测和模型读数</td>
+</tr>
+<tr>
+<td>1.15 s 能不能接受</td>
+<td><a href="#测量与实验设计">测量与实验设计</a></td>
+<td>五组数据的统计结果，分别与元件容差、使用要求比较</td>
+</tr>
+<tr>
+<td>手里多拿 0.50 kg，肩要多用多少力</td>
+<td><a href="#工程力学">工程力学</a></td>
+<td>一张受力图，三个姿态的力矩</td>
+</tr>
+<tr>
+<td>纠偏越用力越好吗</td>
+<td><a href="#自动控制">自动控制</a></td>
+<td>两份只改变采样间隔的曲线或数据表</td>
+</tr>
+<tr>
+<td>右膝能动，能说明整机可以下蹲吗</td>
+<td><a href="#系统工程">系统工程</a></td>
+<td>一条需求、一个接口、一个正确样例和一个反例</td>
+</tr>
+</tbody>
+</table></div>
+<h2>遇到具体问题再展开</h2>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>先选一道题</th>
+<th>从哪个专题入手</th>
+<th>做完留下什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平滑读数会漏掉什么</td>
+<td><a href="#信号处理">信号处理</a></td>
+<td>三点平均前后的阈值到达时刻</td>
+</tr>
+<tr>
+<td>为什么换一个传感器，分类就不准了</td>
+<td><a href="#人工智能与机器学习">人工智能与机器学习</a></td>
+<td>训练和测试如何分组，两组错判记录</td>
+</tr>
+<tr>
+<td>踝点后移一半，膝盖要弯多少</td>
+<td><a href="#机械原理与机构学">机械原理与机构学</a></td>
+<td>一个可达点和一个不可达点</td>
+</tr>
+<tr>
+<td>变形更小就更结实吗</td>
+<td><a href="#材料科学">材料科学</a></td>
+<td>对变形和屈服分别作出的判断</td>
+</tr>
+<tr>
+<td>风口缩小散热就会更好吗</td>
+<td><a href="#热力学与流体力学">热力学与流体力学</a></td>
+<td>热量收支与风量反例</td>
+</tr>
+<tr>
+<td>第一次能装上，能保证一直好用吗</td>
+<td><a href="#制造与可靠性工程">制造与可靠性工程</a></td>
+<td>极限间隙和试验停止原因</td>
+</tr>
+<tr>
+<td>如何让第一次使用的人调准角度</td>
+<td><a href="#工业设计与人机工程">工业设计与人机工程</a></td>
+<td>两张布局草图和一次可用性记录</td>
+</tr>
+<tr>
+<td>提示灯的节奏不变，能让它亮得更久吗</td>
+<td><a href="#创新与科学研究方法">创新与科学研究方法</a></td>
+<td>三个候选方案、一个反例和下一步验证</td>
+</tr>
+</tbody>
+</table></div>
+<h2>两条练习路线</h2>
+<ul>
+<li>沿<strong>电子主线</strong>，用<a href="index.html#practice">闪灯项目</a>学工程数学和测量，再用创新方法试着改变亮灯占比。随后到反馈实验，接着看自动控制和信号处理。机器学习留到需要从数据做判断时。</li>
+<li>沿<strong>机器人支线</strong>，从<a href="knee.html">右膝交互图</a>学机构，换到<a href="index.html#arm">取杯机械臂</a>看力矩与材料，回到整机测试梳理接口。涉及加工、散热或给别人使用时，再按问题补充。</li>
+</ul>
+<p>这里展示的是教学计算与模拟。外部课程与参考资料可从各专题末尾进入。</p>
+</article>
+<article id="工程数学" tabindex="-1">
+<div class="meta"><span>01 / 13　·　工程数学</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>电容加倍，灯会怎样闪？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="foundations.html#mathematics">数学与统计</a> · <a href="index.html#practice">原项目的计算条件</a></p>
+<p>先在纸上写出猜测。保持两只电阻不动，把电容从 10 µF 换成 20 µF，亮灯和灭灯时间中，哪一段会变长？频率会变成多少？</p>
+<h2>第一轮先读图</h2>
+<p>打开 <a href="index.html#practice">555 闪灯实验</a>，设置 RA 为 10 kΩ、RB 为 68 kΩ、C1 为 10 µF。点击「接通电源」，看电容电压第一次从哪里起步。再点「04 · 下门限翻转」，确认公式栏从「首次」变为「稳态」。先读数，再把 C1 改到 20 µF，分别记下亮灯时间、灭灯时间和频率。电路图组件首次加载可能需要联网，以下数据足够离线演算。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 328" width="576" height="328" role="img" aria-label="理想电容从 0 V 充到 3.33 V，此后在 1.67 V 和 3.33 V 之间反复充放电">
+  <title>理想电容从 0 V 充到 3.33 V，此后在 1.67 V 和 3.33 V 之间反复充放电</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <g text-anchor="end">
+    <text x="80" y="74">3.33 V</text><text x="80" y="164">1.67 V</text><text x="80" y="255">0 V</text>
+    </g>
+    <g stroke="#8da5a1" stroke-dasharray="5 5" fill="none">
+    <path d="M94 68H547M94 158H547"/>
+    <path d="M256.81 68V248"/>
+    <path d="M346.37 158V248"/>
+    <path d="M449.09 68V248"/>
+    <path d="M538.65 158V248"/>
+    </g>
+    <path d="M94 24V248H554l-10 -6m10 6l-10 6" fill="none" stroke="#5b7673" stroke-width="2"/>
+    <g stroke-width="4" fill="none"><path d="M94.00 248.00 L99.09 238.89 L104.18 230.08 L109.26 221.58 L114.35 213.36 L119.44 205.41 L124.53 197.74 L129.62 190.32 L134.70 183.16 L139.79 176.23 L144.88 169.54 L149.97 163.08 L155.06 156.83 L160.14 150.80 L165.23 144.96 L170.32 139.33 L175.41 133.88 L180.50 128.62 L185.58 123.54 L190.67 118.63 L195.76 113.88 L200.85 109.30 L205.93 104.87 L211.02 100.58 L216.11 96.45 L221.20 92.45 L226.29 88.59 L231.37 84.85 L236.46 81.25 L241.55 77.76 L246.64 74.40 L251.73 71.14 L256.81 68.00" stroke="#007567"/>
+    <path d="M256.81 68.00 L259.61 71.86 L262.41 75.63 L265.21 79.32 L268.01 82.94 L270.81 86.48 L273.61 89.94 L276.40 93.32 L279.20 96.64 L282.00 99.88 L284.80 103.06 L287.60 106.16 L290.40 109.20 L293.20 112.18 L295.99 115.09 L298.79 117.93 L301.59 120.72 L304.39 123.45 L307.19 126.12 L309.99 128.73 L312.79 131.28 L315.58 133.79 L318.38 136.23 L321.18 138.63 L323.98 140.97 L326.78 143.26 L329.58 145.51 L332.38 147.71 L335.17 149.85 L337.97 151.96 L340.77 154.02 L343.57 156.03 L346.37 158.00" stroke="#ab5118"/>
+    <path d="M346.37 158.00 L349.58 154.14 L352.79 150.37 L356.00 146.68 L359.21 143.06 L362.42 139.52 L365.63 136.06 L368.84 132.68 L372.05 129.36 L375.26 126.12 L378.47 122.94 L381.68 119.84 L384.89 116.80 L388.10 113.82 L391.31 110.91 L394.52 108.07 L397.73 105.28 L400.94 102.55 L404.15 99.88 L407.36 97.27 L410.57 94.72 L413.78 92.21 L416.99 89.77 L420.20 87.37 L423.41 85.03 L426.62 82.74 L429.83 80.49 L433.04 78.29 L436.25 76.15 L439.46 74.04 L442.67 71.98 L445.88 69.97 L449.09 68.00" stroke="#007567"/>
+    <path d="M449.09 68.00 L451.89 71.86 L454.69 75.63 L457.49 79.32 L460.29 82.94 L463.09 86.48 L465.88 89.94 L468.68 93.32 L471.48 96.64 L474.28 99.88 L477.08 103.06 L479.88 106.16 L482.68 109.20 L485.47 112.18 L488.27 115.09 L491.07 117.93 L493.87 120.72 L496.67 123.45 L499.47 126.12 L502.27 128.73 L505.07 131.28 L507.86 133.79 L510.66 136.23 L513.46 138.63 L516.26 140.97 L519.06 143.26 L521.86 145.51 L524.66 147.71 L527.45 149.85 L530.25 151.96 L533.05 154.02 L535.85 156.03 L538.65 158.00" stroke="#ab5118"/>
+    </g>
+    <g fill="#173c3a"><circle cx="94" cy="248" r="5"/><circle cx="256.81" cy="68" r="5"/>
+    <circle cx="346.37" cy="158" r="5"/>
+    <circle cx="449.09" cy="68" r="5"/>
+    <circle cx="538.65" cy="158" r="5"/>
+    </g>
+    <g text-anchor="middle" font-weight="600">
+    <text x="175.4" y="33" fill="#006c60">首次充电</text>
+    <text x="301.6" y="209" fill="#914415">放电</text>
+    <text x="397.7" y="33" fill="#006c60">充电</text>
+    <text x="493.9" y="209" fill="#914415">放电</text>
+
+    <text x="155" y="280" font-size="17">时间向右</text>
+    <path d="M346.37 268v10H538.65v-10" stroke="#356763" fill="none" stroke-width="2"/>
+    <text x="442.51" y="309" fill="#005f55">稳态周期 1.012 s</text>
+    </g>
+  </g>
+</svg></figure>
+<p>图中的曲线按标称参数计算。稳态是启动过程结束后反复出现的状态。一个周期要从同方向的一个边沿数到下一个同方向边沿。</p>
+<h2>第二轮推导一个系数</h2>
+<ol>
+<li>先统一<strong>单位</strong>。R 是电阻，C 是电容，乘积 <code>τ = RC</code> 叫时间常数，描述电压变化的时间尺度。<code>1 kΩ × 1 µF = 1 ms</code>。充电时 <code>τ = (10 + 68) kΩ × 10 µF = 780 ms</code>，放电时 <code>τ = 68 kΩ × 10 µF = 680 ms</code>。</li>
+<li>再算<strong>电压的变化率</strong>。假设电阻、电容理想，电源恒定，则 <code>dV/dt = (V终 − V)/τ</code>。左边是电压每秒变化多少，单位 V/s。越接近最终电压，变化越慢。解写成 <code>V(t) = V终 + (V初 − V终) × exp(−t/τ)</code>，其中 <code>exp(x)</code> 表示 e 的 x 次方。</li>
+<li>最后用电压<strong>反求时间</strong>。取 5 V 供电和理想的 1/3、2/3 两个门限。稳态充电时，距离 5 V 还差的电压从供电的 2/3 缩到 1/3。放电时，距离 0 V 的差也减半。两段都有 <code>exp(−t/τ) = 1/2</code>，所以 <code>t = τ × ln(2)</code>。ln 是自然对数。第一次从 0 V 充起，差缩到原来的 1/3，亮灯约 <code>780 ms × ln(3) = 857 ms</code>。</li>
+</ol>
+<p>两段稳态时间相加得到 <code>T = ln(2) × (RA + 2 RB) × C1</code>。频率 <code>f = 1/T</code>，每秒一次就是 1 Hz。用未舍入的数计算，最后再取近似值。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>C1</th>
+<th style="text-align: right;">亮</th>
+<th style="text-align: right;">灭</th>
+<th style="text-align: right;">周期 T</th>
+<th style="text-align: right;">频率 f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 µF</td>
+<td style="text-align: right;">0.541 s</td>
+<td style="text-align: right;">0.471 s</td>
+<td style="text-align: right;">1.012 s</td>
+<td style="text-align: right;">0.988 Hz</td>
+</tr>
+<tr>
+<td>20 µF</td>
+<td style="text-align: right;">1.081 s</td>
+<td style="text-align: right;">0.943 s</td>
+<td style="text-align: right;">2.024 s</td>
+<td style="text-align: right;">0.494 Hz</td>
+</tr>
+</tbody>
+</table></div>
+<p>网页的显示精度较低。10 µF 时会看到 541 ms、471 ms 和 0.99 Hz。20 µF 时会看到 1.08 s、943 ms 和 0.49 Hz。表格保留更多小数，核对时先统一单位和精度。</p>
+<p>恢复 10 µF，试试<strong>只把 RA 加倍到 20 kΩ</strong>。先遮住答案，判断哪一段不变。</p>
+<details>
+<summary>核对推理</summary>
+<p>放电不经过 RA，仍约 0.471 s。充电约 0.610 s，合计约 1.081 s，增幅只有 10/146 ≈ 6.85%。把任意一只电阻加倍都能让周期加倍的猜想，被这一次对照推翻了。</p>
+</details>
+<h2>第三轮从一个数变成范围</h2>
+<p>按项目中的 RA、RB 各 ±1%，C1 ±20%。式中三个量均为正且增大时周期都增长，极值可用同向边界算出。下表用未舍入的标称周期代入。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>计算</th>
+<th style="text-align: right;">周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同时偏小</td>
+<td><code>T标称 × 0.99 × 0.80</code></td>
+<td style="text-align: right;">约 0.80150 s</td>
+</tr>
+<tr>
+<td>同时偏大</td>
+<td><code>T标称 × 1.01 × 1.20</code></td>
+<td style="text-align: right;">约 1.22654 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是<strong>仅由元件容差推出的范围</strong>。它不说明每个数出现的概率，也没有计入芯片门限、温度、漏电及读数误差。下一题用<a href="#测量与实验设计">五组模拟读数</a>判断 1.15 s 有什么含义。</p>
+<h2>继续读和练</h2>
+<ul>
+<li>先读 <a href="https://www.ti.com/lit/ds/symlink/tlc555.pdf">TI 的 TLC555 数据手册</a>，找 Astable Operation 和 <code>0.693</code>，辨认充、放电各经过谁。资料里的 0.693 是 ln(2) 的近似值。</li>
+<li>想用中文补基础，可选<a href="https://www.icourse163.org/course/SEU-1449769183">东南大学《高等数学（上）》</a>，先看导数的变化率含义，再看一阶常微分方程。</li>
+<li>再看 <a href="https://ocw.mit.edu/courses/2-003-modeling-dynamics-and-control-i-spring-2005/pages/labs/lab_5/">MIT 2.003 第 5 次实验</a>，先读一阶 RC 的阶跃响应。阶跃是输入突然跳到另一个值并保持。想补求解方法，可读 <a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/">MIT 18.03 一阶微分方程讲义</a>。</li>
+<li>想补<a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">线性代数</a>，用<a href="knee.html">右膝</a>做一次二维旋转。把膝到踝的列向量 <code>(0, −374) mm</code> 左乘矩阵 <code>[[cos θ, sin θ], [−sin θ, cos θ]]</code>，再加膝的坐标 <code>(0, 445) mm</code>。按项目 y 向前、z 向上，45° 时应为 <code>(−264.46, 180.54) mm</code>。用 0° 和 90° 检查正负号。</li>
+</ul>
+<p>最后写下两种 C1、两组预测和模型读数，再用一句话解释第一次亮灯为什么更长。允许显示末位有舍入，读数和公式同源时只能检查实现是否一致。</p>
+</article>
+<article id="测量与实验设计" tabindex="-1">
+<div class="meta"><span>02 / 13　·　测量与实验设计</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>1.15 秒算不算合格？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="index.html#domain-electronics">电子</a> · <a href="#工程数学">先算标称值与容差</a></p>
+<p>同一盏 <a href="index.html#practice">555 闪灯</a>的理想标称周期约 1.012 s。假设你读到 1.15 s，先分别回答两件事。</p>
+<ul>
+<li>这个值能否由已有元件容差解释？</li>
+<li>假如使用者要求每轮 1.00 s，允许偏差 ±5%，这次读数满足要求吗？</li>
+</ul>
+<p>第二条是<strong>练习设定</strong>，没有改动项目需求。下列数字是编写的教学样本，未接仪表。</p>
+<h2>先定义读数</h2>
+<p>测量对象是稳态时相邻两次开始亮灯的时间间隔。跳过首次充电，用同一种边沿。第 1 个上升沿到第 11 个上升沿之间有 10 个完整周期。每组记下总时长，再除以 10。保留原始读数，避免四舍五入过早。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>独立计时组（假设）</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 周期总时长 / s</td>
+<td style="text-align: right;">11.40</td>
+<td style="text-align: right;">11.50</td>
+<td style="text-align: right;">11.60</td>
+<td style="text-align: right;">11.40</td>
+<td style="text-align: right;">11.60</td>
+</tr>
+<tr>
+<td>单组平均周期 / s</td>
+<td style="text-align: right;">1.140</td>
+<td style="text-align: right;">1.150</td>
+<td style="text-align: right;">1.160</td>
+<td style="text-align: right;">1.140</td>
+<td style="text-align: right;">1.160</td>
+</tr>
+</tbody>
+</table></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240" role="img" aria-label="假设读数 1.15 s 在元件容差范围内，但超出 0.95 到 1.05 s 的练习要求">
+  <title>假设读数 1.15 s 在元件容差范围内，但超出 0.95 到 1.05 s 的练习要求</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <text x="31" y="32" font-weight="650">仅计元件容差</text>
+    <rect x="31.5" y="51" width="425" height="28" rx="6" fill="#abd8d0"/>
+    <g font-size="18">
+    <text x="31.5" y="104">0.8015 s</text>
+    <text x="456.5" y="104" text-anchor="middle">1.2265 s</text>
+    </g>
+    <text x="28" y="158" font-weight="650">练习要求</text>
+    <rect x="180" y="138" width="100" height="28" rx="6" fill="#087264"/>
+    <text x="180" y="192" text-anchor="middle">0.95 s</text>
+    <text x="280" y="192" text-anchor="middle">1.05 s</text>
+    <path d="M380 42V185" stroke="#b24e17" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <g fill="#9e4312" font-weight="650">
+    <circle cx="380" cy="65" r="6"/><circle cx="380" cy="152" r="6"/>
+    <text x="380" y="32" text-anchor="middle">模拟均值 1.15 s</text>
+    <text x="400" y="158">超出 0.10 s</text>
+    </g>
+    <path d="M30 213H523l-9 -5m9 5l-9 5" stroke="#657d78" fill="none" stroke-width="2"/>
+    <text x="518" y="199" text-anchor="end" font-size="16">周期</text>
+  </g>
+</svg></figure>
+<p>图中两段区间共用同一时间刻度。把 10 周期合在一起有利于减小一次起止读数误差对平均值的影响，但可能藏住某一次特别长的周期。如果要求<strong>每一轮</strong>都合格，还要保存每个边沿的时间戳。</p>
+<h2>再判断偏差来自哪里</h2>
+<ol>
+<li>算<strong>平均值</strong>。五组的平均周期为 <code>T̄ = (1.14 + 1.15 + 1.16 + 1.14 + 1.16) s / 5 = 1.150 s</code>。</li>
+<li>用<strong>样本标准差</strong>描述各组围绕均值的分散程度。<code>s = √[Σ(Tᵢ − T̄)² / (5 − 1)] = √(0.0004 s² / 4) = 0.010 s</code>。这里统计的是五个组均值，不能据此得到单周期抖动。</li>
+<li>估算<strong>重复性带来的不确定度</strong>。若五次独立且条件不变，均值的这一项标准不确定度为 <code>s/√5 ≈ 0.00447 s</code>。它衡量重复取样造成的波动，不包含仪器时基偏差、边沿识别误差或漂移。连续抄同一个屏幕五次不能套用这个前提。</li>
+<li>分别和<strong>元件容差范围、练习要求</strong>比较。1.150 s 在仅计阻容容差的约 0.8015～1.2265 s 内，单凭它不能认定元件坏了。它高出练习上限 <code>1.150 s − 1.050 s = 0.100 s</code>，这组数据不满足练习要求。真实判定还需约定仪器误差和靠近界限时如何处理。</li>
+</ol>
+<p>再想一个反例。假如计时工具的时间基准始终快 2%，每组读数都会按同一比例偏大，多测几次也消不掉。用另一套已知准确度的时间参考做对照，才能识别这种系统偏差。</p>
+<h2>自己设计一个能分辨原因的小实验</h2>
+<p>先在<a href="index.html#practice">闪灯模型</a>中做，不需要接线。猜想甲认为 C1 改变会同比改变亮、灭时间。猜想乙认为只有亮灯时间改变。固定 RA = 10 kΩ 和 RB = 68 kΩ，分别设 A 为 10 µF、B 为 20 µF。接通后点「04 · 下门限翻转」，确认显示「稳态」，统一换算成秒。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th style="text-align: right;">预测亮 / s</th>
+<th style="text-align: right;">预测灭 / s</th>
+<th>模型亮 / s</th>
+<th>模型灭 / s</th>
+<th>哪个猜想受反例影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0.541</td>
+<td style="text-align: right;">0.471</td>
+<td>待填</td>
+<td>待填</td>
+<td>基准</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">1.081</td>
+<td style="text-align: right;">0.943</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table></div>
+<p>先比较<strong>灭灯时间</strong>，它能区分两个猜想。理想网页按公式生成数据，同样的设置重复操作不会提供新的独立样本。以后若改用实物，可把同一时段当作一组，每组都比较 A、B，并随机决定先后，降低缓慢漂移与条件混在一起的风险。换件、供电和仪表条件另按项目检查清单确认。</p>
+<details>
+<summary>自检 · 两个容易误读的数字</summary>
+<p>若从第 1 个上升沿只数到第 10 个，总时长应除以 9。若有一次读到 1.049 s，已知读数可能上下差 0.005 s，最坏上界是 1.054 s。按“整个可能区间都在窗口内才接受”的练习规则，先记为待复核，不能直接报通过。</p>
+</details>
+<h2>接着查什么</h2>
+<ul>
+<li>中文课可选<a href="https://www.icourse163.org/course/0803BUAA038-1206706817">北京航空航天大学《误差理论与数据处理》</a>，先看静态测量中的误差分析，尝试解释为什么平均后仍可能有偏差。</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/mpc/mpc.htm">NIST 测量过程手册第 2 章</a>先找重复性与偏差，再看<a href="https://physics.nist.gov/cuu/Uncertainty/typea.html">均值的 A 类不确定度</a>。A 类指用重复观测的统计结果估计。</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm">NIST 随机区组设计</a>解释为什么要在相近条件下配对比较。若想把结果写成验收条件，接<a href="#系统工程">系统工程</a>。</li>
+</ul>
+<p>记录时带上日期、数据来源、条件、原始表、两条独立结论和下一次能排除哪种误差。可复制<a href="#record">练习记录</a>。</p>
+</article>
+<article id="工程力学" tabindex="-1">
+<div class="meta"><span>03 / 13　·　工程力学</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>肩部要多出多少力矩？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="foundations.html#physics">先看物理直觉</a> · <a href="index.html#arm">机械臂静载预算</a></p>
+<p>先看<a href="cup.gif">取杯回放</a>。想象在同样的姿态下，手里由空变成拿了 0.50 kg 的物体。手臂伸得更远时，重力没变，肩为什么更吃力？</p>
+<h2>先把研究对象单独画出来</h2>
+<p>受力图把物体单独取出来，只画外界施加的力和力矩。这里比较同姿态下的两次静载，手臂自身的重力相减抵消。下图只画<strong>多出来的作用</strong>，把肩轴固定，忽略加速与摩擦。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 510" width="560" height="510" role="img" aria-label="水平伸直与屈肘九十度时，同一负载的重力线到肩轴水平距离为 0.700 米和 0.318 米">
+  <title>水平伸直与屈肘九十度时，同一负载的重力线到肩轴水平距离为 0.700 米和 0.318 米</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <defs>
+    <g id="shoulder">
+    <path d="M0 0V-60l-6 11m6 -11l6 11" fill="none" stroke="#007065" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-14 -28a31 31 0 1 0 42 42l-10 6m10 -6l2 11" stroke="#007065" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <circle r="8" fill="white" stroke="#153f42" stroke-width="4"/>
+    <text x="10" y="-45" font-size="18" fill="#006352">反力增量</text>
+    <text x="-63" y="5">肩</text>
+    </g>
+    <g id="gravity">
+    <path d="M0 0V58l-7 -12m7 12l7 -12" fill="none" stroke="#af511d" stroke-linejoin="round" stroke-width="3"/>
+    <circle r="9" fill="#af511d"/>
+    <text x="13" y="42" fill="#964214">mg</text>
+    </g>
+    </defs>
+    <text x="527" y="38" text-anchor="end" font-weight="650">水平伸直</text>
+    <g stroke="#536c68" stroke-width="1.5" fill="none">
+    <path d="M90 96V169M482 96V169M90 428V480M268 214V480" stroke-dasharray="4 5"/>
+    <path d="M90 158H482M90 469H268"/>
+    </g>
+    <g stroke="#274b4e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 96H482M90 428H268V214"/>
+    </g>
+    <g fill="white" stroke="#274b4e" stroke-width="3">
+    <circle cx="268" cy="96" r="8"/><circle cx="400" cy="96" r="7"/>
+    <circle cx="268" cy="428" r="8"/><circle cx="268" cy="296" r="7"/>
+    </g>
+    <use href="#shoulder" x="90" y="96"/><use href="#gravity" x="482" y="96"/>
+    <use href="#shoulder" x="90" y="428"/><use href="#gravity" x="268" y="214"/>
+    <text x="259" y="76">肘</text><text x="391" y="76">腕</text>
+    <text x="286" y="435">肘</text><text x="286" y="303">腕</text>
+    <text x="525" y="230" text-anchor="end" font-weight="650">屈肘 90°</text>
+    <text x="286" y="146" text-anchor="middle">力臂 0.700 m</text>
+    <text x="179" y="496" text-anchor="middle">力臂 0.318 m</text>
+    <text x="345" y="349" fill="#08695f">手中的重量相同</text>
+    <text x="345" y="381" fill="#08695f">重力线更靠近肩</text>
+  </g>
+</svg></figure>
+<p>力矩衡量力绕某个轴转动的作用，单位牛顿米（N·m）。先圈肩轴，再画重力向下的直线。肩轴到这条线的垂直距离 d 是力臂。图中应量水平方向，不能沿弯曲的手臂量。</p>
+<h2>算一遍，再换姿态</h2>
+<p>假定上臂水平、手腕伸直、物体重心在腕轴前方 147 mm。肘角 θ 从水平向上量。上臂长 318 mm，前臂长 235 mm。按原脚本取 <code>g = 9.81 m/s²</code>。</p>
+<ol>
+<li>竖直方向合力为零。肩部向上的反力增加 <code>0.50 kg × 9.81 m/s² = 4.905 N</code>。</li>
+<li>绕肩的合力矩为零。取逆时针为正，物体的重力矩是 <code>−mgd</code>，肩要补上 <code>+mgd</code>。肩反力经过肩轴，对该轴的力矩为零。</li>
+<li><code>d = 0.318 m + (0.235 m + 0.147 m) × cos θ</code>。先估计 60° 的结果会更接近哪一端。</li>
+</ol>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>肘角</th>
+<th style="text-align: right;">水平力臂</th>
+<th style="text-align: right;">保持力矩增量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0°</td>
+<td style="text-align: right;">0.700 m</td>
+<td style="text-align: right;">3.434 N·m</td>
+</tr>
+<tr>
+<td>60°</td>
+<td style="text-align: right;">0.509 m</td>
+<td style="text-align: right;">2.497 N·m</td>
+</tr>
+<tr>
+<td>90°</td>
+<td style="text-align: right;">0.318 m</td>
+<td style="text-align: right;">1.560 N·m</td>
+</tr>
+</tbody>
+</table></div>
+<p>在机械臂静载算例中，水平空载和 0.50 kg 的肩部总力矩分别显示约 6.39 和 9.83 N·m。两个已舍入数相减是 3.44 N·m。用未舍入值相减得到 3.4335 N·m，保留两位小数为 3.43 N·m。这点差异来自显示精度。</p>
+<h2>再问一个设计问题</h2>
+<p>若<strong>仅为练习</strong>给质量 ±0.02 kg、水平力臂 ±0.010 m 的范围，最不利组合为 <code>0.52 kg × 9.81 m/s² × 0.710 m ≈ 3.622 N·m</code>，另一端约 3.249 N·m。这些界限没有经过称量或尺寸测定。它们只约束新增负载的静态贡献。</p>
+<details>
+<summary>自检 · 整臂水平时，同一负载增加的肘部力矩多大？</summary>
+<p>绕肘取矩，上臂长度不再参与。<code>d = 0.235 m + 0.147 m = 0.382 m</code>，增量约 <code>4.905 N × 0.382 m = 1.874 N·m</code>。改成前臂竖直，物体重力作用线经过肘轴，这一项变成零，关节仍需传递力。</p>
+</details>
+<h2>接着学什么</h2>
+<ul>
+<li>中文课可看<a href="https://www.icourse163.org/course/detail.htm?cid=1002636001">《理论力学》课程大纲</a>第 1 章的约束、受力分析和第 2 章的平面力系，在两幅图中分别标出维持平衡的力矩方向。</li>
+<li>静力学先读开放教材 <a href="https://engineeringstatics.org/Chapter_05-free-body-diagrams.html">Engineering Statics 第 5.2 节</a>，对照受力图补齐约束反力。再看 <a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">OpenStax 10.6 力矩</a>，用力臂解释正负号。</li>
+<li>到<a href="#机械原理与机构学">机构学</a>找出姿态如何改变力臂。再读<a href="#材料科学">材料科学</a>区分受力、变形和失效。需要查零件设计时，找机械书目中的 Norton《机械设计》。</li>
+<li>开始分析<a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/">加速动作</a>时，再引入转动惯量（改变转速的难易程度）和角加速度。实际选驱动还缺整臂质量分布、动作时间、传动效率、峰值与持续工况及温升。不能用 3.43 N·m 直接定额定力矩。</li>
+</ul>
+<p>交一张<strong>受力图</strong>，标出支点、作用线和力臂。用两个姿态复算肩部增量，再换一个取矩点说明为什么结果变了。</p>
+</article>
+<article id="自动控制" tabindex="-1">
+<div class="meta"><span>04 / 13　·　自动控制</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>纠偏越用力越好吗？</h1>
+<p><a href="feedback-control.html">打开离线反馈实验</a> · <a href="#start">跨领域学习路线</a> · <a href="index.html#domain-embedded">嵌入式</a></p>
+<p>先选「逐渐收敛」，观察绿色曲线。保持比例增益 K = 3、负载电流 50 µA，只把读数间隔从 50 ms 改到 100 ms。想一想，为什么控制器每次都往纠正偏差的方向调，结果却越来越偏？</p>
+<h2>从动作理解反馈</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 239" width="580" height="239" role="img" aria-label="比较目标与读数的差值，调整驱动，重新读取电容电压作为反馈">
+  <title>比较目标与读数的差值，调整驱动，重新读取电容电压作为反馈</title>
+  <rect width="100%" height="100%" fill="#f7faf7" rx="12"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" font-size="19" fill="#203f44">
+    <g fill="none" stroke="#43635f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 98H100l-9 -5m9 5l-9 5M156 98h40l-9 -5m9 5l-9 5M306 98h45l-9 -5m9 5l-9 5M477 98h80l-9 -5m9 5l-9 5"/>
+    <path d="M414 40V70l-5 -9m5 9l5 -9" stroke="#a95722"/>
+    <path d="M515 98V190H128V127l-6 9m6 -9l6 9" stroke="#007467"/>
+    </g>
+    <circle cx="515" cy="98" r="5" fill="#114f48"/>
+    <circle cx="128" cy="98" r="27" stroke="#205550" stroke-width="2" fill="#fff"/>
+    <rect x="197" y="71" width="109" height="54" rx="9" fill="#125d55"/>
+    <rect x="352" y="71" width="125" height="54" rx="9" fill="#cde5d9"/>
+    <rect x="246" y="166" width="142" height="48" rx="9" fill="#e5f2eb" stroke="#007467"/>
+    <g text-anchor="middle">
+    <text x="53" y="44">目标</text><text x="53" y="70">2.50 V</text>
+    <text x="127" y="105" font-size="17">作差</text><text x="87" y="128">+</text><text x="149" y="151">−</text>
+    <text x="251" y="105" fill="white">调整驱动</text>
+    <text x="414" y="105">电阻与电容</text>
+    <text x="415" y="29" fill="#964114">负载变化</text>
+    <text x="521" y="71">输出</text>
+    <text x="317" y="197" fill="#045e52">定时读电压</text>
+    </g>
+  </g>
+</svg></figure>
+<p>开环固定驱动，不看结果。闭环把结果送回来，与目标相减，再决定下一步操作。比例控制只看这次误差，偏得越多就调得越多。两次读数之间，控制器仍按上一次的结果行动。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>做一次对照</th>
+<th>保持什么不变</th>
+<th>重点看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把 K 调到 0，再调回 2</td>
+<td>间隔 20 ms、负载 50 µA</td>
+<td>两条曲线什么时候重合，最后离目标还差多少</td>
+</tr>
+<tr>
+<td>K 设为 3，间隔依次选 20、50、100 ms</td>
+<td>负载 50 µA</td>
+<td>相邻读数是在同一侧靠近、交替靠近，还是来回摆动</td>
+</tr>
+<tr>
+<td>从「持续摆动」把负载调到 0，再调回 50 µA</td>
+<td>K = 3、间隔 100 ms</td>
+<td>没有扰动时，恰好处于目标的系统能否暴露问题</td>
+</tr>
+</tbody>
+</table></div>
+<h2>算出最后会差多少</h2>
+<p>理想电压源经 R = 10 kΩ 给节点供电。节点上的电容 C = 10 µF 和负载都接向地，时间常数 <code>RC = 100 ms</code>。工作中负载持续取走 I = 50 µA。所有数值是教学设定，元件无容差、测量无偏差。驱动限制在 0～5 V。</p>
+<ul>
+<li>开环驱动为 2.50 V。稳定后电容电流为零，电阻压降 <code>IR = 50 µA × 10 kΩ = 0.50 V</code>，节点趋向 2.00 V。</li>
+<li>闭环误差 <code>e = 2.50 V − y</code>，y 是采到的电压。驱动 <code>u = 2.50 V + K × e</code>，超过上下限就截断。在能稳定下来且驱动未截断时，<code>y = u − IR</code>，所以 <code>e = IR / (1 + K)</code>。</li>
+<li>K = 2 时误差约 0.167 V，节点趋向 2.333 V。因为保持额外驱动需要保留一点偏差，单靠这种比例纠偏无法完全消掉恒定负载的影响。</li>
+</ul>
+<h2>用相邻读数判断是否收敛</h2>
+<p>先看<a href="#工程数学">工程数学的指数变化</a>。采样间隔为 h，<code>a = exp(−h / RC)</code>。驱动和负载在区间内恒定，<code>y下一次 = a × y本次 + (1 − a) × (u − IR)</code>。代入未截断的驱动式，相对<strong>平衡电压</strong>的偏差每一步都乘以 <code>p = a − (1 − a) × K</code>。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th style="text-align: right;">K</th>
+<th style="text-align: right;">h</th>
+<th style="text-align: right;">p 约为</th>
+<th>小偏差的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;">0.275</td>
+<td>同一侧逐步缩小</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">50 ms</td>
+<td style="text-align: right;">−0.574</td>
+<td>正负交替，幅度缩小</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">100 ms</td>
+<td style="text-align: right;">−1.528</td>
+<td>正负交替，幅度放大，随后会受驱动限幅影响</td>
+</tr>
+</tbody>
+</table></div>
+<p>在这个单状态理想模型中，<code>|p| &lt; 1</code> 时才会逐步收敛。p 为负只说明会换边。p 小于 −1 时不能拿先前的稳态式当作最终读数。只看没有扰动的平线，也不能证明设置稳定。真实系统还有计算延迟、噪声、元件偏差等因素。</p>
+<details>
+<summary>自检 · 采样再慢一些，为何第一个读数都还没来得及纠偏？</summary>
+<p>取 K = 3、100 ms、50 µA。在 400 ms 时电容电压仍为 2.500 V，误差为零。接下来 100 ms 驱动仍为 2.500 V。到 500 ms 时，<code>y = 2.00 V + 0.50 V × exp(−1) ≈ 2.184 V</code>。此时驱动才升至约 3.448 V。下次读数约 2.667 V，已经高于目标。导出 CSV（按列保存的纯文本表格）核对这三行，<code>drive_V</code> 是该时刻新算出的驱动。</p>
+</details>
+<h2>接回作品</h2>
+<p>在<a href="index.html#arm">固定肩机械臂</a>上，把目标、电压读数和驱动分别换成目标关节角、实际关节角和控制指令。再列出两个电容模型没有的因素，如重力方向变化、传动间隙。<strong>不要照搬实验里的增益或采样间隔</strong>。</p>
+<p>中文课可选<a href="https://www.icourse163.org/course/HIT-1002531009">哈尔滨工业大学《自动控制理论》</a>，先听反馈基本概念，再看时域分析，练习读出响应速度和稳态偏差。</p>
+<p>继续读 <a href="https://fbsbook.org/">Åström 与 Murray 的 Feedback Systems 第 2 版</a>，先找反馈和稳定性，再学 PID。P 看当前偏差，I 累计过去的偏差，D 关注变化趋势。本实验只用了 P。下一步看<a href="#信号处理">信号处理</a>，比较平滑读数和延迟之间的取舍。</p>
+<p>最后保存<strong>只改变采样间隔</strong>的两张图或两份表，说明摆动是否减小。若假设和结果不符，先看驱动有没有到 0 V 或 5 V，再查单位。</p>
+</article>
+<article id="系统工程" tabindex="-1">
+<div class="meta"><span>05 / 13　·　系统工程</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>右膝能动，机器人就能下蹲吗？</h1>
+<p><a href="#start">跨领域学习路线</a> · 整机需求 · 子系统接口</p>
+<p>打开<a href="knee.html">右膝演示</a>，将角度从 0° 拖到 90°，看踝点有没有留在原位。再想一想，若双脚必须贴地，刚才固定不动的哪些部位可能需要移动？</p>
+<p>系统工程把使用者希望做成的事，拆成各部分之间的约定和能检查的结果。先问<strong>做成什么、怎样判断</strong>，再确定哪些部件、程序或专业人员要配合。</p>
+<h2>从一个愿望写到一项测试</h2>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><pre><code class="language-text">想观察双脚贴地下蹲
+    ├─ 大腿与小腿用同一套长度和坐标  → 比较骨架和装配文件
+    ├─ 膝轴弯曲方向正确              → 检查踝中心轨迹
+    ├─ 外壳全程没有意外碰撞          → 检查有外形的零件
+    └─ 骨盆下降时脚底符合接触约束    → 回放全身动作，记录滑移与离地
+</code></pre></div>
+<p>下表把一条要求连到它的检查，常称为<strong>需求追踪表</strong>。编号只用于这次练习。右侧结论按原项目记录填写。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>编号与问题</th>
+<th>输入与判据</th>
+<th>谁给出证据</th>
+<th>可以下的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · 两份文件的关节中心能对齐吗</td>
+<td>中立姿态下，右髋、膝、踝三轴坐标与名义值相差均不超过 0.01 mm</td>
+<td>装配与骨架对照</td>
+<td>数字文件的三个参照点已核对。加工公差未定</td>
+</tr>
+<tr>
+<td>B · 只动膝时踝走对方向吗</td>
+<td>固定大腿，0° 到 90° 逐度检查，踝向后、向上，膝踝距离保持 374 mm</td>
+<td><a href="knee.html">几何自检与数值误差界限</a></td>
+<td>理想转轴的几何关系有依据</td>
+</tr>
+<tr>
+<td>C · 实际外形能转过全程吗</td>
+<td>带外形的关节，记录最小间隙、角度、零件号和允许接触面</td>
+<td><a href="index.html#robot">零件干涉检查计划</a></td>
+<td>待做。不能从 B 推出</td>
+</tr>
+<tr>
+<td>D · 双脚贴地能下蹲多深</td>
+<td>给定骨盆下降量，记录足跟和脚趾的离地距离及水平滑移</td>
+<td>全身动作计划</td>
+<td>目标深度与允许偏差待确认，尚未验收</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 和 B 检查交付物是否符合写下的规格。回到最初的使用场景，还要看设计者能否用它发现下蹲受限的原因。这两种检查分别叫<a href="https://www.nasa.gov/reference/5-3-product-verification/">验证</a>与<a href="https://www.nasa.gov/reference/5-4-product-validation/">确认</a>。</p>
+<h2>画一个接口，故意传错一次</h2>
+<p>接口就是交接双方对数据或实体连接的约定。下面把原坐标说明改写成练习卡，异常处理是课堂建议。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>交接项</th>
+<th>输出方与使用方</th>
+<th>正常样例</th>
+<th>发现异常时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>膝角</td>
+<td>姿态输入 → 几何计算</td>
+<td>伸直为 0°，向后屈为正，练习区间 0°～90°</td>
+<td>超范围报出原值，保留单位</td>
+</tr>
+<tr>
+<td>右踝坐标</td>
+<td>几何计算 → 动作显示</td>
+<td>x 向左、y 向前、z 向上，单位 mm，45° 时约 <code>(−97, −264.46, 180.54)</code></td>
+<td>先检查单位、原点、方向，再改公式</td>
+</tr>
+<tr>
+<td>长度</td>
+<td>骨架 → 几何计算和装配</td>
+<td>髋膝 469 mm，膝踝 374 mm</td>
+<td>标清模型版本，遇到冲突先追溯原尺寸</td>
+</tr>
+</tbody>
+</table></div>
+<p>在纸上故意把 45° 那一行的 y 写成 +264.46 mm。圆弧半径还对吗？把 374 mm 误填成 0.374 mm，哪个检查会先报错？</p>
+<details>
+<summary>核对答案</summary>
+<p>平方计算半径会丢掉符号，前后镜像仍能通过半径检查，需要另查方向。把米当毫米用会令膝踝距离缩小 1,000 倍，中立姿态就能查出。只有半径、只有方向、只有端点都可能漏掉错误。</p>
+</details>
+<h2>换到电子项目</h2>
+<p>把<a href="index.html#practice">闪灯</a>的“看起来有规律”改写成一条<strong>假设需求</strong>，例如“进入稳态后，连续 10 个周期各在 0.95～1.05 s 内”。列出观察点、边沿方向、时间单位、缺一条边沿的处理，以及谁判读。拿<a href="#测量与实验设计">测量练习</a>中的 10 周期平均值，指出它何时足以判失败，何时仍不足以判通过。</p>
+<p>若均值超上限，至少一个周期超上限。若均值正好 1 s，仍可能有 0.8 s 和 1.2 s 相互抵消。验收记录要保存逐周期数据。</p>
+<p>中文入门可选<a href="https://www.icourse163.org/course/NWPU-1485609166">西北工业大学《系统工程概论》</a>的系统分析部分，先分清系统边界和外部条件。打开 <a href="https://www.nasa.gov/reference/system-engineering-handbook-appendix/">NASA 系统工程手册附录</a>，先查附录 C 如何写可检查的需求，再看 D 的验证矩阵和 E 的使用确认计划。小作品先保留一条需求、一条接口、一个正常样例和一个故意出错的样例即可。</p>
+</article>
+<article id="信号处理" tabindex="-1">
+<div class="meta"><span>06 / 13　·　信号处理</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>数字变平稳，判断会晚多久？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="#自动控制">自动控制</a> · 嵌入式书目</p>
+<p>把<a href="feedback-control.html">反馈实验</a>的读数间隔设为 20 ms。想象控制程序为了让显示平稳，每次都把最近三次读数平均。输出更稳定，但还能及时发现一次变化吗？</p>
+<h2>先亲手做一次滤波</h2>
+<p>采样是每隔一段时间读一个数。20 ms 读一次，对应 <code>1 / 0.020 s = 50 Hz</code>。下面是一组独立编写的阶跃样本，输入在 60 ms 突然从 1 V 变到 4 V。设定“大于等于 2.5 V 就记一次到达”，比较第一次到达时刻。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>时刻 / ms</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">20</th>
+<th style="text-align: right;">40</th>
+<th style="text-align: right;">60</th>
+<th style="text-align: right;">80</th>
+<th style="text-align: right;">100</th>
+<th style="text-align: right;">120</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入 / V</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>最近三点平均 / V</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>开始时还没有三点，先不输出。每次只用当下和之前的值，<code>y[n] = (x[n] + x[n−1] + x[n−2])/3</code>。60 ms 时得到 <code>(4 + 1 + 1) V / 3 = 2 V</code>。首次达到阈值从 60 ms 推迟到 80 ms，晚了 20 ms。换阈值、窗口或波形，延迟可能改变。</p>
+<details>
+<summary>自检 · 把持续跳变换成只有一个采样点为 4 V 的短脉冲</summary>
+<p>输入变成 1、1、1、4、1、1、1 V。三点平均输出依次为 1、2、2、2、1 V。一次短脉冲被抹到阈值以下。若任务就是发现这种事件，曲线变平反倒漏掉了目标。</p>
+</details>
+<h2>再看一种数字滤波修不好的错误</h2>
+<p>仍用 50 Hz 均匀采样，分别输入同相、同幅的 10 Hz 和 40 Hz 余弦。第 n 次取样时，<code>cos(2π × 40 n / 50) = cos(2πn − 2π × 10 n / 50) = cos(2π × 10 n / 50)</code>。两个信号给出相同的序列，称为混叠。采样后仅凭这串数已无法确定来源。</p>
+<p>对理想限带低通信号，采样频率要高于最高频率的两倍。若要保留 40 Hz，理论条件为高于 80 Hz。实际还需留过渡空间，检查采样前滤波、采样时钟和传感器带宽。纸上例子假设无噪声、无时钟偏差、无量化误差。</p>
+<h2>带回项目</h2>
+<p>在最小系统板的后续传感器采集练习中，先写下要保留的频率、最短事件和最大允许延迟。当前只做文件练习。用反馈页导出的 <code>time_ms</code> 和 <code>closed_V</code> 算三点平均，第一行有效均值应出现在第 3 个采样时刻。在 400 ms 附近比较原始数据与平滑数据，不用未来的值替当前做判断。</p>
+<p>推荐先看 <a href="https://www.dspguide.com/ch3/2.htm">DSP Guide 第 3 章采样定理</a>，再看<a href="https://www.dspguide.com/ch15/2.htm">第 15 章噪声与阶跃响应</a>。进阶用本地《数字信号处理 原理算法与应用》查频谱分析。交一张标有时间单位的输入输出表，再说出一个该保留原始记录的理由。</p>
+</article>
+<article id="人工智能与机器学习" tabindex="-1">
+<div class="meta"><span>07 / 13　·　人工智能与机器学习</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>四次全对，为什么换个传感器就错了？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="index.html#domain-software">软件</a> · <a href="knee.html">右膝演示</a></p>
+<p>给机器人做一个姿态提示。只区分伸直 0° 与弯曲 60°。若角度已经由几何模型给出，直接读取角度即可。现在换一个问题，程序只拿到某种传感器的电压，还能判断姿态吗？</p>
+<p>人工智能包括用规则、搜索或学习等方法完成判断。这里练监督学习，用带正确答案的样例预测新输入。电压是<strong>特征</strong>，动作类别是<strong>标签</strong>。下面两套传感器及读数完全虚构，只为说明怎样验证模型。</p>
+<h2>一个不用装库的分类器</h2>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>传感器</th>
+<th>已知姿态</th>
+<th style="text-align: right;">第一次 / V</th>
+<th style="text-align: right;">第二次 / V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>伸直</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.01</td>
+</tr>
+<tr>
+<td>A</td>
+<td>弯曲</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">2.01</td>
+</tr>
+<tr>
+<td>B</td>
+<td>伸直</td>
+<td style="text-align: right;">1.80</td>
+<td style="text-align: right;">1.81</td>
+</tr>
+<tr>
+<td>B</td>
+<td>弯曲</td>
+<td style="text-align: right;">2.80</td>
+<td style="text-align: right;">2.81</td>
+</tr>
+</tbody>
+</table></div>
+<p>用一个最近邻分类器，它把新读数判成训练集中电压最接近的那一类。距离为两电压之差的绝对值。若两类同样近，先记无法判定。标签只能在训练或最后评分时使用。</p>
+<ol>
+<li>先在<strong>相同设备</strong>上复测。把两套传感器的第一次读数放进训练集，用第二次做测试。1.81 V 离 1.80 V 只有 0.01 V，所以判伸直。四次都对。</li>
+<li>再<strong>换一套设备</strong>。只用 A 的四个数训练，用 B 的四个数测试。1.80 V 距离 2.00 V 只有 0.20 V，距离 1.01 V 却有 0.79 V，因而错判弯曲。自己补齐另外三行。</li>
+<li>用<strong>简单规则</strong>作对照。若永远回答弯曲，在 B 上能对几次？这叫基准，帮助你判断训练有没有实际收益。</li>
+</ol>
+<details>
+<summary>核对答案和代价</summary>
+<p>第二轮的四个预测全是弯曲，正确率 2/4 = 50%，与固定答弯曲相同。伸直的两次全错。即使两类数目失衡导致总体正确率好看，也要分别报出误报和漏报。第一轮对应已知设备的新读数，不能拿来代表新设备的表现。</p>
+</details>
+<h2>如何设计下一次验证</h2>
+<ul>
+<li>先写预测场景。换传感器时按设备分组，换动作录像时按整段录像分组。相邻帧同时跑进训练与测试，容易高估对新动作的表现。</li>
+<li>训练集用来学习，验证集用来选方法，最终测试集留到方案确定后再用。若用测试标签反复调阈值，就把答案带进了设计过程，叫数据泄漏。做标准化等变换也只从训练集估计参数。</li>
+<li>本例只有两个设备，无法同时独立完成选型和最终评估。下一步先查偏移、校准和可解释的规则，再收集独立设备数据。噪声、漂移和中间角度都未覆盖，不能拿练习分类器控制实际关节。</li>
+</ul>
+<p>先读<a href="https://zh.d2l.ai/chapter_linear-regression/generalization.html">《动手学深度学习》中文在线版的泛化</a>，再查 scikit-learn 的<a href="https://scikit-learn.org/stable/modules/neighbors.html">最近邻方法</a>、<a href="https://scikit-learn.org/stable/modules/cross_validation.html">按组划分</a>和<a href="https://scikit-learn.org/stable/common_pitfalls.html">数据泄漏</a>。用自检脚本核对两种划分，保留一张表，写清每列数据在预测时能否获得。</p>
+</article>
+<article id="机械原理与机构学" tabindex="-1">
+<div class="meta"><span>08 / 13　·　机械原理与机构学</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>同一条腿有几种走法？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="index.html#domain-mechanical">机械</a> · <a href="knee.html">右膝模型</a></p>
+<p>拖动膝角，猜一下踝关节<strong>向后移了一半</strong>时膝角是多少。先选 45°，再试 30°。这个问题只需研究零件如何相对运动，暂时不用知道有多重。</p>
+<h2>先认出固定件、关节和连杆</h2>
+<ul>
+<li>在装配对照中找右髋、右膝、右踝。固定大腿，把膝到踝的一段看成长度不变的连杆，膝当作只能绕一个轴转动的铰链。</li>
+<li>描述这一段姿态只需一个独立变量 θ，所以这一简化机构有一个自由度。整机装配图上的零件数量不能直接换算成自由度。</li>
+<li>从关节角算末端位置叫正运动学。从想要的位置反求关节角叫逆运动学。反求前先检查目标点是否落在可达轨迹上。</li>
+</ul>
+<h2>从转角算到位置，再倒过来</h2>
+<p>在侧视平面，膝位于 <code>(y,z) = (0,445) mm</code>，前为正、上为正，小腿长 L = 374 mm。θ 从竖直向下算起，屈膝范围限定为 0°～90°。于是 <code>y = −L sin θ</code>，<code>z = 445 mm − L cos θ</code>。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th style="text-align: right;">θ</th>
+<th style="text-align: right;">向后距离 −y</th>
+<th style="text-align: right;">踝高度 z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">0 mm</td>
+<td style="text-align: right;">71 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">187 mm</td>
+<td style="text-align: right;">121.11 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">264.46 mm</td>
+<td style="text-align: right;">180.54 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">374 mm</td>
+<td style="text-align: right;">445 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>后移 187 mm 要求 <code>sin θ = 187/374 = 0.5</code>，在给定范围内只有 30°。同时指定高度 200 mm 行吗？</p>
+<details>
+<summary>用长度约束筛掉不可能的解</summary>
+<p>膝到该点的距离 <code>√[(187 mm)² + (445 mm − 200 mm)²] ≈ 308.21 mm</code>，比 374 mm 短，固定膝的一根刚性连杆够不到。若放开髋或允许骨盆移动，条件变了，需要重算。单个圆弧只覆盖圆周的一部分，距离相等的点还必须通过角度和方向检查。</p>
+</details>
+<h2>改一条约束会怎样</h2>
+<p>从右膝转到整机动作计划。脚贴地时，脚与地面接触增加了约束，再固定大腿和骨盆就很难沿用原轨迹。画两张简图，分别标出可以移动的部位和应固定的点。再接<a href="#工程力学">工程力学</a>讨论接触力。</p>
+<p>以上用名义长度，未加入轴偏心、关节间隙、软组织或外壳。若仅假定 L 有 ±1 mm 偏差且角度准确，30° 时后移距离的最坏偏差为 <code>1 mm × sin 30° = 0.50 mm</code>。这是假设敏感度，实体公差待定。</p>
+<p>继续读 <a href="https://modernrobotics.northwestern.edu/chapters/chapter2/">Modern Robotics 第 2 章</a>先看 2.1 和 2.2 的自由度，再看<a href="https://modernrobotics.northwestern.edu/chapters/chapter4/">第 4 章</a>的开链正运动学。完成标准是给出一个可达点和一个不可达点，注明限制来自长度、角度还是额外接触。</p>
+</article>
+<article id="材料科学" tabindex="-1">
+<div class="meta"><span>09 / 13　·　材料科学</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>变形小就更结实吗？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="#工程力学">工程力学</a> · 机械书目</p>
+<p>给<a href="index.html#arm">机械臂</a>画一根假想的细拉杆。两种材料做成一样粗、一样长，挂同样的静拉力，A 比 B 伸得少。能否马上选 A？先比较<strong>有多容易变形</strong>，再找材料从何时开始出现永久变形的证据。</p>
+<h2>先把四个量分开</h2>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>量</th>
+<th>直观问题</th>
+<th>怎么算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应力 σ</td>
+<td>截面上平均每单位面积承担多少力</td>
+<td>轴向力 F 除以截面积 A，1 N/mm² = 1 MPa</td>
+</tr>
+<tr>
+<td>应变 ε</td>
+<td>伸长占原长多大比例</td>
+<td>伸长量 ΔL 除以原长 L，无量纲</td>
+</tr>
+<tr>
+<td>弹性模量 E</td>
+<td>在近似线性的弹性段，同样应力会带来多少应变</td>
+<td><code>E = σ/ε</code>，越大越难拉伸</td>
+</tr>
+<tr>
+<td>屈服强度</td>
+<td>何时会留下规定程度的永久变形</td>
+<td>查具体牌号、状态、温度和试验定义，不能从 E 推得</td>
+</tr>
+</tbody>
+</table></div>
+<h2>纸上拉伸试验</h2>
+<p>两根均匀直杆都假设原长 100 mm、截面积 10 mm²，轴线方向拉力 20 N，应力同为 <code>20 N / 10 mm² = 2 MPa</code>。材料代号和数据仅用于比较。假设应力均在线性弹性范围，忽略孔口、弯曲和时间效应。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th style="text-align: right;">假设 E</th>
+<th style="text-align: right;">假设屈服强度</th>
+<th style="text-align: right;">应变 σ/E</th>
+<th style="text-align: right;">伸长量 εL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">70,000 MPa</td>
+<td style="text-align: right;">60 MPa</td>
+<td style="text-align: right;">约 0.0000286</td>
+<td style="text-align: right;">约 0.00286 mm</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">2,000 MPa</td>
+<td style="text-align: right;">80 MPa</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.100 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 在该载荷下变形更小，B 的假设屈服强度反而更高。成品还受几何影响。同一种材料，拉杆加长一倍，伸长量也加倍。截面积加倍，伸长量减半。材料参数和零件刚度要分开记录。</p>
+<details>
+<summary>自检 · 若规定 B 伸长不超过 0.10 mm，标称值刚好够吗？</summary>
+<p>若只给截面积 ±5% 偏差，其余不变，最小截面积 9.5 mm² 时，<code>ΔL = FL/(AE) = 20 N × 100 mm / (9.5 mm² × 2,000 N/mm²) ≈ 0.1053 mm</code>，超过假设上限。只按名义尺寸比较会漏掉这个结果。</p>
+</details>
+<h2>从性质查回材料和工艺</h2>
+<ol>
+<li>读 <a href="https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus">OpenStax 12.3 应力、应变与弹性模量</a>，找出公式所要求的受力方向和变形范围。</li>
+<li>从机械书目找《机械设计》中的强度和疲劳，分清一次受力与反复受力。再到<a href="#制造与可靠性工程">制造与可靠性</a>看尺寸波动和寿命。</li>
+<li>为候选材料留一张表，填入牌号、加工或热处理状态、受力方向、密度、弹性模量、强度、工作温度及资料来源。若是打印件，还要核对层间方向与测试样件条件。缺值写待确认。</li>
+</ol>
+<p>最后写出对变形和对屈服的两个独立判断，并说出换成带孔、受弯的真实零件后为何要另建模型。算例没有确定任何项目用料或承载能力。</p>
+</article>
+<article id="热力学与流体力学" tabindex="-1">
+<div class="meta"><span>10 / 13　·　热力学与流体力学</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>缩小风口，散热会更好吗？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="foundations.html#physics">物理</a> · 单片机最小系统板</p>
+<p>想象以后给小板加一个外壳。有人建议把出口面积减半，让吹出来的风更快。先画两条路径，一条跟着能量走，一条跟着空气走。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><pre><code class="language-text">输入电功率 → 板上损耗 → 导热路径 → 外壳与空气 → 周围环境
+                              入口 → 风道 → 出口
+</code></pre></div>
+<p>下面是独立纸上算例，全部参数为假设，没有测过项目板的功耗、风量和温度。</p>
+<h2>先算热量去了哪里</h2>
+<p>假设板子输入 1.20 W，有 0.20 W 送给外接负载，板内没有其他能量输出与净电能储存。则板上发热功率约为 <code>1.20 W − 0.20 W = 1.00 W</code>。60 s 内产生约 <code>1.00 J/s × 60 s = 60 J</code> 的热。这些能量一部分使板升温，一部分已传给周围。仅凭 60 J 还不能知道此刻板温。</p>
+<p>热阻表示在特定散热条件下，稳态每传走 1 W 热量需要多大温差。把某个观察点到环境的等效热阻假设为 20 K/W，环境温度 25 °C。下面分别比较稳态下的标称条件与不利条件。</p>
+<ul>
+<li>温差 <code>ΔT = 1.00 W × 20 K/W = 20 K</code>，相当于温度升高 20 °C，观察点约 45 °C。</li>
+<li>若损耗在 0.9～1.1 W，热阻在 18～24 K/W，且环境仍为 25 °C，最坏组合下温升为 <code>1.1 W × 24 K/W = 26.4 K</code>。观察点从环境温度 25 °C 升高 26.4 °C，约为 51.4 °C。该点温度不能替代芯片内部温度或任何额定限值。</li>
+</ul>
+<h2>再算空气去了哪里</h2>
+<p>稳定流动、没有泄漏、空气密度近似不变时，体积流量 <code>Q = A × v</code>。A 是有效通流面积，v 是垂直于该截面的平均流速。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th style="text-align: right;">Q</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">计算得到的 v</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原风道</td>
+<td style="text-align: right;">2.0 L/s = 0.002 m³/s</td>
+<td style="text-align: right;">20 cm² = 0.002 m²</td>
+<td style="text-align: right;">1.0 m/s</td>
+</tr>
+<tr>
+<td>面积减半，假设流量不变</td>
+<td style="text-align: right;">2.0 L/s</td>
+<td style="text-align: right;">10 cm²</td>
+<td style="text-align: right;">2.0 m/s</td>
+</tr>
+<tr>
+<td>面积减半，假设流量也下降</td>
+<td style="text-align: right;">0.8 L/s</td>
+<td style="text-align: right;">10 cm²</td>
+<td style="text-align: right;">0.8 m/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一根风道沿途的流量守恒，不能保证改造前后风量相同。缩口可能改变流动阻力。需要知道风扇在新阻力下能维持的流量，还要看气流有没有经过发热点。</p>
+<details>
+<summary>自检 · 缩口后测得平均流速 1.2 m/s，能说明什么？</summary>
+<p>新流量 <code>0.001 m² × 1.2 m/s = 0.0012 m³/s = 1.2 L/s</code>。流速提高了 20%，流量却少了 40%。要比较散热效果，还要在相同损耗、环境和测点下比较稳态温升。局部风速更快不足以作结论。</p>
+</details>
+<p>接下来先读 OpenStax 的<a href="https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics">热力学第一定律</a>，再看<a href="https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer">传导、对流、辐射</a>和<a href="https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics">流量连续性</a>。写出一个热量收支表和一个风量反例，列清哪些数据必须重新测，参考<a href="#测量与实验设计">测量与实验设计</a>。</p>
+</article>
+<article id="制造与可靠性工程" tabindex="-1">
+<div class="meta"><span>11 / 13　·　制造与可靠性工程</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>首次装得上，能保证每次都好用吗？</h1>
+<p><a href="#start">跨领域学习路线</a> · CNC · 机器人关节检查</p>
+<p>设想关节中一根圆柱销要穿过一个孔。下面用虚构尺寸练图纸判断，接着看一组虚构的耐久记录。两组数据都不能用于人形机器人加工。</p>
+<h2>制造之前先把最坏组合配出来</h2>
+<p>公差规定允许的尺寸变化。孔径减去销径得到直径间隙，正值表示孔更大。假设两件刚性、理想圆柱、同轴、同温，忽略表面处理和形状误差。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>尺寸</th>
+<th style="text-align: right;">图纸假设</th>
+<th style="text-align: right;">最小</th>
+<th style="text-align: right;">最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>孔直径</td>
+<td style="text-align: right;">10.10 ± 0.04 mm</td>
+<td style="text-align: right;">10.06 mm</td>
+<td style="text-align: right;">10.14 mm</td>
+</tr>
+<tr>
+<td>销直径</td>
+<td style="text-align: right;">10.00 ± 0.03 mm</td>
+<td style="text-align: right;">9.97 mm</td>
+<td style="text-align: right;">10.03 mm</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>最紧一对用最小孔与最大销，<code>10.06 mm − 10.03 mm = 0.03 mm</code>。</li>
+<li>最松一对用最大孔与最小销，<code>10.14 mm − 9.97 mm = 0.17 mm</code>。</li>
+<li>若功能要求直径间隙为 0.02～0.12 mm，名义值 0.10 mm 符合，但图纸允许的最大间隙超出 0.05 mm。是否要收紧公差、改变名义值或改结构，还要看加工能力、成本与功能需求。</li>
+</ul>
+<details>
+<summary>自检 · 只要求加工方把名义孔径改小，能覆盖所有组合吗？</summary>
+<p>原间隙的宽度是 <code>0.17 mm − 0.03 mm = 0.14 mm</code>，允许窗口宽度只有 0.10 mm。只平移区间无法放进去。练习中若把孔改为 10.07 ± 0.02 mm、销不变，间隙刚好为 0.02～0.12 mm，没有为测量和形状误差留余量。真实配合还要核对基准、圆度、位置度、表面、温度与量具。直径间隙也不能直接当作单侧间距。</p>
+</details>
+<h2>使用一段时间后再看失效</h2>
+<p>可靠性关心在指定条件和时间内能否持续完成规定功能。假设三件试样在相同工况下反复动作，事先规定第一次卡滞为失效，观察到 1,000 次停止。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>样件</th>
+<th>记录</th>
+<th>如何使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>第 800 次首次卡滞</td>
+<td>已知失效时刻</td>
+</tr>
+<tr>
+<td>B</td>
+<td>完成 1,000 次仍可用</td>
+<td>只知超过观测终点</td>
+</tr>
+<tr>
+<td>C</td>
+<td>完成 1,000 次仍可用</td>
+<td>只知超过观测终点</td>
+</tr>
+</tbody>
+</table></div>
+<p>B、C 的真实失效时刻尚未观察到，这叫<strong>右删失</strong>。不能把它们都填成 1,000 次失效，也不能从统计中丢掉。可以报告这三件里有两件完成了 1,000 次，无法据此承诺下一批的寿命或把 <code>(800 + 1000 + 1000)/3</code> 当成平均失效寿命。</p>
+<h2>留下怎样的记录</h2>
+<p>画一张从图纸到复测的表，至少有版本、样件号、材料和批次、基准、量具与读数误差、实际尺寸、装配结果、工况、停止原因和失效定义。回看<a href="index.html#arm">机械臂的装配资料</a>，找一项模型已检查但实物仍需验证的尺寸或运动。</p>
+<p>补充阅读时，先按制造书目找《机械制造技术基础》中的制造质量，再按机械书目查《互换性与测量技术基础》。NIST 的<a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr111.htm">质量与可靠性</a>和<a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm">删失数据</a>分别对应上面两段。只做纸上评审，无需操作机床。</p>
+</article>
+<article id="工业设计与人机工程" tabindex="-1">
+<div class="meta"><span>12 / 13　·　工业设计与人机工程</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>第一次使用，能把角度调对吗？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="index.html#domain-mechanical">机械</a> · <a href="knee.html">右膝演示</a></p>
+<p>假设给右膝模型配一个桌面控制器，使用者需要反复比较两种姿态，偶尔还要停在任意角度。工业设计要考虑外形、布局、材料和使用过程。人机工程关注人的动作、感知和判断怎样与产品配合。先做纸样，不需要制作硬件。</p>
+<h2>先试两个任务，再选形状</h2>
+<p>把模型设到 0°。记录自己完成两项任务的过程。第一项在 0° 与 90° 之间往返三次。第二项从 0° 调到 37°，读出踝点的高度，再返回起点。可以用现有角度按钮、滑块、键盘和拖动踝点等方法。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>候选方案</th>
+<th>能帮上什么忙</th>
+<th>什么情况可能出错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · 只有三个固定角按钮</td>
+<td>0°、45°、90° 可直接切换</td>
+<td>仅靠三个按钮无法选到 37°</td>
+</tr>
+<tr>
+<td>B · 连续调节并显示数值</td>
+<td>能探索整个区间</td>
+<td>调得太快可能越过目标，手指可能挡住数字</td>
+</tr>
+<tr>
+<td>C · 常用角按钮加连续调节</td>
+<td>兼顾复位与探索</td>
+<td>占用面积更大，要让两个控件显示同一角度</td>
+</tr>
+</tbody>
+</table></div>
+<p>可以用纸估算<strong>操作余量</strong>。画 90 mm 长的直线，均匀映射 0°～90°。每 1° 占 1 mm。若手指定位偏差假设为 ±2 mm，理想线性映射下会带来 ±2° 的偏差。把轨道画成 180 mm，在同样假设下为 ±1°。这些是比较草图的假设，不代表人体测量数据或产品标准。</p>
+<h2>做一次公平的比较</h2>
+<ol>
+<li>先自己试，以后如有自愿的首次使用者，取得同意再观察。给相同的起始角、目标和显示方式，换一位使用者时交换方案顺序。只说任务，不暗示要按哪个按钮。</li>
+<li>在两张等大的纸上分别画 B、C 的俯视图。标出握持位置、指尖经过哪里、读数是否被遮住、误碰后怎样撤回。用纸样看布局，用网页看真实操作，记录中分清两种证据。</li>
+<li>假设目标为 37° ±1°，到达后由使用者说出当前角度。记下最终角度、用时（s）、误操作次数、是否求助和第一处卡住的位置。失败也留一行，不把失败的慢记录丢掉。</li>
+</ol>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>方案与任务</th>
+<th style="text-align: right;">起始 / °</th>
+<th style="text-align: right;">目标 / °</th>
+<th>实际 / °</th>
+<th>用时 / s</th>
+<th>是否独立完成</th>
+<th>观察与下一处修改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C · 任意角</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">37</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>自检 · 甲用 3 s 调到 40°，乙用 7 s 调到 38°，哪个完成任务？</summary>
+<p>网页上 37° 时高度约为 146.3 mm。按假设的 36°～38° 验收区间，只有乙达到角度要求。先核对完成率和误差，再比较完成者的时间。单次自测只能暴露问题，不能推断所有使用者的偏好。</p>
+</details>
+<p>跟着 <a href="https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/">MIT 产品设计与开发课程</a>从用户需求走到原型，再读 <a href="https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing">GOV.UK 的主持式可用性测试指南</a>，学习如何观察和提问。最后给图纸标一处基于观察的变化，并安排一次相同任务的复测。</p>
+</article>
+<article id="创新与科学研究方法" tabindex="-1">
+<div class="meta"><span>13 / 13　·　创新与科学研究方法</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>闪得一样快，能亮得更久吗？</h1>
+<p><a href="#start">跨领域学习路线</a> · <a href="roadmap.html">自主作品怎样开始</a> · <a href="#record">练习记录</a></p>
+<p>设想做一盏桌面提示灯。使用者觉得亮的时间太短，却希望每轮节奏不变。先让这个想法变成一个可以被反例推翻的判断，然后再谈方案。</p>
+<h2>把“更好”拆成两个问题</h2>
+<ol>
+<li><strong>物理上做得到吗？</strong> 在<a href="index.html#practice">理想闪灯网页</a>中，要求相对原方案稳态周期变化不超过 1%，每轮亮灯时间至少增加 0.10 s。</li>
+<li><strong>对人有用吗？</strong> 在同一环境和任务下，使用者是否更容易注意到提示，而且愿意继续用？这要靠使用观察。时间变长并不能直接回答偏好问题。</li>
+</ol>
+<p>这些是假设场景与课堂指标，只改网页参数。原项目器件、接线和验收条件保持原样。</p>
+<h2>提出不同原理的方案</h2>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>想法</th>
+<th>值得先验证的假设</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只加大电容</td>
+<td>亮灯会延长，周期还能不变</td>
+<td>用 20 µF 做一轮反例</td>
+</tr>
+<tr>
+<td>重新分配充、放电时间</td>
+<td>在总时间内挪一段给亮灯</td>
+<td>只在网页上比较两组定时电阻</td>
+</tr>
+<tr>
+<td>改用软件计时</td>
+<td>能独立设定两段时间，且愿意承担编程和时钟误差</td>
+<td>先在纸上列两个时刻，不急着换硬件</td>
+</tr>
+</tbody>
+</table></div>
+<p>若目标只需要现成的提示效果，还可比较购买现成模块的可调范围、交付时间和成本。若委托他人设计，交接的是可测的节奏和亮灯时长。选哪个要看学习目标与约束。</p>
+<h2>做能区分猜想的最小实验</h2>
+<p>由<a href="#工程数学">工程数学</a>可知，周期与 <code>(RA + 2 RB) × C1</code> 成正比，亮灯时间与 <code>(RA + RB) × C1</code> 成正比。固定 C1，若 RB 减少 18 kΩ，RA 增加 36 kΩ，总周期的电阻项不变，亮灯的电阻项却增加 18 kΩ。两只电阻联动是一次有明确约束的比较，不能用来单独估计某一只的作用。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align: right;">RA</th>
+<th style="text-align: right;">RB</th>
+<th style="text-align: right;">C1</th>
+<th style="text-align: right;">预测亮 / s</th>
+<th style="text-align: right;">预测灭 / s</th>
+<th style="text-align: right;">预测周期 / s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · 原值</td>
+<td style="text-align: right;">10 kΩ</td>
+<td style="text-align: right;">68 kΩ</td>
+<td style="text-align: right;">10 µF</td>
+<td style="text-align: right;">0.541</td>
+<td style="text-align: right;">0.471</td>
+<td style="text-align: right;">1.012</td>
+</tr>
+<tr>
+<td>B · 只改电容</td>
+<td style="text-align: right;">10 kΩ</td>
+<td style="text-align: right;">68 kΩ</td>
+<td style="text-align: right;">20 µF</td>
+<td style="text-align: right;">1.081</td>
+<td style="text-align: right;">0.943</td>
+<td style="text-align: right;">2.024</td>
+</tr>
+<tr>
+<td>C · 重新分配</td>
+<td style="text-align: right;">46 kΩ</td>
+<td style="text-align: right;">50 kΩ</td>
+<td style="text-align: right;">10 µF</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.347</td>
+<td style="text-align: right;">1.012</td>
+</tr>
+</tbody>
+</table></div>
+<p>在模型中先做 A，再做 B、C，最后恢复 A。接通后使用「04 · 下门限翻转」切到稳态。以网页精度记录后再对照预测，跳过首次充电。<strong>开始前先写下什么结果会推翻自己的方案</strong>。若 C 相对 A 的周期变化超过 1%，或亮灯增量达不到 0.10 s，就要回查推导、单位与模型设定。</p>
+<details>
+<summary>核对答案 · 哪个方案值得继续？</summary>
+<p>B 的周期加倍。C 在标称模型中改变亮灯时间约 <code>ln(2) × 18 kΩ × 10 µF = 0.1248 s</code>，周期不变，值得继续观察。两组元件若各自有误差，标称相等不保证实物相等。仅考虑 A、C 各自的电阻 ±1% 且共用同一只电容，电阻项之比最坏可达 <code>1.01/0.99 ≈ 1.0202</code>，已高出约 2.02%。实际判定还要重新核对器件和测量误差。</p>
+</details>
+<h2>让下一次检验更有用</h2>
+<p>原理推导和网页共享公式，彼此一致只能说明模型实现符合推导。下一步若要看提示是否更容易被注意，需明确任务、环境、漏看次数、比较顺序和终止条件。先按<a href="#工业设计与人机工程">人机工程练习</a>规划自愿观察，保留不支持方案的结果。不要把推算填成观察。</p>
+<p>接下来用英国 Design Council 的<a href="https://www.designcouncil.org.uk/resources/the-double-diamond/">双钻设计过程</a>练习先探索问题再比较方案。随后查 <a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm">NIST 实验设计入门</a>，区分可控变量和要观察的结果。用<a href="#测量与实验设计">测量与实验设计</a>安排对照。最后写下自己做的选择、AI 或他人提供的建议、反例和仍缺的证据。</p>
+</article>
+<article id="record" tabindex="-1">
+<div class="meta"><span>记录自己的判断</span><a href="index.html#knowledge">回到手记 ↗</a></div>
+<h1>一次练习记录</h1>
+<p><a href="#start">返回学习路线</a></p>
+<p>用下面这几行记录一次自己的判断。建议先填“预测”和“会推翻它的结果”，做完后再补其余内容。独立练习记在对应学科或工程领域，某件作品的原始记录跟随该作品。这里留作空白模板。</p>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><pre><code class="language-text">日期与问题
+我想帮助谁，在什么场景下实现什么效果
+先固定哪些条件，只比较什么
+数据来自纸上假设、模型、资料、实测还是使用观察
+我的预测和允许范围（带单位）
+看到什么结果就要改变判断
+原始记录与版本链接
+实际观察和差异（未做的写待验证）
+现在能下什么结论，仍不能说明什么
+我的决定，以及 AI、工具或合作者分别做了什么
+下一次换个场景，准备怎么验证
+</code></pre></div>
+<h2>数值题可加一行表</h2>
+<div class="scroll" tabindex="0" aria-label="内容可横向滚动"><table>
+<thead>
+<tr>
+<th>条件与单位</th>
+<th>预期</th>
+<th>观察</th>
+<th>两者差值</th>
+<th>与什么界限比较</th>
+<th>还缺哪项证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table></div>
+<h2>示例如何区分证据</h2>
+<p>假设正在比较<a href="feedback-control.html">反馈实验</a>的两种采样间隔。固定增益 3、负载 50 µA，只把 50 ms 改为 100 ms。若两条闭环曲线都稳定，再检查原来的判断。保存两份 CSV，注明它们是模型导出。脚本能复算这些采样点，实际硬件上的延迟和波动仍然未知。</p>
+<p>想继续做成作品时，到作品入口写下使用目标。知识节点和整维等级按验收进度分别判断。</p>
+</article>
+    <div class="turn" hidden><a id="prev" href="#start"></a><a id="next" href="#start"></a></div>
+  </main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const chapters = Array.from(document.querySelectorAll('article'));
+const topics = Array.from(document.querySelectorAll('nav a'));
+const aside = document.querySelector('aside');
+function filter() {
+  const term = $('find').value.trim().toLowerCase();
+  let count = 0;
+  for (const topic of topics) {
+    const question = topic.dataset.question;
+    topic.hidden = Boolean(question && !(question + topic.textContent).toLowerCase().includes(term));
+    if (question && !topic.hidden) count++;
+  }
+  $('empty').hidden = count > 0;
+}
+function showMenu(show) {
+  aside.classList.toggle('expanded', show);
+  $('menu').setAttribute('aria-expanded', String(show));
+  $('menu').textContent = show ? '收起目录' : '专题目录';
+  if (show) $('find').focus();
+}
+function step(id, position, previous) {
+  const topic = topics[position], link = $(id);
+  link.hidden = !topic;
+  if (topic) {
+    link.href = topic.getAttribute('href');
+    const name = topic.textContent.replace(/^[0-9]+/,'');
+    link.textContent = previous ? '← ' + name : name + ' →';
+  }
+}
+function display(moveFocus) {
+  let key = 'start';
+  try { key = decodeURIComponent(location.hash.slice(1)) } catch {}
+  const index = Math.max(0, chapters.findIndex(ch => ch.id === key));
+  for (const [i,chapter] of chapters.entries()) {
+    chapter.hidden = i !== index;
+    if (i === index) topics[i].setAttribute('aria-current','page');
+    else topics[i].removeAttribute('aria-current');
+  }
+  const chosen = chapters[index];
+  document.title = (index > 0 && index < topics.length-1 ? chosen.id + ' · ' : '') +
+    chosen.querySelector('h1').textContent + ' · 六边形工程师';
+  $('current').textContent = topics[index].textContent.replace(/^[0-9]+/,'');
+  showMenu(false);
+  $('find').value = '';
+  filter();
+  step('prev',index-1,true);
+  step('next',index+1,false);
+  if (moveFocus) chosen.focus({preventScroll:true});
+  if (matchMedia('(min-width:891px)').matches) {
+    const item = topics[index];
+    if (item.offsetTop < aside.scrollTop || item.offsetTop+item.offsetHeight > aside.scrollTop+aside.clientHeight)
+      aside.scrollTop = item.offsetTop - aside.clientHeight / 2;
+  }
+  window.scrollTo(0,0);
+}
+$('find').addEventListener('input',filter);
+$('find').addEventListener('keydown',event=>{
+  if (event.key === 'Enter') topics.find(t => t.dataset.question && !t.hidden)?.click();
+});
+$('menu').addEventListener('click',()=>showMenu(!aside.classList.contains('expanded')));
+document.addEventListener('keydown',event=>{
+  if (event.key === 'Escape' && aside.classList.contains('expanded')) {
+    showMenu(false);
+    $('menu').focus();
+  }
+});
+document.addEventListener('click',event=>{
+  const a = event.target.closest('a[href^="#"]');
+  if (a && a.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    event.preventDefault();
+    display(true);
+  }
+});
+window.addEventListener('hashchange',()=>display(true));
+document.body.classList.add('enhanced');
+$('find').hidden = document.querySelector('.turn').hidden = false;
+display(false);
+</script>
+</body>
+</html>

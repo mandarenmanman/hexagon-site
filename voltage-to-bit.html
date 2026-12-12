@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电压怎样变成一个位 · 反相器的增益</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--text:#1b2c39;--muted:#596a78;--line:#d5dfe7;--soft:#edf2f6;--bit:#b16712;--out:#287eac;--active:#168573}@media(prefers-color-scheme:dark){:root{--bg:#121d26;--card:#1a2a36;--text:#eef4f8;--muted:#b3c2cc;--line:#3c5160;--soft:#253845;--bit:#ffc071;--out:#77cbf4;--active:#74d6be}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:28px 22px 45px}h1{font-size:clamp(25px,3.8vw,36px);line-height:1.3;margin:10px 0}h2{font-size:19px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px;font-weight:500;color:var(--muted)}p{margin:8px 0}a{color:var(--out)}.muted{color:var(--muted)}.small{font-size:13px}.panel{padding:20px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--text);color:var(--card)}button:focus-visible,input:focus-visible{outline:3px solid var(--out);outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}label{display:block;font-size:13px;color:var(--muted)}input[type=range]{width:100%;min-height:32px;accent-color:var(--out)}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.read{padding:12px;background:var(--soft);border-radius:10px}.read span{display:block;font-size:12px;color:var(--muted)}.read strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;font-weight:600}
+.state{background:var(--soft);border-left:4px solid var(--bit);padding:11px 14px;margin:14px 0;font-size:14px}
+canvas{width:100%;display:block;border-radius:10px}
+#aZone[data-zone=steep]{color:var(--bit)}#aZone[data-zone=flat]{color:var(--active)}
+#bInside[data-settled=true]{color:var(--active)}#bInside[data-settled=false]{color:var(--bit)}
+.payoff{border-left:4px solid var(--active)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:13px}
+details.panel summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){.reads{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+
+<p class="small muted">电子交互实验 / 从电压到位</p>
+<h1>电压怎样变成一个位：反相器的增益</h1>
+<p class="muted">「0 和 1」不是电的性质，是<b>带增益的电路造出来的</b>。这一页只讲这一件事：为什么一条连续的曲线，能把模糊的电压变成干脆的两个状态。</p>
+
+<section class="panel">
+<h2>第一件事：反相器不是开关，是一条曲线</h2>
+<p>课本里说反相器「输入高则输出低」。但真实的输入输出关系是一条连续曲线，不是两级台阶。拖动输入电压，看输出怎么变——注意中间那一段。</p>
+
+<div class="controls">
+  <div>
+    <label for="aRange">输入电压：<output id="aVin">2.20 V</output></label>
+    <input id="aRange" type="range" min="0" max="5" step="0.01" value="2.2">
+  </div>
+</div>
+
+<div class="reads">
+  <div class="read"><span>输入电压</span><strong id="aVin2">2.20 V</strong></div>
+  <div class="read"><span>输出电压</span><strong id="aVout">—</strong></div>
+  <div class="read"><span>该点增益</span><strong id="aGain">—</strong></div>
+  <div class="read"><span>输出对应的位</span><strong id="aBit">—</strong></div>
+</div>
+
+<canvas id="curve" role="img" aria-label="反相器传递曲线：输入从 0 到 5 伏，输出从约 5 伏下降到约 0 伏，中间一段非常陡，该段的增益绝对值大于 1。"></canvas>
+<p class="state" id="aZone" role="status" aria-live="polite">—</p>
+<p class="small">转换区约 <b id="regionLabel">—</b>，峰值增益约 <b id="peakGainLabel">—</b>。曲线参数取 <span id="vsLabel">—</span>。</p>
+<p class="small muted">「输出对应的位」按<b>输出</b>落在哪一侧判断：高于转换区上界记 1，低于下界记 0，落在转换区内就记「不确定」——这和第二张图用的是同一条规则。注意位是由输出决定的，所以输入低的时候输出反而是 1。</p>
+<p><b>观察动作：</b>把滑块停在 2.45 V，记下输出；再拖到 2.55 V，只差 0.10 V，输出却从一端跳到另一端。这就是增益——输入的小差别被放大成大差别。</p>
+</section>
+
+<section class="panel">
+<h2>第二件事：串两级，模糊就变干脆</h2>
+<p>现实里的输入总是脏的：有噪声、有容差、有温漂。下面给一个带抖动的输入，让它逐级通过反相器。看每一级输出「停在转换区内的时间」怎样变化——这个比例越小，信号越干脆。</p>
+
+<div class="controls">
+  <div>
+    <label for="bCenterRange">输入中心电压：<output id="bCenter">2.50 V</output></label>
+    <input id="bCenterRange" type="range" min="1.5" max="3.5" step="0.01" value="2.5">
+  </div>
+  <div>
+    <label for="bAmpRange">输入抖动幅度（单边，峰峰约为它的两倍）：<output id="bAmp">0.30 V</output></label>
+    <input id="bAmpRange" type="range" min="0" max="0.80" step="0.01" value="0.30">
+  </div>
+</div>
+
+<div class="row">
+  <span class="small muted">看第几级：</span>
+  <button id="stage0" aria-pressed="false">输入</button>
+  <button id="stage1" aria-pressed="false">第 1 级</button>
+  <button id="stage2" aria-pressed="true">第 2 级</button>
+  <button id="stage3" aria-pressed="false">第 3 级</button>
+</div>
+
+<canvas id="cascade" role="img" aria-label="四条堆叠的波形：输入带抖动，第一级输出摆动幅度更大，第二级和第三级输出已经接近零伏或五伏的满幅方波。"></canvas>
+
+<div class="reads">
+  <div class="read"><span>当前看第几级</span><strong id="bStages">2</strong></div>
+  <div class="read"><span>输出跨度（峰峰）</span><strong id="bSpan">—</strong></div>
+  <div class="read"><span>停在转换区内的时间</span><strong id="bInside">—</strong></div>
+  <div class="read"><span>是否定形</span><strong id="bSettled">—</strong></div>
+</div>
+<p class="state" id="bVerdict" role="status" aria-live="polite">—</p>
+<p><b>为什么看「停在转换区内的时间」而不是看跨度：</b>一个正在切换的信号，跨度本来就会铺满 0～5 V，看跨度分不出「干脆」和「来回摆」。真正决定可靠性的，是它有多长时间赖在转换区里没做决定。</p>
+<p><b>观察动作一：</b>抖动保持 0.30 V，依次点第 1、2、3 级。停在转换区内的时间从 17.6 % 降到 1.2 %，再降到 0.1 %——每过一级就少一个数量级，这就是「再生」。</p>
+<p><b>观察动作二：</b>把抖动调到 0.05 V。第 1 级输出仍有 94.8 % 的时间待在转换区里，第 2 级剩 7.5 %，要到第 3 级才降到 0.8 %。模糊的东西不会自己变干脆，得靠一级一级放大。</p>
+<p><b>观察动作三：</b>把中心电压拖到 1.5 V 或 4.0 V，抖动随便调——转换区内的时间立刻变成 0 %。输入本身离转换区够远时，一级反相器都不需要。</p>
+</section>
+
+<section class="panel payoff">
+<h2>所以「不确定区」到底危险在哪里</h2>
+<p>前面说过 1.5～3.0 V 是不确定区。现在可以把它说得更准：<b>危险不是「读不出来」，而是「决定权交给了噪声」。</b></p>
+<p>看第二张图。当输入中心落在转换点附近、抖动又很小的时候，信号会长时间停在转换区内。这时芯片读到的永远是确定的 0 或 1——它不会报错，也不会告诉你「我不确定」——但那个值由那一瞬间的噪声决定，没有意义。这比「读不出来」更糟：你收到的是一个看起来完全正常的错误结果。</p>
+<p>反过来，只要输入离转换点足够远（要么接近 0 V，要么接近 5 V），噪声就没有投票权。这就是数字电路可靠的全部秘密，也是<b>上拉／下拉电阻真正的用处</b>——它的作用不是「给一个默认值」，而是把电位推到远离转换区的地方，让噪声失去决定权。同理，这也是为什么 3.3 V 的器件直接接 5 V 信号会出问题：不是电压「太高」，而是转换点跟着供电变了，原本干脆的信号落进了转换区。</p>
+<p>下一步可以回到 <a href="circuit-to-code.html">从电路到代码</a>，看这个位怎样变成寄存器、再变成引脚电压。</p>
+</section>
+
+<details class="panel">
+<summary>模型、公式与限制</summary>
+<p><b>本页只有曲线和波形，没有电路图，因此没有使用 @skillpet/circuit，可完全离线运行。</b></p>
+<p><b>传递曲线</b>用 <code>Vout = (VCC/2) · (1 − tanh((Vin − VCC/2) / VS))</code>，VCC = 5.0 V，VS = 0.25 V。<b>这是一个教学形状，不对应任何具体型号。</b>真实的 CMOS 反相器曲线由 NMOS 与 PMOS 的尺寸比决定，通常并不对称：转换点往往偏离 VCC/2，两侧平台也不是平的，还随供电电压、温度和器件批次变化。实际设计必须查数据手册的 V<sub>IL</sub>／V<sub>IH</sub>／V<sub>OL</sub>／V<sub>OH</sub> 规格，不能用本页的曲线代替。</p>
+<p><b>增益</b>是曲线在该点的斜率，负号表示反相。峰值增益出现在转换点，等于 −(VCC/2)/VS。转换区按「增益绝对值大于 1」定义，也就是 <code>|Vin − VCC/2| &lt; VS · arcosh(√((VCC/2)/VS))</code>，在本页参数下约为 2.05～2.95 V。这一定义只描述「小变化被放大」的区间，不等于器件手册里的噪声容限指标。</p>
+<p><b>级联</b>按理想情况逐级套用同一条曲线：忽略传播延迟、负载效应、输入电容、级间串扰和上升下降时间，也忽略每级的输出电流能力限制。真实级联还受速度和扇出约束。图上的「抖动」是两个不成整数倍的正弦叠加（0.6·sin(2π·3t) + 0.4·sin(2π·4.7t)），是确定性的，便于复现，<b>不是真实噪声</b>；它的实际峰值约为 0.94，所以「抖动幅度」滑块给的是单边名义值，真实峰峰略小于它的两倍。真实噪声是随机的，而且可能瞬间偏离更远。</p>
+<p><b>「停在转换区内的时间」</b>按时间采样统计输出落在增益区（|增益| &gt; 1 的那一段）内的比例，判定「已定形」的阈值取 5 %。这是一个教学用的启发式指标，<b>不是数据手册里的噪声容限</b>；真实器件的可靠性要用 V<sub>IL</sub>／V<sub>IH</sub>／V<sub>OL</sub>／V<sub>OH</sub> 和噪声容限来算。另外本页的级联没有时间动态——只做逐点函数映射，不模拟上升沿速度——所以这个比例反映的是「有多长时间处于增益区」，不代表实际切换速率，也不代表传播延迟。</p>
+<p><b>本页没有讨论</b>：正反馈与迟滞（施密特触发器怎样把转换点分成两个）、锁存器与触发器怎样用两个反相器记住一个位、时钟与时序。这些是后续内容，不在本页范围内。</p>
+<p>未进行 SPICE、ERC、DRC 或实物测量。</p>
+<p>原理参考：<a href="https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf">ATmega328P 数据手册</a>（电气特性章节的输入输出电平规格）。</p>
+</details>
+
+<footer class="small muted">2026-09-19 · v1.0 · 可离线运行 · <a href="index.html#catalog">实验目录</a> · <a href="circuit-to-code.html">返回从电路到代码</a></footer><noscript>请启用 JavaScript 以运行动画。</noscript>
+</main><script src="voltage-to-bit.js"></script></body></html>

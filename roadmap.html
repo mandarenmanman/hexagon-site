@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<meta name="description" content="培养可以迁移的创造能力。面对自己想实现、做法尚未确定的构想，能借助 AI 从不同领域寻找原理，调动社会已有的工具、工艺和专长，亲自主导关键取舍，用实验和实际使用结果检验作品。">
+<title>成长路线 · 六边形工程师</title>
+
+<style>
+:root{
+  --paper:#f8f6ee;--ink:#202f2b;--jade:#235b4d;--deep:#163f36;--muted:#5e685f;
+  --red:#a63928;--line:#c8cabe;--faint:#e3e2d8;
+  --font-body:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --font-display:"KaiTi","STKaiti","Kaiti SC","楷体","Songti SC",serif;
+  --font-label:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --font-code:Consolas,"Cascadia Mono","SFMono-Regular",monospace;
+  --font-number:Georgia,"Times New Roman",var(--font-body);
+  color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--font-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("hemp-paper-fine-texture.png") repeat 50% 0/760px auto;opacity:.115;pointer-events:none}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+h1,h2,h3,h4,.serif{font-family:var(--font-display);line-height:1.35}
+a{color:var(--jade);text-decoration:none;text-underline-offset:.25em}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+button,summary,a{touch-action:manipulation}
+button,summary{cursor:pointer}
+button:disabled{cursor:default}
+code,kbd,pre{font-family:var(--font-code)}
+svg,img{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+::selection{background:#d7e5d8;color:#132c23}
+.muted{color:var(--muted)}
+.seal{width:41px;height:42px;transform:rotate(-3deg);color:var(--red)}
+.chapter,.ink-link{font:14px/1.65 var(--font-label)}
+.chapter{color:var(--red);letter-spacing:.13em}
+.skip{position:fixed;left:12px;top:-100px;z-index:90;background:var(--deep);padding:8px 16px;color:white}
+.skip:focus{top:10px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+
+.reader-header{border-bottom:1px solid var(--line);background:#f9f7eff2;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.reader-top,.reader-shell{max-width:1290px;margin:auto;padding:0 25px}
+.reader-top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.reader-logo{display:flex;align-items:center;gap:11px;color:var(--ink);font:700 23px/1.35 var(--font-display);letter-spacing:.04em}
+.reader-logo:hover{text-decoration:none}
+.reader-logo .seal{width:38px;height:39px}
+.reader-progress{height:2px}
+.reader-progress>div{height:100%;width:0;background:var(--red)}
+.reader-shell{padding-bottom:45px}
+.reader-hero{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:40px 0 28px;border-bottom:1px solid #97ab9d}
+.reader-hero h1{font-size:45px;letter-spacing:.07em;line-height:1.25;margin:11px 0 0}
+.reader-meta{font:13px/1.85 var(--font-label);color:var(--muted);margin-bottom:5px}
+.reader-meta a{margin-left:15px;color:var(--jade)}
+.table-tip{display:none}
+.reader-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:clamp(35px,5vw,80px);padding-top:32px;align-items:start}
+.reader-sidebar{position:sticky;top:99px;max-height:calc(100vh - 124px);overflow:auto;padding:0 12px 7px 0}
+.reader-sidebar nav{display:flex;flex-direction:column;gap:3px;margin:14px 0 20px}
+.reader-sidebar nav a{font:14px/1.8 var(--font-label);padding:8px 0;border-bottom:1px solid var(--line);color:var(--jade)}
+.reader-sidebar nav a[aria-current]{color:var(--red);border-color:var(--red)}
+.reader-sidebar .muted{font:13px/1.8 var(--font-label)}
+.reader-sidebar .ink-link{display:inline-block;margin:15px 0 0}
+.reader-mobile-toc{display:none;margin-top:20px;padding:11px 16px;border:1px solid var(--line)}
+.reader-mobile-toc summary{font:17px/1.6 var(--font-label);color:var(--deep)}
+.reader-mobile-toc nav{display:grid;padding:11px 0 4px}
+.reader-mobile-toc a{color:var(--jade);font:15px/1.7 var(--font-label);padding:9px 0;border-bottom:1px solid var(--faint)}
+.reader-mobile-toc a:last-child{border:0}
+.prose{min-width:0;max-width:900px;font-family:var(--font-body);font-size:16px;line-height:2;overflow-wrap:anywhere}
+.prose h2{font-size:28px;line-height:1.45;letter-spacing:.05em;margin:50px 0 22px;padding-top:25px;border-top:1px solid var(--line);color:var(--ink)}
+.prose>h2:first-child{margin-top:0;padding-top:0;border:0;font-size:24px}
+.prose h3{font-size:22px;line-height:1.5;margin:30px 0 16px}
+.prose h4{font-size:19px;margin:24px 0 14px}
+.prose h2,.prose h3,.prose h4{scroll-margin-top:12px}
+.prose p{margin:14px 0}
+.prose a{color:var(--jade);text-decoration:underline}
+.prose strong{font-weight:650;color:var(--ink)}
+.prose blockquote{margin:20px 0;padding:10px 18px;border-left:3px solid var(--red);background:#e2e9d94f}
+.prose blockquote p{margin:8px 0}
+.prose ul,.prose ol{padding-left:24px;margin:16px 0}
+.prose ul{list-style:disc}
+.prose ol{list-style:decimal}
+.prose li{margin:8px 0;padding-left:3px}
+.prose li>p{margin:8px 0}
+.prose code{background:#7d6b4c12;padding:2px 5px;font-size:.88em;border-radius:2px}
+.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e2e9d94f;border:1px solid var(--line);padding:18px}
+.prose pre code{padding:0;background:none}
+.table-scroll{overflow:auto;margin:20px 0;border:1px solid var(--line)}
+.prose table{border-collapse:collapse;width:100%;min-width:550px;font-size:13px;line-height:1.8}
+.prose th,.prose td{padding:12px 14px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+.prose th{font-weight:600;background:#d6e5d555;color:#414e3e}
+.prose tbody tr:last-child td{border-bottom:0}
+.reader-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:48px;font:13px/1.6 var(--font-label);color:var(--muted)}
+@media(max-width:1000px){
+  .reader-layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .reader-sidebar{display:none}
+  .reader-mobile-toc{display:block}
+  .reader-hero h1{font-size:36px}
+  .reader-shell{padding:0 20px 36px}
+  .reader-top{height:66px;padding:0 20px}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:68px}
+  .reader-top{height:60px;gap:8px}
+  .reader-logo{font-size:19px;gap:8px}
+  .reader-logo .seal{width:31px;height:33px}
+  .reader-hero{padding:25px 0 17px;gap:10px}
+  .reader-hero h1{font-size:31px}
+  .reader-hero .chapter,.reader-top>a:last-child,.reader-meta{font-size:12px}
+  .reader-layout{padding-top:24px}
+  .table-tip{display:block;font:12px/1.75 var(--font-label);color:var(--muted);margin-top:10px}
+  .prose{font-size:15px;line-height:1.9}
+  .prose>h2:first-child,.prose h2{font-size:23px}
+  .prose h3{font-size:20px}
+  .prose blockquote{padding:6px 11px}
+  .prose .table-scroll{overscroll-behavior-x:contain}
+}
+@media print{
+  .reader-header,.reader-sidebar,.reader-mobile-toc,.reader-footer,.skip,body::before{display:none}
+  .reader-layout{display:block}
+  .reader-shell{max-width:none;padding:0}
+  .reader-hero{padding:0}
+  .prose{max-width:none;font-size:11pt}
+  body{background:white!important;color:black}
+  .table-scroll{overflow:visible}
+  .prose table{min-width:0}
+  .prose h2{break-after:avoid}
+  .prose a{color:black}
+}
+</style>
+</head>
+<body>
+<a href="#route-content" class="skip">跳到路线正文</a>
+<header class="reader-header">
+  <div class="reader-top">
+    <a href="index.html" class="reader-logo"><svg class="seal" viewBox="0 0 44 45" aria-hidden="true">
+        <path d="M4 1 40 2Q43 2 43 6L42 39Q42 43 39 43L5 44Q1 44 1 40L2 5Q2 1 4 1Z" fill="currentColor"/>
+        <path d="M5 5H39V40H5Z" fill="none" stroke="#f9eee1" stroke-width="1.1"/>
+        <g stroke="#fff6e7" stroke-width="2" stroke-linejoin="round" stroke-linecap="square" fill="none">
+          <path d="M20 9h3v5M10 15h24v4M10 15v4M17 21v6l-6 5v3M27 21v6l6 5v3"/>
+        </g>
+      </svg>六边形工程师</a>
+    <a href="index.html#journey" class="ink-link">返回手记 ↗</a>
+  </div>
+  <div class="reader-progress" role="progressbar" aria-label="阅读位置" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+</header>
+<main class="reader-shell">
+  <section class="reader-hero" aria-labelledby="page-title">
+    <div>
+      <p class="chapter">成长路线 · 七卷</p>
+      <h1 id="page-title">从想法到作品</h1>
+    </div>
+    <p class="reader-meta">公开节选　学科导学</p>
+  </section>
+  <details class="reader-mobile-toc">
+    <summary>章节目录</summary>
+    <nav aria-label="手机章节目录"><a href="#卷一--志向与起点">卷一 · 志向与起点</a><a href="#卷二--根基">卷二 · 根基</a><a href="#卷三--六路技艺">卷三 · 六路技艺</a><a href="#卷四--主线行程">卷四 · 主线行程</a><a href="#卷五--项目历练">卷五 · 项目历练</a><a href="#卷六--装备与准入">卷六 · 装备与准入</a><a href="#卷七--验收与复盘">卷七 · 验收与复盘</a></nav>
+  </details>
+  <p class="table-tip">表格较宽时，左右滑动可看其余列。</p>
+  <div class="reader-layout">
+    <aside class="reader-sidebar">
+      <p class="chapter">章节目录</p>
+      <nav aria-label="纲领章节目录"><a href="#卷一--志向与起点">卷一 · 志向与起点</a><a href="#卷二--根基">卷二 · 根基</a><a href="#卷三--六路技艺">卷三 · 六路技艺</a><a href="#卷四--主线行程">卷四 · 主线行程</a><a href="#卷五--项目历练">卷五 · 项目历练</a><a href="#卷六--装备与准入">卷六 · 装备与准入</a><a href="#卷七--验收与复盘">卷七 · 验收与复盘</a></nav>
+      <p class="muted">从感兴趣的一卷开始，选一个可以动手检验的问题。</p>
+      <a href="index.html#practice" class="ink-link">回到今日实验 ↗</a>
+    </aside>
+    <article id="route-content" class="prose" aria-label="修行纲领全文"><h2 id="修行纲领--成长路线">修行纲领 · 成长路线</h2>
+<blockquote>
+<p>长期目标：培养可以迁移的创造能力。面对自己想实现、做法尚未确定的构想，能借助 AI 从不同领域寻找原理，调动社会已有的工具、工艺和专长，亲自主导关键取舍，用实验和实际使用结果检验作品。<br />
+执行策略：以数学、物理、化学、生物和计算机为共同基础，从已有软件背景出发，用六维工程实践训练这项能力。电子是第一个深入练习的领域，先学电学、半导体、器件和电路，再按接口与制造需要加入嵌入式、PCB 和结构设计。CNC 按需加入，市电实操进入正规培训体系。<br />
+版本：v2.3，2026-12-12。增加跨领域导学，用电子和机器人练习连接学科、工程判断与验证。</p>
+</blockquote>
+<p><a href="index.html">研习手记</a> · <a href="study.html">专题导学</a> · <a href="index.html#catalog">实验目录</a></p>
+<p><strong>从眼前的一次验证开始，沿前置条件走向完整交付。</strong> 本文负责目标与行路顺序；领域知识地图负责节点状态，项目记录保存成果，验收表负责等级。侠客称谓用于章节导航，工程术语与验收条件保持明确。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>卷目</th>
+<th>要回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#卷一--志向与起点">卷一 · 志向与起点</a></td>
+<td>想造什么，已有怎样的背景与条件？</td>
+</tr>
+<tr>
+<td><a href="#卷二--根基">卷二 · 根基</a></td>
+<td>要补哪些原理，怎样连接电路与代码？</td>
+</tr>
+<tr>
+<td><a href="#卷三--六路技艺">卷三 · 六路技艺</a></td>
+<td>六维怎样协作，何时加入其他领域？</td>
+</tr>
+<tr>
+<td><a href="#卷四--主线行程">卷四 · 主线行程</a></td>
+<td>当前下一步是什么，何时进入下一阶段？</td>
+</tr>
+<tr>
+<td><a href="#卷五--项目历练">卷五 · 项目历练</a></td>
+<td>怎样从观察中形成构想、选择原理，并做出可检验的作品？</td>
+</tr>
+<tr>
+<td><a href="#卷六--装备与准入">卷六 · 装备与准入</a></td>
+<td>需要哪些工具、场地、保护与训练？</td>
+</tr>
+<tr>
+<td><a href="#卷七--验收与复盘">卷七 · 验收与复盘</a></td>
+<td>如何判断作品是否达标、经验能否迁移，并记录领域进展？</td>
+</tr>
+</tbody>
+</table></div>
+<p>章节内部保留原编号与标题，方便已有章节引用继续使用；卷目决定本次阅读顺序。</p>
+<h2 id="卷一--志向与起点">卷一 · 志向与起点</h2>
+<h3 id="0-目标与起点">0. 目标与起点</h3>
+<p>长期愿景是尽可能广泛地理解并亲手制造事物，当前六维工程路线是第一阶段载体。技术知识的范围不以预算为筛选条件；进入具体实验或制造时，仍要确认工艺、设备、计量、场地和人员条件。使用现成元件完成设备，与从原料制备材料、器件和制造设备，是不同深度的目标，项目开工时应明确边界。</p>
+<p>独立主导一件作品，体现在能说明自己为何想做它、为何选定这种原理，以及怎样知道它做成了。实现过程中可以采用成熟部件、借用设备或委托专业人员。评价这项能力时，也要看自己能否说清外部环节该交付什么，并把各部分合起来验证。</p>
+<p>本路线提供可持续扩展的基础框架，不将“科目列齐”称为掌握全部技术，也不承诺完成基础课程就能制造任意对象。面对新对象，应能拆出其原理、工艺、设备和验证方法，再逐项补齐；射频、半导体制造、精密光学、生物工程等专业分支随目标展开。</p>
+<p>软件背景可以复用到需求拆解、状态机、版本管理、自动化测试、数据分析和故障定位。但电压、电流、热、噪声、材料和加工误差需要通过实物重新建立直觉，不能仅靠阅读或代码经验补齐。</p>
+<p>每个知识点先建立原理联系，再通过小实验练习三件事：<strong>先写预期结果，再测量实际结果，最后解释偏差。</strong> 学习主线见 电子知识地图，不能用早做成一块板替代电学、半导体和器件基础。</p>
+<p>2～3 年可以作为六维起步路线的规划窗口，每季度根据可投入时间、设备条件和项目记录调整；这不是掌握全部科学与制造技术的期限。六个方向不必同时推进，也不以全部达到同一等级作为开始做产品的前提。</p>
+<h2 id="卷二--根基">卷二 · 根基</h2>
+<h3 id="15-共同科学基础支撑更广泛的制造目标">1.5 共同科学基础：支撑更广泛的制造目标</h3>
+<p>整体分为三层：<strong>共同科学基础 → 六维工程实践 → 按对象展开的专业分支。</strong> 数学与计算机作为形式和计算工具，物理、化学、生物提供对物质、能量与生命系统的认识；这是一种学习组织方式，不是所有学科的完整分类。基础层不设为新的雷达维度，也不要求全部完成后才能动手。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>基础领域</th>
+<th>起步内容</th>
+<th>与已有路线的连接</th>
+<th>理解与验证的最低要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="foundations.html#mathematics">数学与统计</a></td>
+<td>代数、函数、几何与三角；继而微积分、线性代数、微分方程、概率统计</td>
+<td>电路、运动、控制、数据分析与实验设计</td>
+<td>写清变量、单位和假设，用模型预测变化，解释数据偏差与不确定性</td>
+</tr>
+<tr>
+<td><a href="foundations.html#physics">物理</a></td>
+<td>力学、电磁学、热学、流体、振动与波、基础光学；原子与量子概念按半导体和光学需要引入</td>
+<td>电路与机械已有入口，热流体和波动光学需补足</td>
+<td>用守恒关系和适用条件解释现象，给出可检验的预测</td>
+</tr>
+<tr>
+<td><a href="foundations.html#chemistry">化学</a></td>
+<td>原子与分子、化学键、物质的量、溶液与浓度、反应计量、酸碱、氧化还原、平衡与反应速率；再补有机化学入门</td>
+<td>材料、腐蚀、电化学、胶黏剂与生物化学</td>
+<td>配平反应并完成带单位的数量计算，解释材料或环境变化对过程的影响</td>
+</tr>
+<tr>
+<td><a href="foundations.html#biology">生物</a></td>
+<td>细胞、代谢、遗传、分子机制、生理、微生物、进化与生态，以及实验方法</td>
+<td>生物信息、传感、显微观察和实验仪器</td>
+<td>区分观察与推断，围绕一个问题设置比较与重复，说明结论范围</td>
+</tr>
+<tr>
+<td><a href="foundations.html#computer-science">计算机科学</a></td>
+<td>数字逻辑、组成原理、算法与数据结构、编程语言、操作系统、网络和数据管理</td>
+<td>软件与嵌入式复用已有经验，当前优先补硬件执行链</td>
+<td>能追踪程序执行与数据流，产出可复现的实现和验证记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>物理中需明确补入的主题如下，避免将“散热”视为全部热学，或将电路分析视为全部电磁与波动知识：</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>学习内容与用途</th>
+<th>初始验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>热力学</td>
+<td>温度、压力、状态、内能、热与功、能量守恒、熵与效率；支撑制冷、压缩和能源转换</td>
+<td>对给定过程画能量收支图，区分热力学极限与实际损耗；先做计算与模型</td>
+</tr>
+<tr>
+<td>流体力学</td>
+<td>密度、压强、流量、黏性、连续性、流动阻力；支撑风道、管路、泵和液压气动</td>
+<td>在模型中改变管路或流量，解释压降变化与假设；不从高压容器实践起步</td>
+</tr>
+<tr>
+<td>振动、波动与光学</td>
+<td>振幅、频率、相位、共振、波的传播、反射、折射、干涉与成像</td>
+<td>通过波形模型或普通可见光成像观察，预测参数改变后的现象；区分几何光学与波动模型</td>
+</tr>
+</tbody>
+</table></div>
+<p>现阶段把这些列为可逐步展开的基础范围即可。已有电子主线继续推进，数学、化学与物理缺口按实际遇到的问题补；生物可作为一条独立兴趣支线。</p>
+<h3 id="16-生物学基础与工程连接">1.6 生物学基础与工程连接</h3>
+<p>生物是新增的共同基础领域，不仅作为电子项目的附属知识。先通过普通生物学建立整体图景，再按下列模块深化；起步以公开数据、图解、模型、普通植物观察及正规教学标本为主。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心问题</th>
+<th>起步成果示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>细胞生物学</td>
+<td>细胞结构、膜与物质运输、信号传递、细胞周期</td>
+<td>标注细胞结构与功能，解释一个运输过程；区分示意图与实际观察</td>
+</tr>
+<tr>
+<td>生物化学</td>
+<td>蛋白质、糖、脂质、核酸、酶与代谢</td>
+<td>解释酶和能量转换的作用，画出简化物质与能量关系图，注明简化范围</td>
+</tr>
+<tr>
+<td>遗传学与分子生物学</td>
+<td>遗传、DNA 复制、基因表达与调控、变异</td>
+<td>用简单遗传模型预测结果；以公开非敏感教学序列演示信息处理并记录来源</td>
+</tr>
+<tr>
+<td>生理学</td>
+<td>植物和动物的功能系统、运输、调节与稳态</td>
+<td>解释一个反馈调节过程；明确生物调节与工程控制类比的局限</td>
+</tr>
+<tr>
+<td>微生物学</td>
+<td>细菌、真菌等的结构、代谢、生长及环境关系；理解病毒的基本特征</td>
+<td>比较不同对象及其生态作用，使用教材和公开数据，不以培养未知环境样本作为入门任务</td>
+</tr>
+<tr>
+<td>进化与生态学</td>
+<td>自然选择、遗传变异、种群、生态系统、物质循环</td>
+<td>用数据或模型解释种群变化，区分个体变化与跨世代演化</td>
+</tr>
+<tr>
+<td>生物实验与统计</td>
+<td>假设、对照、随机化、重复、样本量、误差、相关与因果</td>
+<td>写出植物观察或公开数据分析方案，定义测量项、混杂因素和结论限制</td>
+</tr>
+</tbody>
+</table></div>
+<p>建议顺序：<strong>普通生物学总览 → 基础化学与有机化学入门 → 细胞生物学与生物化学 → 遗传学与分子生物学 → 生理、微生物或进化生态分支。</strong> 这是深化顺序；总览阶段就接触进化、生态和细胞，无需先完成全部化学课程才开始观察生命现象。统计与实验设计贯穿全过程。</p>
+<p>与当前能力结合的低门槛项目：</p>
+<ul>
+<li><strong>生物信息分析</strong>：分析公开教学数据，保留数据来源、处理步骤、图表与可复现代码，区分统计结果与生物学解释。</li>
+<li><strong>植物环境观察</strong>：用现成传感器记录光照或温湿度等环境量，同时记录植物状态；验证传感器读数，设置比较与重复，不把一次相关变化当成因果结论。</li>
+<li><strong>显微观察辅助装置</strong>：结合结构、照明与图像采集制作支架，使用正规教学标本，以图像尺度和重复定位表现验收装置，不将自制装置用于诊断。</li>
+</ul>
+<p>上述项目只是生物支线入口，不要求同时启动。涉及活体微生物培养、人体样本、基因操作或动物实验时，另行确认对象、训练、设施与适用要求；基础路线不提供此类操作流程。</p>
+<h3 id="12-需要补充的专业知识">1.2 需要补充的专业知识</h3>
+<p><a href="study.html">跨领域导学</a>将 13 个专题接到已有作品上。电子主线从<a href="study.html#工程数学">工程数学</a>和<a href="study.html#测量与实验设计">测量与实验设计</a>开始，先预测闪灯的周期，再判断允许范围。学完电容的充放电后，可用<a href="feedback-control.html">自动控制实验</a>观察反馈和采样间隔。机器人支线先用<a href="study.html#工程力学">工程力学</a>分析手臂姿态，再用<a href="study.html#系统工程">系统工程</a>把整机需求对应到部件、接口与证据。</p>
+<p>本节列出六维起步阶段、尤其是小型机电设备所需的工程基础；更广泛的共同科学基础与生物分支见第 1.5～1.7 节。不要求每门学科达到完整专业培养深度。下表是待学习规划，不表示已经掌握；各主题随项目留下计算、模型或实测证据。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>专业知识</th>
+<th>核心内容</th>
+<th>主要归属与学习时机</th>
+<th>最小验证成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数字逻辑与计算机组成</td>
+<td>逻辑门、加法器、触发器、寄存器、时钟、指令译码、CPU 与输入输出</td>
+<td>连接电子、嵌入式和软件；当前优先补，晶体管开关基础后逐步展开</td>
+<td>在逻辑模拟器中构建加法器和存储模块，跟踪一条指令的数据流与状态变化</td>
+</tr>
+<tr>
+<td>工程数学</td>
+<td>微积分、线性代数、微分方程、概率统计</td>
+<td>六维共同基础；遇到电路、运动和测量问题时按需补</td>
+<td>用带单位的模型预测一次 RC 充放电，并解释参数变化；后续分析重复测量的误差</td>
+</tr>
+<tr>
+<td>工程力学</td>
+<td>静力学、动力学、材料力学，即受力、运动和变形的分析</td>
+<td>结构与制造；设计承载件或运动机构前</td>
+<td>画受力图，估算支架变形或驱动所需力矩，并用低风险实验核对</td>
+</tr>
+<tr>
+<td>材料与制造工艺</td>
+<td>金属与塑料特性、公差配合、表面处理、加工方法和装配</td>
+<td>结构与制造；首次零件设计开始</td>
+<td>为零件说明材料与工艺选择，定义关键尺寸允许偏差，记录加工后尺寸和装配结果</td>
+</tr>
+<tr>
+<td>自动控制原理</td>
+<td>动态系统、反馈、稳定性、PID（按当前偏差、累积偏差与变化趋势调整输出）</td>
+<td>跨电子、嵌入式和机械；基本输入输出及动态响应基础之后</td>
+<td>先在模型中比较开环与闭环对扰动的响应，再按驱动与保护条件开展低压实物实验</td>
+</tr>
+<tr>
+<td>信号与测量</td>
+<td>采样、滤波、频率分析、传感器、误差与校准</td>
+<td>电子、嵌入式与软件；传感器采集项目开始</td>
+<td>用已知输入核对采集值，比较滤波前后数据，说明噪声改善与响应延迟的取舍</td>
+</tr>
+<tr>
+<td>热学与传热</td>
+<td>热传导、对流、热阻、温升</td>
+<td>电子与电气、结构与制造；稳压器、电机及封闭外壳设计时</td>
+<td>估算功耗与温升，明确环境和散热假设，在规定工况下记录温度并分析偏差</td>
+</tr>
+<tr>
+<td>电磁场与电磁兼容</td>
+<td>电磁感应、耦合、屏蔽、接地与干扰传播；电磁兼容指设备正常工作且不产生不可接受的干扰</td>
+<td>电子与电气；感性器件阶段建立基础，开关负载和整机阶段深化</td>
+<td>画出干扰源、传播路径和受影响节点，用波形或通信错误记录验证改进；不将实验等同于合规认证</td>
+</tr>
+</tbody>
+</table></div>
+<p>力学、材料和制造工艺纳入机械与 CNC 学习；信号测量、电磁与热设计主要纳入电子与电气，跨域部分在本路线统筹。数学和控制理论是共同支撑，不因此增加新的顶层维度或目录。</p>
+<h3 id="13-当前缺口从电路到代码的桥">1.3 当前缺口：从电路到代码的桥</h3>
+<p>当前需优先补足的理解是：<strong>电压状态如何表示数字，电路如何计算和记忆，又如何按程序依次动作。</strong> 学习链为：</p>
+<p><strong>晶体管开关 → 逻辑门 → 运算电路与存储电路 → 指令译码与时序控制 → 处理器 → 程序与外部输入输出。</strong></p>
+<p>逻辑门按输入组合产生输出；触发器是能保存一位状态的电路，多位可组成寄存器。机器指令也是位组合，译码电路将其转换成控制信号，时钟协调状态更新。源代码经编译等步骤变成机器指令后，才能在对应处理器上运行；具体指令、存储方式和接口以实际架构为准。</p>
+<p>推荐阅读顺序（书目已推荐，购买、阅读与掌握状态待记录）：</p>
+<ol>
+<li><strong>《编码：隐匿在计算机软硬件背后的语言》（原书第 2 版），Charles Petzold。</strong> 先建立从开关、继电器到逻辑、存储和 CPU 的直觉。机械工业出版社，ISBN 9787111785095；<a href="https://ebooks.cmpbook.com/detail?id=28233">出版社介绍</a>、<a href="https://codehiddenlanguage.com/">配套交互网站</a>。</li>
+<li><strong>《计算机系统要素：如何从头构建一台现代计算机》（原书第 2 版），Noam Nisan、Shimon Schocken。</strong> 通过模拟器构建逻辑模块和计算机，再连接到软件层。优先完成前六章：布尔逻辑、布尔算术、存储器、机器语言、计算机体系结构、汇编器；<a href="https://mitpress.ublish.com/book/elements-of-computing-systems-2">原版目录</a>、<a href="https://www.nand2tetris.org/">Nand to Tetris 官方项目</a>。后续编译器等项目按需要展开，不作为开始开发板实验的前置条件。</li>
+</ol>
+<p>逻辑模拟器主要验证数字状态和功能；晶体管电压、电流、驱动能力及真实时序仍需电子教材、器件资料和相应实验支撑。无需先制造一台分立计算机，也不必等全部理论学完才进入基础嵌入式实践。</p>
+<p>自检：CPU 执行一次加法时，两个数存在哪里，哪些电路相加，结果如何被记住？控制 LED 时，程序写入的状态如何改变输出引脚？能画出路径并解释运行结果后，再关联到具体开发板的寄存器和接口。</p>
+<h3 id="14-按项目补基础的顺序">1.4 按项目补基础的顺序</h3>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>进展位置</th>
+<th>优先补充</th>
+<th>进入下一步的依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前电子基础阶段</td>
+<td>电路分析；晶体管开关之后补数字逻辑与计算机组成；数学按需展开</td>
+<td>能解释简单电路，并跟踪数字模块的输入、存储和输出</td>
+</tr>
+<tr>
+<td>传感器与开发板阶段</td>
+<td>采样、滤波、传感器和测量误差</td>
+<td>已知输入下采集结果可核对，能解释误差与延迟</td>
+</tr>
+<tr>
+<td>外壳与运动机构阶段</td>
+<td>力学、材料、公差配合；运动项目再补电机与驱动、反馈控制</td>
+<td>关键尺寸与受力有依据，接口、运动和保护得到验证</td>
+</tr>
+<tr>
+<td>完整整机阶段</td>
+<td>热设计、电磁兼容、装配工艺，并深化实际遇到的基础主题</td>
+<td>明确工况下完成温度、干扰与装配验证，留下改版证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>热、电磁和安全基础在首次相关电路出现时就要引入，表中整机阶段是深化时机。后续优先扩展工程力学和自动控制；不同时开齐所有课程，不以阅读清单替代实验。</p>
+<h3 id="17-学习状态深度与资料归档">1.7 学习状态、深度与资料归档</h3>
+<p>基础知识覆盖范围已扩展到自然科学与工程通才的起步层面；专业深度仍由具体对象决定。准备新项目时列出四项缺口：<strong>原理是否理解、工艺是否掌握、设备与测量能力是否具备、结果如何验证。</strong> 不因不考虑成本而省略工艺和验证前置。</p>
+<p>决定此刻学多深，可以问自己三个问题：</p>
+<ul>
+<li><strong>遇到新现象时，我能想到哪些原理？</strong> 广泛接触材料、能量、信息和人的感知，练到能举出实例、预测改变一个条件后的大致趋势。看 AI 的计算结果前，先自己估算数量级。比较两个样件时，先想测量误差会不会盖过要观察的差异。</li>
+<li><strong>如果资料或 AI 的解释有错，我怎样发现？</strong> 能用低成本试验区分对错的专门知识，可以边做边查。会决定整件作品成败的假设，要钻到能说清适用条件、做出预测并检验的深度。</li>
+<li><strong>如果手头的条件分不出对错，谁能提供可靠证据？</strong> 观察使用者实际怎样操作，请工艺人员判断能否按图做出来，必要时委托检测。自己要能讲清问题、样品、工况和验收依据。</li>
+</ul>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>含义</th>
+<th>留档要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待学</td>
+<td>已纳入路线，尚无学习或验证记录</td>
+<td>当前新增主题默认处于此阶段，不修改已有能力等级</td>
+</tr>
+<tr>
+<td>在学</td>
+<td>正在阅读、练习或观察</td>
+<td>记录具体问题、资料与尚未解释的现象</td>
+</tr>
+<tr>
+<td>基础已验证</td>
+<td>在明确范围内能解释、预测并核对结果</td>
+<td>链接计算、模型、数据或实验记录，写明适用条件；不等同于专业熟练</td>
+</tr>
+</tbody>
+</table></div>
+<p>按<a href="foundations.html">共同科学基础</a>中的具体问题补课，独立练习按学科记录。作品的假设、模型和测量归<a href="index.html#catalog">项目</a>。同一证据可以供多门学科核对，每个工程领域分别说明能从中验证什么。学习计划和示例不计为个人验收。</p>
+<h2 id="卷三--六路技艺">卷三 · 六路技艺</h2>
+<h3 id="1-六个维度如何配合">1. 六个维度如何配合</h3>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>在项目里的作用</th>
+<th>何时重点投入</th>
+<th>核心验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件</td>
+<td>配置、显示、日志、数据处理和自动化测试</td>
+<td>持续复用已有能力</td>
+<td>别人能按说明运行，关键行为有测试</td>
+</tr>
+<tr>
+<td>电子</td>
+<td>电源、输入输出、保护和 PCB</td>
+<td>前半年主线</td>
+<td>参数计算与实测相符，异常可解释</td>
+</tr>
+<tr>
+<td>嵌入式</td>
+<td>让单片机读取输入并控制输出</td>
+<td>理解基本器件与接口后，先用开发板</td>
+<td>程序行为、电气接口和时序都正确</td>
+</tr>
+<tr>
+<td>机械</td>
+<td>外壳、安装、装配、维护</td>
+<td>第一块板尺寸明确后加入</td>
+<td>关键尺寸合格，接口和装配无干涉</td>
+</tr>
+<tr>
+<td>CNC</td>
+<td>将设计加工成实际零件</td>
+<td>出现明确加工需求且具备培训条件后</td>
+<td>刀路、装夹和成品尺寸得到验证</td>
+</tr>
+<tr>
+<td>强电电气</td>
+<td>理解配电、保护与工业控制接口</td>
+<td>理论可提前，实操按培训条件安排</td>
+<td>理论、实操与资质分别记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>CNC 指计算机数控加工；CAM 指把零件模型转换成加工刀路的软件流程。激光切割与铣削的设备、材料和防护要求不同，不能把操作经验直接互换。</p>
+<h4 id="11-三个方向六项能力">1.1 三个方向、六项能力</h4>
+<p>为便于围绕完整设备学习，将六个维度归入三个方向；六维目录、能力雷达和独立验收标准继续保留。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>包含维度</th>
+<th>联合学习的闭环</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件与嵌入式</td>
+<td>软件、嵌入式</td>
+<td>电脑端功能 → 设备端程序 → 输入输出与通信验证</td>
+</tr>
+<tr>
+<td>结构与制造</td>
+<td>机械、CNC</td>
+<td>结构设计 → 材料与工艺选择 → 加工 → 测量 → 装配与改版</td>
+</tr>
+<tr>
+<td>电子与电气</td>
+<td>电子、强电电气</td>
+<td>信号与控制电路 → 供能与负载驱动 → 测量、保护与异常分析</td>
+</tr>
+</tbody>
+</table></div>
+<p>结构设计还涉及钣金、3D 打印等工艺，CNC 是制造方法之一；加工完成后仍需学习焊接、线束压接、紧固和装配。电子与强电共享电学基础，但供配电、绝缘、接地和故障保护需要专门训练。两者归组不改变强电实操的培训要求；低压大电流也可能具有显著能量风险。</p>
+<h2 id="卷四--主线行程">卷四 · 主线行程</h2>
+<p>下表安排第一阶段的电子主线及其工程扩展，按前置能力和验证结果决定下一步。自主作品若采用其他原理，按该作品的材料、工艺、测量和安全条件确定起点，见<a href="#自主作品怎样开始">自主作品怎样开始</a>。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>前置</th>
+<th>本阶段的可验证成果</th>
+<th>进入下一步的依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 电学与电路基础</td>
+<td>能识别低压实验条件，先确认仪表与供电</td>
+<td>电阻网络计算、现象解释、测量记录或标明范围的模型验证</td>
+<td>能解释电压、电流与能量，预测分压负载和 RC 趋势</td>
+</tr>
+<tr>
+<td>B 半导体与基础器件</td>
+<td>A 的核心概念能连贯解释</td>
+<td>晶格与载流子图解、器件极性与曲线、限流器件练习</td>
+<td>能从结构解释器件行为，核对实际器件参数与保护</td>
+</tr>
+<tr>
+<td>C 功能电路与原理图验证</td>
+<td>B 已验证，补齐目标功能分支</td>
+<td>计算、完整料号、手册、仿真与面包板测量</td>
+<td>目标电路元件用途、关键参数与异常状态已说明</td>
+</tr>
+<tr>
+<td>D PCB 与跨域集成</td>
+<td>C 的目标电路已验证</td>
+<td>设计检查、制造预览、实物与首次上电记录</td>
+<td>制造文件与测量一致；尺寸和接口稳定后进入机械</td>
+</tr>
+<tr>
+<td>E 机械与 CNC 扩展</td>
+<td>实际尺寸明确；加工实操另需培训与场地</td>
+<td>模型、工程图、工艺、尺寸与装配验证</td>
+<td>根据实际加工需求扩展；委托加工不计本人 CNC 操作验收</td>
+</tr>
+<tr>
+<td>F 强电电气</td>
+<td>理论持续学习；实操进入正规培训体系</td>
+<td>培训、考试、取证及授权范围内的任务记录</td>
+<td>按独立验收标准认定等级，不能由电子或 PLC 仿真替代</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3 id="3-分阶段路线">3. 分阶段路线</h3>
+<h4 id="阶段-a电学与电路基础">阶段 A：电学与电路基础</h4>
+<p><strong>目标：先理解电压、电流为什么出现，学会分析电阻网络，再认识电容、电感与波形。</strong></p>
+<p>顺序对应电子地图第 0～3 阶段：电荷与电场 → 金属中的导电 → 电压/电流/能量 → 电阻与串并联 → 分压与负载 → 充放电和波形。</p>
+<ul>
+<li>仪表和限流安全贯穿全过程；先用经计算的电阻网络练习，实物参数在搭建前核对。</li>
+<li>用自己的话解释电压、电流、能量和参考点，不能只会代公式。</li>
+<li>在分压器实验中预测并验证负载影响；在 RC 图解或仿真中预测充放电快慢。</li>
+<li>基础概念未连起来时继续图解、小题和测量，不以赶项目为由引入更多芯片。</li>
+</ul>
+<p>验收：能解释现象、画出电流路径并预测参数变化。电感尖峰先用仿真观察，实物续流实验等二极管与保护知识具备后再做。</p>
+<h4 id="阶段-b半导体与基础器件">阶段 B：半导体与基础器件</h4>
+<p><strong>目标：把材料内部的原因与器件外部行为连起来。</strong></p>
+<p>对应电子地图第 4～6 阶段：价电子与硅晶格 → 能带与载流子 → 掺杂和 N/P 型 → 漂移/扩散 → PN 结 → 二极管/LED → BJT/MOSFET。</p>
+<ul>
+<li>晶格、掺杂优先使用三维原子模型，空穴运动和 PN 结优先使用图解动画；先建立直觉，再加适当公式。</li>
+<li>认识电子和空穴、多数/少数载流子、整体电中性、耗尽区和外加偏置，不把半导体列为可跳过专题。</li>
+<li>认识 PN 结后做限流 LED 实验，解释极性、发光和限流；选具体元件并核对资料。</li>
+<li>认识晶体管后，选一种已核对的器件控制限流 LED，再对比另一种的原理；先不驱动电机。</li>
+</ul>
+<p>验收：能从结构解释器件行为，再用曲线或实测检验。无需推导完整半导体物理方程，但不能仅凭器件名字或接线图过关。本阶段不设固定月份。</p>
+<h4 id="阶段-c功能电路与原理图验证">阶段 C：功能电路与原理图验证</h4>
+<p><strong>目标：解释准备制作的电路中每个元件的用途，并验证关键参数。</strong></p>
+<p>对应电子地图第 7～8 阶段。先认识集成电路、供电、反馈与逻辑，再选择一个分支深入：晶体管开关、低频 555、小电流线性稳压或基础信号调理。</p>
+<ul>
+<li>555 先补 RC、比较与状态存储的原理，再读内部框图和计算频率。</li>
+<li>Logisim 适合数字计数逻辑；模拟波形使用有合适器件模型的 SPICE 并实测。SPICE 是分析电压、电流和瞬态变化的仿真方法。<a href="https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md">Logisim 官方能力与限制</a></li>
+<li>线性稳压先补压差、反馈和热。7805 只作候选，不使用“单颗做 5 V / 3 A”的目标。TI 对应系列标称最高输出电流为 1.5 A，实际还受散热等条件限制。<a href="https://www.ti.com/product/LM7800">TI 官方资料</a></li>
+<li>热计算示例：假设输入 12 V、输出 5 V、电流 0.5 A，忽略静态电流时，主要耗散约为 (12 V − 5 V) × 0.5 A = 3.5 W。这是计算题，不是可直接上电的参数方案。</li>
+<li>运放先补增益、工作点与反馈，再讨论虚短虚断的近似条件及真实输入输出范围。</li>
+<li>确定完整料号、接口、元件参数、测量点、正常/边界工况和停止条件，完成仿真与面包板验证。</li>
+</ul>
+<p>验收：对目标电路能讲原理、算参数、查资料、做测量。只需深入目标电路实际依赖的功能分支，不要求先学完所有运放和数字电路。</p>
+<h4 id="阶段-dpcb-与跨域集成">阶段 D：PCB 与跨域集成</h4>
+<p><strong>目标：把已经理解并验证的电路做成可重复制作、可调试的实物。</strong></p>
+<p>前提是电子地图第 1～6 阶段基础能够解释，目标电路所需的第 7～8 阶段内容已有证据。第一块板允许简单，PCB 制作进度不代替知识掌握。</p>
+<ul>
+<li>核对符号、封装与每个引脚映射，确定板框、接口、布局和回流。</li>
+<li>完成 ERC（原理图电气规则检查）、DRC（PCB 设计规则检查）、Gerber 制造图形及钻孔预览。</li>
+<li>来板检查、焊接、断电检查后按已写好的限流和测量计划上电。</li>
+<li>具备接口电平与驱动基础后加入现成开发板，学习输入、定时、日志和状态机；自制 MCU 板按后续需要进行。</li>
+<li>尺寸与接口稳定后增加外壳，完成一次装配验证和改版；可以继续沿用低压桌面指示器项目。</li>
+</ul>
+<p>验收：原理图、文件、实物与测量一致；能解释偏差并验证修复。每次只增加一个新功能，未具备前置知识时回到对应阶段。</p>
+<h4 id="阶段-e机械与-cnc-扩展相关基础与场地具备后">阶段 E：机械与 CNC 扩展（相关基础与场地具备后）</h4>
+<p>围绕已经完成的设备做支架、面板或装配件，学习草图约束、参数化、工程图、材料、配合和加工方向。</p>
+<ul>
+<li>先写关键尺寸和允许偏差，再制作并测量；不对所有打印件统一规定 ±0.2 mm，也不对所有 CNC 件统一规定 ±0.1 mm。</li>
+<li>委托加工可以验证设计能力，但不能当作本人完成 CNC 操作验收。</li>
+<li>在指导下完成 CAM、刀路仿真、装夹方案、对刀和机器要求的空运行检查，再加工经批准的首件。</li>
+<li>G-code 是机器运动指令；代码必须匹配具体控制器和机器配置，AI 生成后不能直接上机。</li>
+</ul>
+<p>验收：保留模型、工程图、工艺设定、刀路与尺寸记录；解释误差来自设计、制造还是测量。能力不足或没有合适场地时，继续设计与委托加工，不为赶时间购机。</p>
+<h4 id="阶段-f强电电气理论持续实操单独准入">阶段 F：强电电气（理论持续，实操单独准入）</h4>
+<p><strong>目标：掌握保护与控制原理，在正规培训中学习实际操作。</strong></p>
+<ul>
+<li>理论：交流有效值、功率、过流与漏电保护、保护接地、隔离和储能；先用断电教具、仿真或受控低压控制回路理解。</li>
+<li>低压控制：完成前述基础后，再评估 12 V 或 24 V 电机、继电器等实验；检查启动/堵转电流、续流、温升和机械运动。24 V 不是无条件安全保证。</li>
+<li>家庭起步路线不安排裸露 220 V 灯泡、电机正反转、可控硅调光或自制配电箱通电实验。</li>
+<li>市电实操交由符合条件的培训场地和指导人员，按具体规程进行停电、隔离、上锁挂牌、验电和监护；本文不是现场操作规程，验电不能只靠普通验电笔。</li>
+<li>低压电工方向按所在地主管部门公示的报名条件、培训机构和考试安排办理。现行规定要求相关特种作业人员经培训、考核合格并取得操作证后方可上岗；考试包含理论和实操。具体适用范围以法规和作业类别为准。<a href="https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202512/t20251219_589223.shtml">应急管理部令第 19 号，2026-06-01 起施行</a></li>
+</ul>
+<p>本路线把强电 LV1 统一定义为：完成相应理论与实操培训、通过两项考试并取得相应操作证。只通过理论记录为阶段进度。持证也不表示能够独立设计或操作任意电气系统。</p>
+<h3 id="4-前-30-天建立基础不以出板为目标">4. 前 30 天：建立基础，不以出板为目标</h3>
+<p>这四周是学习节奏建议，不是四周学完电子学。先完成电子地图第 1～2 阶段，按理解情况开始第 3～4 阶段；未过关时延长，不靠采购或抄接线追进度。</p>
+<h4 id="第-1-周电荷电场电压与电流">第 1 周：电荷、电场、电压与电流</h4>
+<ul>
+<li>[ ] 盘点时间、工具和预算，阅读电源与万用表说明书。</li>
+<li>[ ] 从教材 2.2～2.6 的图解建立电流、电压和导体微观结构的联系。</li>
+<li>[ ] 用自己的图解释闭合回路、电流方向和电源提供的能量。</li>
+<li>[ ] 找出说不清的问题，先用模型和小题补足，不急于加入芯片。</li>
+</ul>
+<h4 id="第-2-周电阻网络与测量">第 2 周：电阻网络与测量</h4>
+<ul>
+<li>[ ] 分清串并联，练习欧姆定律、功率与节点电流关系。</li>
+<li>[ ] 画一个分压器，写出负载接入前后的预测。</li>
+<li>[ ] 元件、电源、限流与仪表接法确认后再做低压实测。</li>
+<li>[ ] 记录计算、测量、单位、容差和差异解释。</li>
+</ul>
+<h4 id="第-3-周复现基础开始储能与波形">第 3 周：复现基础，开始储能与波形</h4>
+<ul>
+<li>[ ] 仅凭原理图复现电阻实验，说明每个测量点。</li>
+<li>[ ] 基础通过后开始电容结构与 RC 充放电；先观察曲线再解释变化。</li>
+<li>[ ] 接触电感的磁场和储能概念，无保护尖峰只做仿真分析。</li>
+</ul>
+<h4 id="第-4-周基础复盘与半导体入口">第 4 周：基础复盘与半导体入口</h4>
+<ul>
+<li>[ ] 检查电荷、电场、电流与电路分析是否能连贯解释。</li>
+<li>[ ] 基础通过后，从硅的价电子、共价键、晶格开始第 4 阶段。</li>
+<li>[ ] 每次只展开一个新概念；电子、空穴、掺杂和 PN 结可延续到后续周。</li>
+<li>[ ] 保存图解、练习和实验记录，不把“到第 30 天”当成自动进 PCB 的条件。</li>
+</ul>
+<p>LED 的实物实验放在 PN 结和二极管基础之后；先点亮体验过，也仍需要补上原因。开发板、555、PCB 和打印均按前置知识后移。</p>
+<p>自测题：分压器接入负载后，电路连接关系改变了什么？先画等效图，再预测和测量。</p>
+<h2 id="卷五--项目历练">卷五 · 项目历练</h2>
+<h3 id="5-跨域项目与兴趣支线">5. 跨域项目与兴趣支线</h3>
+<p>首个综合项目优先低压桌面指示器。后续可选择低压数据采集器、小车或带运动机构的设备；每新增电机或储能元件，都要补充对应的电流、保护与机械风险分析。</p>
+<p>既有方案保留为后续参考，开始制作前重新审查其参数与适用阶段：</p>
+<ul>
+<li>TTL 8 位计算机方案：先验证时钟和单个计数模块，再扩展寄存器与总线；不作为第一月并行主线。</li>
+<li>MCU 最小系统方案：开发板链路稳定后再做；重点验证电源、复位、时钟和下载接口。</li>
+</ul>
+<p>不以高能量的逆变系统、自制机床或市电家居控制作为起步综合项目。完成多个小项目并掌握相关保护之后，再单独评估这些方向。</p>
+<h3 id="自主作品怎样开始">自主作品怎样开始</h3>
+<p>有指定原理的基础练习可以直接写预测、做实验。自己发起作品时，先把观察写成一个可以检验的问题，再决定用哪门技术：</p>
+<ol>
+<li><strong>描述场景。</strong> 谁在什么情况下遇到了什么困难？希望发生什么变化？写出使用者能观察到的成功表现，暂时把器件和实现方式留空。</li>
+<li><strong>比较原理。</strong> 提出能产生同一效果的不同做法。可以让 AI 寻找其他行业的做法和反例，再自己指出哪项约束会改变选择。</li>
+<li><strong>先试最不确定的一点。</strong> 写下候选方案在什么条件下会表现不同，用手边的样件、测量或使用观察去区分。根据结果选方案、改设想，或说明为什么值得停止。</li>
+<li><strong>安排分工。</strong> 决定哪些判断要亲自掌握，哪些细节可借 AI 查证，哪些部件可购买，哪些工序需外协。需要别人交付时，约定用途、接口或关键尺寸以及验收方法。</li>
+</ol>
+<p>例如，包裹重新放正后，收件人还想知道它途中是否翻倒过。可以让传感器记录姿态，也可以让小球翻转后落进另一格，留下可见标记。若只需知道是否翻倒，机械样件最值得先试的是颠簸会不会让小球误入另一格。分别做保持直立的颠簸试验和翻倒再放正的试验，比较标记。如果还要知道翻倒时间，就要重新评估记录方案。这是构思练习，具体结构和适用条件由试验确定。</p>
+<h3 id="每次历练的固定闭环">每次历练的固定闭环</h3>
+<p><code>需求 → 原理 → 计算 → 仿真或实验 → 实现 → 测量 → 解释偏差 → 复盘</code></p>
+<p>开工前写清目标、输入输出、约束、前置缺口、成功标准与停止条件；收尾保存版本、验证方法、实际结果和限制。小实验可以在概念验证阶段完整交付，不必每次都做 PCB；做板时执行仓库的完整工程工作流。</p>
+<h2 id="卷六--装备与准入">卷六 · 装备与准入</h2>
+<h3 id="2-装备按项目缺口采购">2. 装备：按项目缺口采购</h3>
+<h4 id="21-第一阶段盘点表">2.1 第一阶段盘点表</h4>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>当前用途与选购条件</th>
+<th>采购时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>万用表</td>
+<td>测直流电压、电阻、通断；核对输入保护、保险丝、表笔和说明书</td>
+<td>第一次实物实验前</td>
+</tr>
+<tr>
+<td>成品隔离直流实验电源</td>
+<td>能提供 5 V、可调限流、清楚显示电压电流；低电流设定能力匹配小电路</td>
+<td>第一次实物实验前</td>
+</tr>
+<tr>
+<td>面包板、跳线、LED、电阻、按钮</td>
+<td>核对面包板电源轨是否分段；准备有参数来源的元件</td>
+<td>第一阶段</td>
+</tr>
+<tr>
+<td>现成 MCU 开发板</td>
+<td>MCU 即单片机；优先资料完整、带下载接口、接口电压明确的板</td>
+<td>理解基本器件与接口后</td>
+</tr>
+<tr>
+<td>恒温焊台、支架、镊子、吸锡带等</td>
+<td>配合通风、耐热垫和护目措施；烙铁头先满足当前焊点尺寸</td>
+<td>进入焊接阶段前</td>
+</tr>
+<tr>
+<td>示波器及合适探头</td>
+<td>观察电压随时间变化；按信号带宽、通道数和测量方式选择</td>
+<td>555、按键波形或模拟调试需要时</td>
+</tr>
+<tr>
+<td>逻辑分析仪</td>
+<td>记录数字信号变化，用于串口和总线时序；核对允许输入电压</td>
+<td>出现协议排查需求时</td>
+</tr>
+<tr>
+<td>卡尺</td>
+<td>检查板框、孔距、接口及外壳尺寸</td>
+<td>开始机械设计时</td>
+</tr>
+</tbody>
+</table></div>
+<p>已有工具满足要求就继续使用。信号源、热风台、3D 打印机都不是第一周必买项。仪器显示位数、量程或宣传带宽不能代替准确度、输入保护和实际规格核对。</p>
+<h4 id="22-机械与加工设备">2.2 机械与加工设备</h4>
+<ul>
+<li>先画出明确的零件，再选择借用设备、委托打印或自购打印机。预算包括耗材、失败件、维护和场地条件。</li>
+<li>CNC 入门先确认培训、机器说明书、防护罩、急停、排屑与装夹条件；首件材料由指导人员根据机器能力选择，不默认从铝件或 PCB 铣削开始。</li>
+<li>激光设备单独评估激光类别、封闭与联锁、排烟和防火；原清单中混写的设备类型不再作为采购依据。</li>
+<li>不把隔离变压器、漏保和绝缘手套组成家庭市电实验采购包。相关器材由培训场地按具体保护方案配置。</li>
+</ul>
+<h4 id="23-预算与软件">2.3 预算与软件</h4>
+<p>取消“一次配齐六个方向”的总预算。每次采购记录：用途、现有替代方案、完整型号、规格来源、报价日期、附件耗材及总成本。先列缺口，再定预算。</p>
+<p>软件先保持精简：立创 EDA 用于原理图和 PCB；开发环境跟随选定开发板；机械阶段再选一种 CAD。CAD 是计算机辅助设计，用于定义零件尺寸和结构。</p>
+<p>Fusion 个人版当前面向符合条件的个人非商业用途，官方列出的年收入门槛为低于 1,000 美元，并有 CAM、工程图等功能限制；不能按原文的 10 万美元门槛申请，也不能默认包含完整仿真功能。教育版需满足对应资格。采购和注册时复核最新条款。<a href="https://www.autodesk.com/ca-en/products/fusion-360/personal">Autodesk 个人版说明</a>、<a href="https://help.autodesk.com/view/fusion360/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FFusion-360-Free-License-Changes.html">功能限制</a></p>
+<h3 id="6-安全边界">6. 安全边界</h3>
+<ul>
+<li>起步优先成品隔离、限流的 5 V 或 12 V 直流供电；低电压仍需检查短路发热、储能和机械运动。</li>
+<li>220 V 经隔离变压器后仍可能致命；同时接触输出两端仍可能触电。漏电保护器（RCD）只覆盖部分故障，不能把几件防护器材的组合当作安全保证。<a href="https://www.hse.gov.uk/pubns/indg354.pdf">HSE 电气测试安全指南</a>、<a href="https://www.hse.gov.uk/electricity/electricequip.htm">RCD 的保护局限</a></li>
+<li>不自行更改保护接地，不断开示波器保护地来测量浮动节点；先确认探头地夹、USB 和电源之间的接地关系。</li>
+<li>不带电焊接或改变连接；电阻、通断测量先断电，并确认储能已释放。首次通电写清限流值、测量点和异常停止条件。</li>
+<li>起步不制作锂电充电器或电池组；保护板不能替代电芯匹配、充电控制、温度与故障保护。</li>
+<li>CNC 操作遵循具体机器规程；运动部件停止后才接近刀具或清理，避免手套、衣物和头发卷入，先完成培训和装夹检查。</li>
+<li>激光设备须符合对应封闭、联锁、材料、通风与防火要求；不切 PVC 或成分不明材料，不将普通护目镜视为激光防护。</li>
+<li>高压、大电流、大电容、逆变器和市电实验不属于本路线家庭起步范围。不得把某个电压或能量阈值以下理解成一律安全。</li>
+</ul>
+<h3 id="7-ai-的角色">7. AI 的角色</h3>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>可以协助</th>
+<th>人必须负责的验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构思与选路</td>
+<td>将同一效果换成其他行业的术语，寻找候选原理、失败案例和反例</td>
+<td>说明取舍依据，找出会改变选择的假设，用原始资料或可区分方案的试验核对</td>
+</tr>
+<tr>
+<td>跨专业协作</td>
+<td>整理工艺选项、接口说明和请教专业人员的问题</td>
+<td>和实际使用者或承制方核对约束，约定交付与验收，在整件作品里复核效果</td>
+</tr>
+<tr>
+<td>学习</td>
+<td>通俗解释、交互模型、推导和练习题</td>
+<td>能否自行预测与解释实测结果</td>
+</tr>
+<tr>
+<td>电子与嵌入式</td>
+<td>数据手册检索、计算、代码和排查计划</td>
+<td>完整料号、引脚、工作范围、时序与实测</td>
+</tr>
+<tr>
+<td>机械</td>
+<td>建模脚本、尺寸建议、装配检查辅助</td>
+<td>尺寸来源、材料、加工条件和实物配合</td>
+</tr>
+<tr>
+<td>CNC</td>
+<td>刀路理解、代码审查辅助</td>
+<td>具体机床适配、仿真、装夹与现场审核</td>
+</tr>
+<tr>
+<td>电气</td>
+<td>原理和官方资料检索</td>
+<td>现行规程、人员资质、现场条件与实操</td>
+</tr>
+</tbody>
+</table></div>
+<p>AI 生成内容按待验证草稿处理。要求给出公式假设、资料页码或链接、预期测量结果及不确定项。能操作软件不等于已经验证设计。</p>
+<h2 id="卷七--验收与复盘">卷七 · 验收与复盘</h2>
+<h3 id="8-入门验收与项目完成度">8. 入门验收与项目完成度</h3>
+<p>详细标准以 入门验收标准 为准；下表是同一标准的摘要。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>LV1 入门成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件</td>
+<td>可按说明运行的小工具，关键行为有测试和错误处理</td>
+</tr>
+<tr>
+<td>电子</td>
+<td>一块简单双层 PCB 完成需求、计算、检查、制造、焊接和测量闭环</td>
+</tr>
+<tr>
+<td>嵌入式</td>
+<td>开发板或自制板完成输入、定时输出、串口调试，并验证接口与行为</td>
+</tr>
+<tr>
+<td>机械</td>
+<td>一个满足预先定义尺寸与装配要求的零件，完成模型、制作和测量</td>
+</tr>
+<tr>
+<td>CNC</td>
+<td>经过培训，在指导和现场批准下完成适合机器的首件加工与尺寸验证</td>
+</tr>
+<tr>
+<td>强电电气</td>
+<td>完成相应培训，通过理论与实操考试并取得相应操作证</td>
+</tr>
+</tbody>
+</table></div>
+<p>六个 LV1 全部达成可标记为“六维基础目标完成”。各等级只描述已验证任务范围，不等同于职业职称或所有场景的熟练程度。已有软件背景也按证据自评，不自动标记 LV3。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th>项目阶段</th>
+<th>定义</th>
+<th>完成依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0 概念验证</td>
+<td>针对一个明确问题做实验</td>
+<td>预期、实际结果、偏差与结论齐全；可以作为独立学习任务完成</td>
+</tr>
+<tr>
+<td>V1 功能原型</td>
+<td>满足当前需求的集成实物</td>
+<td>功能和接口通过预定测试；PCB、外壳按项目需要提供</td>
+</tr>
+<tr>
+<td>V2 工程样机</td>
+<td>修复已知问题，验证热、噪声与可靠性等需求</td>
+<td>明确工况下的重复测试与改版记录</td>
+</tr>
+<tr>
+<td>V3 生产准备</td>
+<td>可以按受控文件重复制造和测试</td>
+<td>BOM、制造文件、装配和检验规范齐全，并完成适用合规评估</td>
+</tr>
+</tbody>
+</table></div>
+<p>V3 不自动等于可以销售或已获得认证。V0 完成也不能声称整套产品已完成。</p>
+<h4 id="跨项目迁移验证">跨项目迁移验证</h4>
+<p>做过一件作品后，选一个自己想解决、没有指定做法且关键原理不同的新问题。允许查资料、使用 AI、购买部件和委托加工。新作可以小到一次 V0 概念验证，重点是留下三项可核对的证据：</p>
+<ol>
+<li><strong>从前作带来了什么？</strong> 链接前作，指出一项可复用的判断方法，以及新条件下需要重新检验的一条假设。</li>
+<li><strong>这次怎样选路？</strong> 记下候选原理、取舍依据和自己作出的决定。注明哪条线索来自 AI，哪些部件、工艺或意见来自外部，以及如何核对关键贡献。</li>
+<li><strong>什么结果支持这次判断？</strong> 保留事先的预测或成功标准，与实测数据或真实使用反馈对照。记录适用条件；若结果推翻假设，写清排除了什么和下一次要试什么。</li>
+</ol>
+<p>复盘时分别写明作品达到的阶段，以及这次得到验证的可迁移能力。即使试验排除了原方案，也可以据此记录一次有依据的判断。作品达到预期功能时，附上相应的功能验证。证据要求见入门验收标准中的迁移条款。</p>
+<h3 id="9-知识固化与复盘">9. 知识固化与复盘</h3>
+<ul>
+<li>失败案例库与模板：优先记录重复故障、长时间排查和安全苗头；不为凑案例故意制造危险故障。</li>
+<li>知识地图：标记待学、在学、已学，并附计算、实验或项目链接。覆盖率只表示接触范围，不映射为入门或熟练等级。</li>
+<li>速查表：只整理反复用到的参数、公式、适用条件和来源；不要求全部打印。<strong>属于哪个维度就放哪个维度的 <code>notes/</code> 下</strong>。</li>
+<li><a href="study.html#record">项目复盘模板</a>：记录关键难点、认知变化和下次改进。小实验允许写简短版本。</li>
+</ul>
+<p>每周用一次简短复盘回答：做成了什么、哪里卡住、下一次测什么。每月检查项目证据和设备缺口；每季度调整主线与时间窗口。记录服务于实验，不以文档数量作为成绩。</p>
+</article>
+  </div>
+  <footer class="reader-footer">
+    <a href="#page-title">回到页首 ↑</a>
+    <a href="index.html#practice">回到今日实验 ↗</a>
+  </footer>
+</main>
+<script>
+const progress=document.querySelector('.reader-progress');
+const mobile=document.querySelector('.reader-mobile-toc');
+const links=[...document.querySelectorAll('.reader-sidebar nav a')];
+const chapters=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current=-1;
+function update() {
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const position=max>0?Math.max(0,Math.min(100,Math.round(scrollY/max*100))):100;
+  progress.setAttribute('aria-valuenow',position);
+  progress.firstElementChild.style.width=position+'%';
+  let active=-1;
+  chapters.forEach((heading,i)=>{if(heading.getBoundingClientRect().top<=120) active=i});
+  if(max-scrollY<2) active=chapters.length-1;
+  if(active===current) return;
+  links.forEach((a,i)=>{
+    if(i===active) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+  current=active;
+}
+mobile.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  mobile.open=false;
+});
+addEventListener('scroll',update,{passive:true});
+new ResizeObserver(update).observe(document.body);
+update();
+</script>
+</body>
+</html>
